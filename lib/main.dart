@@ -866,11 +866,45 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
           const SizedBox(height: 28),
           FilledButton(
             onPressed: () {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text(
-                    'Milestone pertama: form dan flow sudah aktif. Penyimpanan transaksi interaktif saya lanjut di commit berikutnya.',
+              final rawAmount = int.tryParse(_amountController.text.trim());
+              final title = _titleController.text.trim();
+              final note = _noteController.text.trim();
+
+              if (rawAmount == null || rawAmount <= 0 || title.isEmpty) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(
+                    content: Text(
+                      'Isi nominal dan judul transaksi dulu sebelum disimpan.',
+                    ),
                   ),
+                );
+                return;
+              }
+
+              final newEntry = TransactionEntry(
+                id: 'tx-${DateTime.now().microsecondsSinceEpoch}',
+                title: title,
+                category: _selectedCategory,
+                amount: rawAmount,
+                isIncome: _isIncome,
+                date: DateTime.now(),
+                note: note,
+                icon: iconForCategory(_selectedCategory),
+              );
+
+              ref.read(appStateProvider.notifier).addTransaction(newEntry);
+
+              setState(() {
+                _isIncome = false;
+                _selectedCategory = 'Dining';
+                _amountController.text = '165000';
+                _titleController.text = 'Weekly lunch';
+                _noteController.text = 'Ready for the next demo entry';
+              });
+
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text('$title berhasil ditambahkan ke transaksi.'),
                 ),
               );
             },
@@ -2330,6 +2364,25 @@ String formatDateLabel(DateTime date) {
     'Dec',
   ];
   return '${date.day} ${months[date.month - 1]}';
+}
+
+IconData iconForCategory(String category) {
+  switch (category) {
+    case 'Dining':
+      return Icons.restaurant_rounded;
+    case 'Transport':
+      return Icons.train_rounded;
+    case 'Groceries':
+      return Icons.local_grocery_store_rounded;
+    case 'Lifestyle':
+      return Icons.spa_rounded;
+    case 'Income':
+      return Icons.wallet_rounded;
+    case 'Side Income':
+      return Icons.laptop_mac_rounded;
+    default:
+      return Icons.payments_rounded;
+  }
 }
 
 String initialsFor(String name) {
