@@ -1,4 +1,4 @@
-import 'package:apk_money_tracker_insan/main.dart';
+import 'package:apk_money_tracker_insan/app/app.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -6,52 +6,41 @@ void main() {
   testWidgets('supports onboarding login transaction and logout flow', (
     tester,
   ) async {
-    await tester.pumpWidget(const ProviderScope(child: MyApp()));
+    await tester.pumpWidget(const ProviderScope(child: MoneyTrackerApp()));
 
-    expect(find.text('Continue to login'), findsOneWidget);
-    expect(find.text('Atelier Balance'), findsNothing);
+    expect(find.text('Mulai dan pilih metode masuk'), findsOneWidget);
 
-    await tester.ensureVisible(find.text('Continue to login'));
-    await tester.tap(find.text('Continue to login'));
+    await tester.ensureVisible(find.text('Mulai dan pilih metode masuk'));
+    await tester.tap(find.text('Mulai dan pilih metode masuk'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Login to dashboard'), findsOneWidget);
+    expect(find.text('Masuk ke dashboard'), findsOneWidget);
 
-    await tester.ensureVisible(find.text('Login to dashboard'));
-    await tester.tap(find.text('Login to dashboard'));
+    await tester.ensureVisible(find.text('Masuk ke dashboard'));
+    await tester.tap(find.text('Masuk ke dashboard'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Atelier Balance'), findsOneWidget);
-    expect(find.text('Monthly pulse'), findsOneWidget);
+    expect(find.text('Ringkasan Keuangan'), findsOneWidget);
 
-    await tester.tap(find.text('Entry'));
+    await tester.tap(find.text('Transaksi'));
     await tester.pumpAndSettle();
 
-    expect(find.text('New Entry'), findsOneWidget);
-    await tester.ensureVisible(find.text('Save entry'));
-    await tester.tap(find.text('Save entry'));
+    await tester.ensureVisible(find.text('Simpan transaksi'));
+    await tester.tap(find.text('Simpan transaksi'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Weekly lunch'), findsNothing);
+    expect(find.text('Makan siang tim'), findsOneWidget);
 
-    await tester.tap(find.text('Home'));
-    await tester.pumpAndSettle();
-    expect(find.text('Team dinner'), findsOneWidget);
-
-    await tester.tap(find.text('Journal'));
-    await tester.pumpAndSettle();
-    expect(find.text('Team dinner'), findsOneWidget);
-
-    await tester.tap(find.text('Profile'));
+    await tester.tap(find.text('Profil'));
     await tester.pumpAndSettle();
 
-    await tester.ensureVisible(find.text('Logout'));
-    await tester.tap(find.text('Logout'));
+    await tester.ensureVisible(find.text('Keluar dari akun'));
+    await tester.tap(find.text('Keluar dari akun'));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Logout').last);
+    await tester.tap(find.text('Keluar').last);
     await tester.pumpAndSettle();
 
-    expect(find.text('Login to dashboard'), findsOneWidget);
+    expect(find.text('Masuk ke dashboard'), findsOneWidget);
   });
 }

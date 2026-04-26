@@ -1,0 +1,88 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:apk_money_tracker_insan/app/state/app_state_controller.dart';
+import 'package:apk_money_tracker_insan/shared/widgets/app_primitives.dart';
+
+class RegisterPage extends ConsumerStatefulWidget {
+  const RegisterPage({super.key});
+
+  @override
+  ConsumerState<RegisterPage> createState() => _RegisterPageState();
+}
+
+class _RegisterPageState extends ConsumerState<RegisterPage> {
+  late final TextEditingController _nameController;
+  late final TextEditingController _emailController;
+  late final TextEditingController _phoneController;
+  late final TextEditingController _passwordController;
+
+  @override
+  void initState() {
+    super.initState();
+    _nameController = TextEditingController(text: 'Rani Putri');
+    _emailController = TextEditingController(text: 'rani.putri@gmail.com');
+    _phoneController = TextEditingController(text: '+62 811-8899-0011');
+    _passwordController = TextEditingController(text: 'Rani2026!');
+  }
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _emailController.dispose();
+    _phoneController.dispose();
+    _passwordController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Daftar akun baru')),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
+        children: [
+          AppTextField(
+            label: 'Nama lengkap',
+            controller: _nameController,
+            icon: Icons.person_rounded,
+          ),
+          const SizedBox(height: 14),
+          AppTextField(
+            label: 'Email aktif',
+            controller: _emailController,
+            icon: Icons.alternate_email_rounded,
+          ),
+          const SizedBox(height: 14),
+          AppTextField(
+            label: 'Nomor HP',
+            controller: _phoneController,
+            icon: Icons.phone_iphone_rounded,
+          ),
+          const SizedBox(height: 14),
+          AppTextField(
+            label: 'Password',
+            controller: _passwordController,
+            icon: Icons.lock_rounded,
+            obscureText: true,
+          ),
+          const SizedBox(height: 20),
+          FilledButton(
+            onPressed: () {
+              ref
+                  .read(appStateProvider.notifier)
+                  .register(
+                    fullName: _nameController.text.trim(),
+                    email: _emailController.text.trim(),
+                  );
+              Navigator.of(context).pop();
+            },
+            style: FilledButton.styleFrom(
+              minimumSize: const Size.fromHeight(58),
+            ),
+            child: const Text('Daftar dan masuk'),
+          ),
+        ],
+      ),
+    );
+  }
+}
