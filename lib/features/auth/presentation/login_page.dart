@@ -33,17 +33,12 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final authMode = ref.watch(appStateProvider).selectedAuthMode;
+    final appState = ref.watch(appStateProvider);
+    final authMode = appState.selectedAuthMode;
 
     return Scaffold(
       body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            colors: [Color(0xFFFDFBF7), Color(0xFFF4EFE7)],
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-          ),
-        ),
+        decoration: pageDecoration(context),
         child: SafeArea(
           child: SingleChildScrollView(
             padding: const EdgeInsets.fromLTRB(24, 24, 24, 32),
@@ -70,7 +65,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                     ref
                         .read(appStateProvider.notifier)
                         .login(
-                          email: _emailController.text,
+                          email: _emailController.text.trim(),
                           fullName: 'Insan Rahman',
                         );
                   },
@@ -128,7 +123,10 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                   onPressed: () {
                     ref
                         .read(appStateProvider.notifier)
-                        .login(email: _emailController.text.trim());
+                        .login(
+                          email: _emailController.text.trim(),
+                          fullName: appState.user.fullName,
+                        );
                   },
                   style: FilledButton.styleFrom(
                     minimumSize: const Size.fromHeight(58),

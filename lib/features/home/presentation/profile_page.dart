@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:apk_money_tracker_insan/app/state/app_state_controller.dart';
 import 'package:apk_money_tracker_insan/core/utils/formatters.dart';
-import 'package:apk_money_tracker_insan/features/auth/presentation/login_page.dart';
 import 'package:apk_money_tracker_insan/shared/widgets/app_primitives.dart';
 
 class ProfilePage extends ConsumerWidget {
@@ -24,7 +23,7 @@ class ProfilePage extends ConsumerWidget {
             width: double.infinity,
             padding: const EdgeInsets.all(24),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: panelColor(context),
               borderRadius: BorderRadius.circular(32),
             ),
             child: Column(
@@ -142,10 +141,6 @@ class ProfilePage extends ConsumerWidget {
 
               if (confirmed == true && context.mounted) {
                 ref.read(appStateProvider.notifier).logout();
-                Navigator.of(context).pushAndRemoveUntil(
-                  MaterialPageRoute(builder: (_) => const LoginPage()),
-                  (route) => false,
-                );
               }
             },
           ),
@@ -277,7 +272,7 @@ class SettingsPage extends ConsumerWidget {
           SwitchListTile(
             value: settings.darkModeEnabled,
             title: const Text('Mode gelap'),
-            subtitle: const Text('Persiapan preferensi tampilan malam hari'),
+            subtitle: const Text('Aktifkan tampilan gelap di seluruh aplikasi'),
             onChanged: (value) => ref
                 .read(appStateProvider.notifier)
                 .updateSettings(darkModeEnabled: value),
@@ -347,7 +342,7 @@ class SettingsTile extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: panelColor(context),
           borderRadius: BorderRadius.circular(26),
         ),
         child: Row(
@@ -356,7 +351,7 @@ class SettingsTile extends StatelessWidget {
               width: 48,
               height: 48,
               decoration: BoxDecoration(
-                color: const Color(0xFFF3EEE7),
+                color: panelAltColor(context),
                 borderRadius: BorderRadius.circular(16),
               ),
               child: Icon(icon, color: const Color(0xFF004D40)),

@@ -11,6 +11,7 @@ class DashboardPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final appState = ref.watch(appStateProvider);
     final summary = buildSummary(appState.transactions);
+    final recentTransactions = appState.transactions.take(4).toList();
 
     return AppCanvas(
       title: 'Ringkasan Keuangan',
@@ -53,14 +54,24 @@ class DashboardPage extends ConsumerWidget {
             onTap: () => ref.read(appStateProvider.notifier).setCurrentIndex(2),
           ),
           const SizedBox(height: 12),
-          ...appState.transactions
-              .take(4)
-              .map(
-                (entry) => Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
-                  child: TransactionTile(entry: entry),
-                ),
+          if (recentTransactions.isEmpty)
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                color: panelColor(context),
+                borderRadius: BorderRadius.circular(24),
               ),
+              child: const Text(
+                'Belum ada transaksi. Tambahkan transaksi pertamamu supaya dashboard mulai menghitung otomatis.',
+              ),
+            ),
+          ...recentTransactions.map(
+            (entry) => Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: TransactionTile(entry: entry),
+            ),
+          ),
         ],
       ),
     );

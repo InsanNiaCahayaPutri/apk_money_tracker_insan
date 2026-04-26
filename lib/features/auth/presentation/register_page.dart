@@ -37,51 +37,76 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Daftar akun baru')),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
-        children: [
-          AppTextField(
-            label: 'Nama lengkap',
-            controller: _nameController,
-            icon: Icons.person_rounded,
+      body: Container(
+        decoration: pageDecoration(context),
+        child: SafeArea(
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
+            children: [
+              Align(
+                alignment: Alignment.centerLeft,
+                child: IconButton(
+                  onPressed: () => Navigator.of(context).pop(),
+                  icon: const Icon(Icons.arrow_back_rounded),
+                ),
+              ),
+              const HeroPanel(compact: true),
+              const SizedBox(height: 20),
+              Text(
+                'Buat akun baru',
+                style: Theme.of(context).textTheme.displaySmall,
+              ),
+              const SizedBox(height: 10),
+              Text(
+                'Daftarkan akun utama supaya transaksi, statistik, dan laporan keuangan langsung siap dipakai dari hari pertama.',
+                style: Theme.of(
+                  context,
+                ).textTheme.bodyLarge?.copyWith(height: 1.5),
+              ),
+              const SizedBox(height: 20),
+              AppTextField(
+                label: 'Nama lengkap',
+                controller: _nameController,
+                icon: Icons.person_rounded,
+              ),
+              const SizedBox(height: 14),
+              AppTextField(
+                label: 'Email aktif',
+                controller: _emailController,
+                icon: Icons.alternate_email_rounded,
+              ),
+              const SizedBox(height: 14),
+              AppTextField(
+                label: 'Nomor HP',
+                controller: _phoneController,
+                icon: Icons.phone_iphone_rounded,
+              ),
+              const SizedBox(height: 14),
+              AppTextField(
+                label: 'Password',
+                controller: _passwordController,
+                icon: Icons.lock_rounded,
+                obscureText: true,
+              ),
+              const SizedBox(height: 20),
+              FilledButton(
+                onPressed: () {
+                  ref
+                      .read(appStateProvider.notifier)
+                      .register(
+                        fullName: _nameController.text.trim(),
+                        email: _emailController.text.trim(),
+                      );
+                  Navigator.of(context).pop();
+                },
+                style: FilledButton.styleFrom(
+                  minimumSize: const Size.fromHeight(58),
+                ),
+                child: const Text('Daftar dan atur saldo awal'),
+              ),
+            ],
           ),
-          const SizedBox(height: 14),
-          AppTextField(
-            label: 'Email aktif',
-            controller: _emailController,
-            icon: Icons.alternate_email_rounded,
-          ),
-          const SizedBox(height: 14),
-          AppTextField(
-            label: 'Nomor HP',
-            controller: _phoneController,
-            icon: Icons.phone_iphone_rounded,
-          ),
-          const SizedBox(height: 14),
-          AppTextField(
-            label: 'Password',
-            controller: _passwordController,
-            icon: Icons.lock_rounded,
-            obscureText: true,
-          ),
-          const SizedBox(height: 20),
-          FilledButton(
-            onPressed: () {
-              ref
-                  .read(appStateProvider.notifier)
-                  .register(
-                    fullName: _nameController.text.trim(),
-                    email: _emailController.text.trim(),
-                  );
-              Navigator.of(context).pop();
-            },
-            style: FilledButton.styleFrom(
-              minimumSize: const Size.fromHeight(58),
-            ),
-            child: const Text('Daftar dan masuk'),
-          ),
-        ],
+        ),
       ),
     );
   }

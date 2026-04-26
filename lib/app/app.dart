@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:apk_money_tracker_insan/app/state/app_state_controller.dart';
 import 'package:apk_money_tracker_insan/core/utils/app_colors.dart';
+import 'package:apk_money_tracker_insan/features/auth/presentation/initial_setup_page.dart';
 import 'package:apk_money_tracker_insan/features/auth/presentation/login_page.dart';
 import 'package:apk_money_tracker_insan/features/auth/presentation/onboarding_page.dart';
 import 'package:apk_money_tracker_insan/features/home/presentation/home_shell.dart';
@@ -11,53 +12,58 @@ class MoneyTrackerApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final appState = ref.watch(appStateProvider);
+    final isDark = appState.settings.darkModeEnabled;
     final colorScheme =
         ColorScheme.fromSeed(
           seedColor: AppColors.deepTeal,
-          brightness: Brightness.light,
-          surface: AppColors.paper,
+          brightness: isDark ? Brightness.dark : Brightness.light,
+          surface: isDark ? const Color(0xFF111715) : AppColors.paper,
         ).copyWith(
           primary: AppColors.deepTeal,
           onPrimary: Colors.white,
           secondary: AppColors.coral,
           tertiary: AppColors.mintStrong,
-          surface: AppColors.paper,
-          onSurface: AppColors.ink,
+          surface: isDark ? const Color(0xFF111715) : AppColors.paper,
+          onSurface: isDark ? const Color(0xFFF3F1EE) : AppColors.ink,
           outline: const Color(0xFFBFC9C4),
         );
 
-    final baseTextTheme = ThemeData.light().textTheme;
+    final baseTextTheme = isDark
+        ? ThemeData.dark().textTheme
+        : ThemeData.light().textTheme;
+    final appTextColor = colorScheme.onSurface;
     final textTheme = baseTextTheme.copyWith(
       displayLarge: baseTextTheme.displayLarge?.copyWith(
         fontWeight: FontWeight.w800,
-        color: AppColors.ink,
+        color: appTextColor,
         letterSpacing: -1.4,
       ),
       displayMedium: baseTextTheme.displayMedium?.copyWith(
         fontWeight: FontWeight.w800,
-        color: AppColors.ink,
+        color: appTextColor,
         letterSpacing: -1.2,
       ),
       headlineLarge: baseTextTheme.headlineLarge?.copyWith(
         fontWeight: FontWeight.w700,
-        color: AppColors.ink,
+        color: appTextColor,
       ),
       headlineMedium: baseTextTheme.headlineMedium?.copyWith(
         fontWeight: FontWeight.w700,
-        color: AppColors.ink,
+        color: appTextColor,
       ),
       titleLarge: baseTextTheme.titleLarge?.copyWith(
         fontWeight: FontWeight.w700,
-        color: AppColors.ink,
+        color: appTextColor,
       ),
       titleMedium: baseTextTheme.titleMedium?.copyWith(
         fontWeight: FontWeight.w700,
-        color: AppColors.ink,
+        color: appTextColor,
       ),
-      bodyLarge: baseTextTheme.bodyLarge?.copyWith(color: AppColors.ink),
-      bodyMedium: baseTextTheme.bodyMedium?.copyWith(color: AppColors.ink),
+      bodyLarge: baseTextTheme.bodyLarge?.copyWith(color: appTextColor),
+      bodyMedium: baseTextTheme.bodyMedium?.copyWith(color: appTextColor),
       labelLarge: baseTextTheme.labelLarge?.copyWith(
-        color: AppColors.ink,
+        color: appTextColor,
         fontWeight: FontWeight.w700,
       ),
     );
@@ -68,17 +74,21 @@ class MoneyTrackerApp extends ConsumerWidget {
       theme: ThemeData(
         useMaterial3: true,
         colorScheme: colorScheme,
-        scaffoldBackgroundColor: AppColors.paper,
+        scaffoldBackgroundColor: isDark
+            ? const Color(0xFF0B100F)
+            : AppColors.paper,
         textTheme: textTheme,
         appBarTheme: AppBarTheme(
           backgroundColor: Colors.transparent,
           elevation: 0,
-          foregroundColor: AppColors.ink,
+          foregroundColor: isDark ? const Color(0xFFF3F1EE) : AppColors.ink,
           titleTextStyle: textTheme.headlineMedium?.copyWith(fontSize: 28),
         ),
         navigationBarTheme: NavigationBarThemeData(
-          backgroundColor: Colors.white.withValues(alpha: 0.92),
-          indicatorColor: AppColors.mint.withValues(alpha: 0.92),
+          backgroundColor: (isDark ? const Color(0xFF1A2320) : Colors.white)
+              .withValues(alpha: 0.92),
+          indicatorColor: (isDark ? AppColors.deepTeal : AppColors.mint)
+              .withValues(alpha: 0.92),
           labelTextStyle: WidgetStatePropertyAll(textTheme.labelMedium),
         ),
       ),
@@ -100,6 +110,10 @@ class AppGate extends ConsumerWidget {
 
     if (!appState.isLoggedIn) {
       return const LoginPage();
+    }
+
+    if (!appState.hasCompletedInitialSetup) {
+      return const InitialSetupPage();
     }
 
     return const HomeShell();

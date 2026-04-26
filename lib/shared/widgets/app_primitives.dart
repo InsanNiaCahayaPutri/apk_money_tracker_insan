@@ -4,6 +4,35 @@ import 'package:apk_money_tracker_insan/core/models/transaction_entry.dart';
 import 'package:apk_money_tracker_insan/core/utils/app_colors.dart';
 import 'package:apk_money_tracker_insan/core/utils/formatters.dart';
 
+bool isDarkMode(BuildContext context) =>
+    Theme.of(context).brightness == Brightness.dark;
+
+BoxDecoration pageDecoration(BuildContext context) {
+  if (isDarkMode(context)) {
+    return const BoxDecoration(
+      gradient: LinearGradient(
+        colors: [Color(0xFF0B100F), Color(0xFF121917)],
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+      ),
+    );
+  }
+
+  return const BoxDecoration(
+    gradient: LinearGradient(
+      colors: [Color(0xFFFDFBF7), Color(0xFFF4EFE7)],
+      begin: Alignment.topCenter,
+      end: Alignment.bottomCenter,
+    ),
+  );
+}
+
+Color panelColor(BuildContext context) =>
+    isDarkMode(context) ? const Color(0xFF18201D) : Colors.white;
+
+Color panelAltColor(BuildContext context) =>
+    isDarkMode(context) ? const Color(0xFF22302B) : AppColors.softSurface;
+
 class AppCanvas extends StatelessWidget {
   const AppCanvas({
     required this.title,
@@ -23,13 +52,7 @@ class AppCanvas extends StatelessWidget {
     final theme = Theme.of(context);
 
     return Container(
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          colors: [Color(0xFFFDFBF7), Color(0xFFF4EFE7)],
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-        ),
-      ),
+      decoration: pageDecoration(context),
       child: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 120),
@@ -45,7 +68,9 @@ class AppCanvas extends StatelessWidget {
                         Text(
                           subtitle.toUpperCase(),
                           style: theme.textTheme.labelSmall?.copyWith(
-                            color: AppColors.ink.withValues(alpha: 0.55),
+                            color: theme.colorScheme.onSurface.withValues(
+                              alpha: 0.55,
+                            ),
                             letterSpacing: 1.2,
                             fontWeight: FontWeight.w800,
                           ),
@@ -101,7 +126,7 @@ class AppTextField extends StatelessWidget {
         labelText: label,
         prefixIcon: Icon(icon),
         filled: true,
-        fillColor: Colors.white,
+        fillColor: panelColor(context),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(24),
           borderSide: BorderSide.none,
@@ -165,7 +190,7 @@ class AuthOptionButton extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         decoration: BoxDecoration(
-          color: highlight ? AppColors.mint : Colors.white,
+          color: highlight ? AppColors.mint : panelColor(context),
           borderRadius: BorderRadius.circular(22),
         ),
         child: Row(
@@ -204,7 +229,7 @@ class SegmentButton extends StatelessWidget {
         height: 52,
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: selected ? color : AppColors.softSurface,
+          color: selected ? color : panelAltColor(context),
           borderRadius: BorderRadius.circular(999),
         ),
         child: Text(label, style: Theme.of(context).textTheme.labelLarge),
@@ -235,13 +260,17 @@ class CategoryChip extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         decoration: BoxDecoration(
-          color: active ? AppColors.coralSoft : Colors.white,
+          color: active ? AppColors.coralSoft : panelColor(context),
           borderRadius: BorderRadius.circular(22),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 18, color: AppColors.ink),
+            Icon(
+              icon,
+              size: 18,
+              color: Theme.of(context).colorScheme.onSurface,
+            ),
             const SizedBox(width: 10),
             Text(label, style: Theme.of(context).textTheme.bodyMedium),
           ],
@@ -271,13 +300,15 @@ class FilterChipCard extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         decoration: BoxDecoration(
-          color: active ? AppColors.deepTeal : Colors.white,
+          color: active ? AppColors.deepTeal : panelColor(context),
           borderRadius: BorderRadius.circular(999),
         ),
         child: Text(
           label,
           style: Theme.of(context).textTheme.labelLarge?.copyWith(
-            color: active ? Colors.white : AppColors.ink,
+            color: active
+                ? Colors.white
+                : Theme.of(context).colorScheme.onSurface,
           ),
         ),
       ),
@@ -297,7 +328,9 @@ class TransactionTile extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: entry.isIncome ? AppColors.mint : Colors.white,
+        color: entry.isIncome
+            ? (isDarkMode(context) ? const Color(0xFF1B3B35) : AppColors.mint)
+            : panelColor(context),
         borderRadius: BorderRadius.circular(24),
       ),
       child: Row(
@@ -306,7 +339,9 @@ class TransactionTile extends StatelessWidget {
             width: 48,
             height: 48,
             decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.92),
+              color:
+                  (isDarkMode(context) ? const Color(0xFF24342F) : Colors.white)
+                      .withValues(alpha: 0.92),
               borderRadius: BorderRadius.circular(18),
             ),
             child: Icon(entry.icon, color: amountColor),
@@ -347,6 +382,11 @@ class BalanceHeroCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final hasAnyValue =
+        summary.totalIncome > 0 ||
+        summary.totalExpense > 0 ||
+        summary.balance > 0;
+
     return Container(
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
@@ -368,7 +408,7 @@ class BalanceHeroCard extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            formatCurrency(summary.balance),
+            hasAnyValue ? formatCurrency(summary.balance) : 'Belum ada saldo',
             style: Theme.of(
               context,
             ).textTheme.displayMedium?.copyWith(color: Colors.white),
@@ -379,7 +419,9 @@ class BalanceHeroCard extends StatelessWidget {
               Expanded(
                 child: SummaryChip(
                   label: 'Income bulan ini',
-                  value: formatCurrency(summary.totalIncome),
+                  value: hasAnyValue
+                      ? formatCurrency(summary.totalIncome)
+                      : 'Belum ada data',
                   background: AppColors.mint.withValues(alpha: 0.18),
                   foreground: Colors.white,
                 ),
@@ -388,7 +430,9 @@ class BalanceHeroCard extends StatelessWidget {
               Expanded(
                 child: SummaryChip(
                   label: 'Expense bulan ini',
-                  value: formatCurrency(summary.totalExpense),
+                  value: hasAnyValue
+                      ? formatCurrency(summary.totalExpense)
+                      : 'Belum ada data',
                   background: Colors.white.withValues(alpha: 0.12),
                   foreground: Colors.white,
                 ),

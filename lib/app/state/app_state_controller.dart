@@ -14,6 +14,7 @@ class AppStateController extends Notifier<AppState> {
   AppState build() {
     return AppState(
       hasCompletedOnboarding: false,
+      hasCompletedInitialSetup: false,
       isLoggedIn: false,
       currentIndex: 0,
       selectedHistoryFilter: 'Semua',
@@ -29,63 +30,7 @@ class AppStateController extends Notifier<AppState> {
         membershipLabel: 'Akun Premium Trial',
       ),
       settings: const AppSettings(),
-      transactions: [
-        TransactionEntry(
-          id: 'tx-1',
-          title: 'Gaji Bulanan',
-          category: 'Gaji',
-          amount: 7200000,
-          isIncome: true,
-          date: DateTime(2026, 4, 25),
-          note: 'Gaji bulan April masuk ke rekening utama',
-          icon: iconForCategory('Gaji'),
-          accountLabel: 'BCA Payroll',
-        ),
-        TransactionEntry(
-          id: 'tx-2',
-          title: 'Kopi Pagi',
-          category: 'Makan & Minum',
-          amount: 38000,
-          isIncome: false,
-          date: DateTime(2026, 4, 25),
-          note: 'Kopi dan roti sebelum berangkat kerja',
-          icon: iconForCategory('Makan & Minum'),
-          accountLabel: 'BCA Payroll',
-        ),
-        TransactionEntry(
-          id: 'tx-3',
-          title: 'Belanja Mingguan',
-          category: 'Belanja Rumah',
-          amount: 265000,
-          isIncome: false,
-          date: DateTime(2026, 4, 24),
-          note: 'Belanja kebutuhan rumah dan stok dapur',
-          icon: iconForCategory('Belanja Rumah'),
-          accountLabel: 'BCA Payroll',
-        ),
-        TransactionEntry(
-          id: 'tx-4',
-          title: 'Project Landing Page',
-          category: 'Freelance',
-          amount: 1450000,
-          isIncome: true,
-          date: DateTime(2026, 4, 23),
-          note: 'Pelunasan revisi landing page klien UMKM',
-          icon: iconForCategory('Freelance'),
-          accountLabel: 'Jago Pocket Freelance',
-        ),
-        TransactionEntry(
-          id: 'tx-5',
-          title: 'Top Up Kartu MRT',
-          category: 'Transportasi',
-          amount: 120000,
-          isIncome: false,
-          date: DateTime(2026, 4, 22),
-          note: 'Top up kartu transport untuk kebutuhan seminggu',
-          icon: iconForCategory('Transportasi'),
-          accountLabel: 'BCA Payroll',
-        ),
-      ],
+      transactions: const [],
     );
   }
 
@@ -121,6 +66,26 @@ class AppStateController extends Notifier<AppState> {
       isLoggedIn: false,
       currentIndex: 0,
       selectedHistoryFilter: 'Semua',
+    );
+  }
+
+  void setInitialBalance(int amount) {
+    final openingEntry = TransactionEntry(
+      id: 'tx-opening-${DateTime.now().microsecondsSinceEpoch}',
+      title: 'Saldo awal akun',
+      category: 'Saldo Awal',
+      amount: amount,
+      isIncome: true,
+      date: DateTime.now(),
+      note: 'Saldo awal yang ditetapkan saat pertama kali memakai aplikasi',
+      icon: iconForCategory('Saldo Awal'),
+      accountLabel: 'Akun Utama',
+    );
+
+    state = state.copyWith(
+      hasCompletedInitialSetup: true,
+      currentIndex: 0,
+      transactions: [openingEntry],
     );
   }
 

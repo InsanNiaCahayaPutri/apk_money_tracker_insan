@@ -1,4 +1,6 @@
 import 'package:apk_money_tracker_insan/app/app.dart';
+import 'package:apk_money_tracker_insan/app/state/app_state_controller.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -6,12 +8,23 @@ void main() {
   testWidgets('supports onboarding login transaction and logout flow', (
     tester,
   ) async {
-    await tester.pumpWidget(const ProviderScope(child: MoneyTrackerApp()));
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
 
-    expect(find.text('Mulai dan pilih metode masuk'), findsOneWidget);
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: const MoneyTrackerApp(),
+      ),
+    );
 
-    await tester.ensureVisible(find.text('Mulai dan pilih metode masuk'));
-    await tester.tap(find.text('Mulai dan pilih metode masuk'));
+    expect(find.text('Lanjut slide berikutnya'), findsOneWidget);
+
+    await tester.tap(find.text('Lanjut slide berikutnya'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Lanjut slide berikutnya'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Lanjut ke metode masuk'));
     await tester.pumpAndSettle();
 
     expect(find.text('Masuk ke dashboard'), findsOneWidget);
@@ -20,11 +33,24 @@ void main() {
     await tester.tap(find.text('Masuk ke dashboard'));
     await tester.pumpAndSettle();
 
+    expect(
+      find.text('Simpan saldo awal dan lanjutkan', skipOffstage: false),
+      findsOneWidget,
+    );
+    container.read(appStateProvider.notifier).setInitialBalance(3500000);
+    await tester.pumpAndSettle();
+
     expect(find.text('Ringkasan Keuangan'), findsOneWidget);
 
     await tester.tap(find.text('Transaksi'));
     await tester.pumpAndSettle();
 
+    await tester.enterText(find.byType(TextField).at(0), '165000');
+    await tester.enterText(find.byType(TextField).at(1), 'Makan siang tim');
+    await tester.enterText(
+      find.byType(TextField).at(2),
+      'Makan siang bersama tim proyek',
+    );
     await tester.ensureVisible(find.text('Simpan transaksi'));
     await tester.tap(find.text('Simpan transaksi'));
     await tester.pumpAndSettle();

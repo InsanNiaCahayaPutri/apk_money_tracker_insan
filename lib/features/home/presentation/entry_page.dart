@@ -18,6 +18,7 @@ class _EntryPageState extends ConsumerState<EntryPage> {
   late final TextEditingController _noteController;
   bool _isIncome = false;
   String _selectedCategory = 'Makan & Minum';
+  DateTime _selectedDate = DateTime.now();
 
   static const _expenseCategories = [
     'Makan & Minum',
@@ -30,11 +31,9 @@ class _EntryPageState extends ConsumerState<EntryPage> {
   @override
   void initState() {
     super.initState();
-    _amountController = TextEditingController(text: '165000');
-    _titleController = TextEditingController(text: 'Makan siang tim');
-    _noteController = TextEditingController(
-      text: 'Rapat proyek dan makan siang dengan tim desain',
-    );
+    _amountController = TextEditingController();
+    _titleController = TextEditingController();
+    _noteController = TextEditingController();
   }
 
   @override
@@ -61,7 +60,7 @@ class _EntryPageState extends ConsumerState<EntryPage> {
             width: double.infinity,
             padding: const EdgeInsets.all(24),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: panelColor(context),
               borderRadius: BorderRadius.circular(32),
             ),
             child: Column(
@@ -78,6 +77,7 @@ class _EntryPageState extends ConsumerState<EntryPage> {
                   style: Theme.of(context).textTheme.displaySmall,
                   decoration: const InputDecoration(
                     prefixText: 'Rp ',
+                    hintText: 'Masukkan nominal',
                     border: InputBorder.none,
                   ),
                 ),
@@ -93,8 +93,6 @@ class _EntryPageState extends ConsumerState<EntryPage> {
                           setState(() {
                             _isIncome = false;
                             _selectedCategory = _expenseCategories.first;
-                            _titleController.text = 'Makan siang tim';
-                            _amountController.text = '165000';
                           });
                         },
                       ),
@@ -109,8 +107,6 @@ class _EntryPageState extends ConsumerState<EntryPage> {
                           setState(() {
                             _isIncome = true;
                             _selectedCategory = _incomeCategories.first;
-                            _titleController.text = 'Bonus performa';
-                            _amountController.text = '850000';
                           });
                         },
                       ),
@@ -144,6 +140,61 @@ class _EntryPageState extends ConsumerState<EntryPage> {
             }).toList(),
           ),
           const SizedBox(height: 20),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(18),
+            decoration: BoxDecoration(
+              color: panelColor(context),
+              borderRadius: BorderRadius.circular(24),
+            ),
+            child: Row(
+              children: [
+                Container(
+                  width: 44,
+                  height: 44,
+                  decoration: BoxDecoration(
+                    color: panelAltColor(context),
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: const Icon(
+                    Icons.calendar_today_rounded,
+                    color: Color(0xFF004D40),
+                  ),
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Tanggal transaksi',
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                      const SizedBox(height: 4),
+                      Text(formatDateLabel(_selectedDate)),
+                    ],
+                  ),
+                ),
+                TextButton(
+                  onPressed: () async {
+                    final picked = await showDatePicker(
+                      context: context,
+                      initialDate: _selectedDate,
+                      firstDate: DateTime(2025, 1, 1),
+                      lastDate: DateTime(2030, 12, 31),
+                    );
+                    if (picked != null) {
+                      setState(() {
+                        _selectedDate = picked;
+                      });
+                    }
+                  },
+                  child: const Text('Ubah'),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 20),
           AppTextField(
             label: 'Catatan transaksi',
             controller: _noteController,
@@ -172,7 +223,7 @@ class _EntryPageState extends ConsumerState<EntryPage> {
                 category: _selectedCategory,
                 amount: amount,
                 isIncome: _isIncome,
-                date: DateTime.now(),
+                date: _selectedDate,
                 note: note,
                 icon: iconForCategory(_selectedCategory),
                 accountLabel: _isIncome ? 'Jago Pocket Income' : 'BCA Payroll',
@@ -187,6 +238,15 @@ class _EntryPageState extends ConsumerState<EntryPage> {
                   ),
                 ),
               );
+
+              setState(() {
+                _selectedDate = DateTime.now();
+                _isIncome = false;
+                _selectedCategory = _expenseCategories.first;
+                _amountController.clear();
+                _titleController.clear();
+                _noteController.clear();
+              });
             },
             style: FilledButton.styleFrom(
               minimumSize: const Size.fromHeight(58),

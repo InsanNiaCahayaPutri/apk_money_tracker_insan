@@ -78,6 +78,8 @@ IconData iconForCategory(String category) {
       return Icons.laptop_mac_rounded;
     case 'Bonus':
       return Icons.card_giftcard_rounded;
+    case 'Saldo Awal':
+      return Icons.flag_rounded;
     default:
       return Icons.payments_rounded;
   }
