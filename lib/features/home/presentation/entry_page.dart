@@ -44,6 +44,20 @@ class _EntryPageState extends ConsumerState<EntryPage> {
     super.dispose();
   }
 
+  Future<void> _pickTransactionDate() async {
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: _selectedDate,
+      firstDate: DateTime(2025, 1, 1),
+      lastDate: DateTime(2030, 12, 31),
+    );
+    if (picked != null) {
+      setState(() {
+        _selectedDate = picked;
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final appState = ref.watch(appStateProvider);
@@ -140,58 +154,88 @@ class _EntryPageState extends ConsumerState<EntryPage> {
             }).toList(),
           ),
           const SizedBox(height: 20),
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(18),
-            decoration: BoxDecoration(
-              color: panelColor(context),
-              borderRadius: BorderRadius.circular(24),
-            ),
-            child: Row(
-              children: [
-                Container(
-                  width: 44,
-                  height: 44,
-                  decoration: BoxDecoration(
-                    color: panelAltColor(context),
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                  child: const Icon(
-                    Icons.calendar_today_rounded,
-                    color: Color(0xFF004D40),
-                  ),
-                ),
-                const SizedBox(width: 14),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+          InkWell(
+            onTap: _pickTransactionDate,
+            borderRadius: BorderRadius.circular(24),
+            child: Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(18),
+              decoration: BoxDecoration(
+                color: panelColor(context),
+                borderRadius: BorderRadius.circular(24),
+              ),
+              child: Column(
+                children: [
+                  Row(
                     children: [
-                      Text(
-                        'Tanggal transaksi',
-                        style: Theme.of(context).textTheme.titleMedium,
+                      Container(
+                        width: 44,
+                        height: 44,
+                        decoration: BoxDecoration(
+                          color: panelAltColor(context),
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                        child: const Icon(
+                          Icons.calendar_today_rounded,
+                          color: Color(0xFF004D40),
+                        ),
                       ),
-                      const SizedBox(height: 4),
-                      Text(formatDateLabel(_selectedDate)),
+                      const SizedBox(width: 14),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Tanggal transaksi',
+                              style: Theme.of(context).textTheme.titleMedium,
+                            ),
+                            const SizedBox(height: 4),
+                            Text(formatDateLabel(_selectedDate)),
+                          ],
+                        ),
+                      ),
+                      const Icon(Icons.chevron_right_rounded),
                     ],
                   ),
-                ),
-                TextButton(
-                  onPressed: () async {
-                    final picked = await showDatePicker(
-                      context: context,
-                      initialDate: _selectedDate,
-                      firstDate: DateTime(2025, 1, 1),
-                      lastDate: DateTime(2030, 12, 31),
-                    );
-                    if (picked != null) {
-                      setState(() {
-                        _selectedDate = picked;
-                      });
-                    }
-                  },
-                  child: const Text('Ubah'),
-                ),
-              ],
+                  const SizedBox(height: 16),
+                  Wrap(
+                    spacing: 10,
+                    runSpacing: 10,
+                    children: [
+                      FilterChipCard(
+                        label: 'Hari ini',
+                        active: DateUtils.isSameDay(
+                          _selectedDate,
+                          DateTime.now(),
+                        ),
+                        onTap: () {
+                          setState(() {
+                            _selectedDate = DateTime.now();
+                          });
+                        },
+                      ),
+                      FilterChipCard(
+                        label: 'Kemarin',
+                        active: DateUtils.isSameDay(
+                          _selectedDate,
+                          DateTime.now().subtract(const Duration(days: 1)),
+                        ),
+                        onTap: () {
+                          setState(() {
+                            _selectedDate = DateTime.now().subtract(
+                              const Duration(days: 1),
+                            );
+                          });
+                        },
+                      ),
+                      FilterChipCard(
+                        label: 'Pilih tanggal',
+                        onTap: _pickTransactionDate,
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
           ),
           const SizedBox(height: 20),
