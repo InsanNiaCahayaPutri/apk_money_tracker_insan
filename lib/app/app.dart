@@ -5,6 +5,7 @@ import 'package:apk_money_tracker_insan/core/utils/app_colors.dart';
 import 'package:apk_money_tracker_insan/features/auth/presentation/initial_setup_page.dart';
 import 'package:apk_money_tracker_insan/features/auth/presentation/login_page.dart';
 import 'package:apk_money_tracker_insan/features/auth/presentation/onboarding_page.dart';
+import 'package:apk_money_tracker_insan/features/auth/presentation/splash_screen.dart';
 import 'package:apk_money_tracker_insan/features/home/presentation/home_shell.dart';
 
 class MoneyTrackerApp extends ConsumerWidget {
@@ -92,8 +93,37 @@ class MoneyTrackerApp extends ConsumerWidget {
           labelTextStyle: WidgetStatePropertyAll(textTheme.labelMedium),
         ),
       ),
-      home: const AppGate(),
+      home: const AppLaunchFlow(),
     );
+  }
+}
+
+class AppLaunchFlow extends StatefulWidget {
+  const AppLaunchFlow({super.key});
+
+  @override
+  State<AppLaunchFlow> createState() => _AppLaunchFlowState();
+}
+
+class _AppLaunchFlowState extends State<AppLaunchFlow> {
+  bool _showSplash = true;
+
+  @override
+  Widget build(BuildContext context) {
+    if (_showSplash) {
+      return SplashScreen(
+        onFinished: () {
+          if (!mounted) {
+            return;
+          }
+          setState(() {
+            _showSplash = false;
+          });
+        },
+      );
+    }
+
+    return const AppGate();
   }
 }
 

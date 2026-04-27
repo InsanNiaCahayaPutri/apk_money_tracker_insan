@@ -18,6 +18,10 @@ void main() {
       ),
     );
 
+    expect(find.text('Insan Money Tracker'), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 1700));
+    await tester.pumpAndSettle();
+
     expect(find.text('Lanjut slide berikutnya'), findsOneWidget);
 
     await tester.tap(find.text('Lanjut slide berikutnya'));
