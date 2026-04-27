@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:apk_money_tracker_insan/app/state/app_state_controller.dart';
+import 'package:apk_money_tracker_insan/core/localization/app_strings.dart';
 import 'package:apk_money_tracker_insan/core/utils/formatters.dart';
 import 'package:apk_money_tracker_insan/shared/widgets/app_primitives.dart';
 
@@ -10,11 +11,14 @@ class ProfilePage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final appState = ref.watch(appStateProvider);
+    final strings = context.strings;
     final summary = buildSummary(appState.transactions);
 
     return AppCanvas(
-      title: 'Profil & Akun',
-      subtitle: 'Data akun dan preferensi',
+      title: strings.isEnglish ? 'Profile & Account' : 'Profil & Akun',
+      subtitle: strings.isEnglish
+          ? 'Account data and preferences'
+          : 'Data akun dan preferensi',
       profileName: appState.user.fullName,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -54,9 +58,14 @@ class ProfilePage extends ConsumerWidget {
                   ],
                 ),
                 const SizedBox(height: 18),
-                const AuthSectionLabel('Informasi Akun'),
+                AuthSectionLabel(
+                  strings.isEnglish ? 'Account Information' : 'Informasi Akun',
+                ),
                 const SizedBox(height: 14),
-                MetaLine(icon: Icons.badge_rounded, label: appState.user.role),
+                MetaLine(
+                  icon: Icons.badge_rounded,
+                  label: strings.translatedRole(appState.user.role),
+                ),
                 const SizedBox(height: 10),
                 MetaLine(
                   icon: Icons.location_on_rounded,
@@ -65,19 +74,18 @@ class ProfilePage extends ConsumerWidget {
                 const SizedBox(height: 10),
                 MetaLine(
                   icon: Icons.calendar_month_rounded,
-                  label: appState.user.joinedLabel,
-                ),
-                const SizedBox(height: 10),
-                MetaLine(
-                  icon: Icons.workspace_premium_rounded,
-                  label: appState.user.membershipLabel,
+                  label: strings.translatedJoinedLabel(
+                    appState.user.joinedLabel,
+                  ),
                 ),
                 const SizedBox(height: 18),
                 Row(
                   children: [
                     Expanded(
                       child: SummaryChip(
-                        label: 'Saldo saat ini',
+                        label: strings.isEnglish
+                            ? 'Current balance'
+                            : 'Saldo saat ini',
                         value: formatCurrency(summary.balance),
                         background: const Color(0xFFBEEBE7),
                         foreground: const Color(0xFF1B1C1A),
@@ -86,8 +94,12 @@ class ProfilePage extends ConsumerWidget {
                     const SizedBox(width: 12),
                     Expanded(
                       child: SummaryChip(
-                        label: 'Total transaksi',
-                        value: '${appState.transactions.length} catatan',
+                        label: strings.isEnglish
+                            ? 'Total transactions'
+                            : 'Total transaksi',
+                        value: strings.isEnglish
+                            ? '${appState.transactions.length} entries'
+                            : '${appState.transactions.length} catatan',
                         background: const Color(0xFFFFDBD0),
                         foreground: const Color(0xFF1B1C1A),
                       ),
@@ -100,8 +112,10 @@ class ProfilePage extends ConsumerWidget {
           const SizedBox(height: 20),
           SettingsTile(
             icon: Icons.edit_rounded,
-            title: 'Perbarui profil',
-            subtitle: 'Nama, pekerjaan, nomor HP, dan domisili',
+            title: strings.isEnglish ? 'Update profile' : 'Perbarui profil',
+            subtitle: strings.isEnglish
+                ? 'Name, role, phone number, and city'
+                : 'Nama, pekerjaan, nomor HP, dan domisili',
             onTap: () {
               showModalBottomSheet<void>(
                 context: context,
@@ -113,8 +127,10 @@ class ProfilePage extends ConsumerWidget {
           const SizedBox(height: 12),
           SettingsTile(
             icon: Icons.settings_rounded,
-            title: 'Pengaturan aplikasi',
-            subtitle: 'Mata uang, keamanan, bahasa, dan laporan berkala',
+            title: strings.isEnglish ? 'App settings' : 'Pengaturan aplikasi',
+            subtitle: strings.isEnglish
+                ? 'Currency, security, language, and scheduled reports'
+                : 'Mata uang, keamanan, bahasa, dan laporan berkala',
             onTap: () {
               Navigator.of(
                 context,
@@ -124,24 +140,32 @@ class ProfilePage extends ConsumerWidget {
           const SizedBox(height: 12),
           SettingsTile(
             icon: Icons.logout_rounded,
-            title: 'Keluar dari akun',
-            subtitle: 'Kembali ke halaman masuk seperti aplikasi nyata',
+            title: strings.isEnglish ? 'Sign out' : 'Keluar dari akun',
+            subtitle: strings.isEnglish
+                ? 'Return to the sign-in page like a real app'
+                : 'Kembali ke halaman masuk seperti aplikasi nyata',
             onTap: () async {
               final confirmed = await showDialog<bool>(
                 context: context,
                 builder: (context) => AlertDialog(
-                  title: const Text('Keluar dari akun?'),
-                  content: const Text(
-                    'Kamu akan kembali ke halaman login, tetapi data demo tetap tersedia untuk simulasi berikutnya.',
+                  title: Text(
+                    strings.isEnglish
+                        ? 'Sign out of your account?'
+                        : 'Keluar dari akun?',
+                  ),
+                  content: Text(
+                    strings.isEnglish
+                        ? 'You will return to the login page, but demo data will remain available for the next simulation.'
+                        : 'Kamu akan kembali ke halaman login, tetapi data demo tetap tersedia untuk simulasi berikutnya.',
                   ),
                   actions: [
                     TextButton(
                       onPressed: () => Navigator.of(context).pop(false),
-                      child: const Text('Batal'),
+                      child: Text(strings.isEnglish ? 'Cancel' : 'Batal'),
                     ),
                     FilledButton(
                       onPressed: () => Navigator.of(context).pop(true),
-                      child: const Text('Keluar'),
+                      child: Text(strings.isEnglish ? 'Sign out' : 'Keluar'),
                     ),
                   ],
                 ),
@@ -203,25 +227,25 @@ class _EditProfileSheetState extends ConsumerState<EditProfileSheet> {
         mainAxisSize: MainAxisSize.min,
         children: [
           AppTextField(
-            label: 'Nama lengkap',
+            label: context.strings.isEnglish ? 'Full name' : 'Nama lengkap',
             controller: _nameController,
             icon: Icons.person_rounded,
           ),
           const SizedBox(height: 12),
           AppTextField(
-            label: 'Pekerjaan',
+            label: context.strings.isEnglish ? 'Role' : 'Pekerjaan',
             controller: _roleController,
             icon: Icons.badge_rounded,
           ),
           const SizedBox(height: 12),
           AppTextField(
-            label: 'Nomor HP',
+            label: context.strings.isEnglish ? 'Phone number' : 'Nomor HP',
             controller: _phoneController,
             icon: Icons.phone_iphone_rounded,
           ),
           const SizedBox(height: 12),
           AppTextField(
-            label: 'Domisili',
+            label: context.strings.isEnglish ? 'City' : 'Domisili',
             controller: _cityController,
             icon: Icons.location_on_rounded,
           ),
@@ -241,7 +265,11 @@ class _EditProfileSheetState extends ConsumerState<EditProfileSheet> {
             style: FilledButton.styleFrom(
               minimumSize: const Size.fromHeight(54),
             ),
-            child: const Text('Simpan perubahan profil'),
+            child: Text(
+              context.strings.isEnglish
+                  ? 'Save profile changes'
+                  : 'Simpan perubahan profil',
+            ),
           ),
         ],
       ),
@@ -255,40 +283,64 @@ class SettingsPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final settings = ref.watch(appStateProvider).settings;
+    final strings = context.strings;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Pengaturan aplikasi')),
+      appBar: AppBar(
+        title: Text(strings.isEnglish ? 'App settings' : 'Pengaturan aplikasi'),
+      ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
         children: [
           SwitchListTile(
             value: settings.biometricEnabled,
-            title: const Text('Kunci biometrik'),
-            subtitle: const Text('Aktifkan sidik jari atau face unlock'),
+            title: Text(
+              strings.isEnglish ? 'Biometric lock' : 'Kunci biometrik',
+            ),
+            subtitle: Text(
+              strings.isEnglish
+                  ? 'Enable fingerprint or face unlock'
+                  : 'Aktifkan sidik jari atau face unlock',
+            ),
             onChanged: (value) => ref
                 .read(appStateProvider.notifier)
                 .updateSettings(biometricEnabled: value),
           ),
           SwitchListTile(
             value: settings.smartSuggestionsEnabled,
-            title: const Text('Saran pengeluaran pintar'),
-            subtitle: const Text('Tampilkan insight pengeluaran otomatis'),
+            title: Text(
+              strings.isEnglish
+                  ? 'Smart spending suggestions'
+                  : 'Saran pengeluaran pintar',
+            ),
+            subtitle: Text(
+              strings.isEnglish
+                  ? 'Show automated spending insights'
+                  : 'Tampilkan insight pengeluaran otomatis',
+            ),
             onChanged: (value) => ref
                 .read(appStateProvider.notifier)
                 .updateSettings(smartSuggestionsEnabled: value),
           ),
           SwitchListTile(
             value: settings.darkModeEnabled,
-            title: const Text('Mode gelap'),
-            subtitle: const Text('Aktifkan tampilan gelap di seluruh aplikasi'),
+            title: Text(strings.isEnglish ? 'Dark mode' : 'Mode gelap'),
+            subtitle: Text(
+              strings.isEnglish
+                  ? 'Enable dark appearance across the app'
+                  : 'Aktifkan tampilan gelap di seluruh aplikasi',
+            ),
             onChanged: (value) => ref
                 .read(appStateProvider.notifier)
                 .updateSettings(darkModeEnabled: value),
           ),
-          const SizedBox(height: 12),
           DropdownButtonFormField<String>(
             initialValue: settings.currency,
-            decoration: const InputDecoration(labelText: 'Mata uang utama'),
+            decoration: InputDecoration(
+              labelText: strings.isEnglish
+                  ? 'Primary currency'
+                  : 'Mata uang utama',
+            ),
             items: const [
               DropdownMenuItem(value: 'IDR', child: Text('IDR - Rupiah')),
               DropdownMenuItem(value: 'USD', child: Text('USD - Dollar')),
@@ -306,13 +358,50 @@ class SettingsPage extends ConsumerWidget {
             },
           ),
           const SizedBox(height: 12),
+          const SizedBox(height: 12),
+          DropdownButtonFormField<String>(
+            initialValue: settings.language,
+            decoration: InputDecoration(
+              labelText: strings.isEnglish ? 'App language' : 'Bahasa aplikasi',
+            ),
+            items: [
+              DropdownMenuItem(
+                value: 'id',
+                child: Text(
+                  strings.isEnglish ? 'Indonesian' : 'Bahasa Indonesia',
+                ),
+              ),
+              const DropdownMenuItem(value: 'en', child: Text('English')),
+            ],
+            onChanged: (value) {
+              if (value != null) {
+                ref
+                    .read(appStateProvider.notifier)
+                    .updateSettings(language: value);
+              }
+            },
+          ),
+          const SizedBox(height: 12),
           DropdownButtonFormField<String>(
             initialValue: settings.reportFrequency,
-            decoration: const InputDecoration(labelText: 'Frekuensi laporan'),
-            items: const [
-              DropdownMenuItem(value: 'Mingguan', child: Text('Mingguan')),
-              DropdownMenuItem(value: 'Bulanan', child: Text('Bulanan')),
-              DropdownMenuItem(value: 'Tahunan', child: Text('Tahunan')),
+            decoration: InputDecoration(
+              labelText: strings.isEnglish
+                  ? 'Report frequency'
+                  : 'Frekuensi laporan',
+            ),
+            items: [
+              DropdownMenuItem(
+                value: 'weekly',
+                child: Text(strings.periodLabel('weekly')),
+              ),
+              DropdownMenuItem(
+                value: 'monthly',
+                child: Text(strings.periodLabel('monthly')),
+              ),
+              DropdownMenuItem(
+                value: 'yearly',
+                child: Text(strings.periodLabel('yearly')),
+              ),
             ],
             onChanged: (value) {
               if (value != null) {

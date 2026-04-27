@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:apk_money_tracker_insan/app/state/app_state_controller.dart';
+import 'package:apk_money_tracker_insan/core/localization/app_strings.dart';
 import 'package:apk_money_tracker_insan/core/models/transaction_entry.dart';
 import 'package:apk_money_tracker_insan/core/utils/formatters.dart';
 import 'package:apk_money_tracker_insan/shared/widgets/app_primitives.dart';
@@ -17,16 +18,16 @@ class _EntryPageState extends ConsumerState<EntryPage> {
   late final TextEditingController _titleController;
   late final TextEditingController _noteController;
   bool _isIncome = false;
-  String _selectedCategory = 'Makan & Minum';
+  String _selectedCategory = 'food';
   DateTime _selectedDate = DateTime.now();
 
   static const _expenseCategories = [
-    'Makan & Minum',
-    'Transportasi',
-    'Belanja Rumah',
-    'Gaya Hidup',
+    'food',
+    'transport',
+    'groceries',
+    'lifestyle',
   ];
-  static const _incomeCategories = ['Gaji', 'Freelance', 'Bonus'];
+  static const _incomeCategories = ['salary', 'freelance', 'bonus'];
 
   @override
   void initState() {
@@ -61,11 +62,14 @@ class _EntryPageState extends ConsumerState<EntryPage> {
   @override
   Widget build(BuildContext context) {
     final appState = ref.watch(appStateProvider);
+    final strings = context.strings;
     final categories = _isIncome ? _incomeCategories : _expenseCategories;
 
     return AppCanvas(
-      title: 'Tambah Transaksi',
-      subtitle: 'Form transaksi harian',
+      title: strings.isEnglish ? 'Add Transaction' : 'Tambah Transaksi',
+      subtitle: strings.isEnglish
+          ? 'Daily transaction form'
+          : 'Form transaksi harian',
       profileName: appState.user.fullName,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -76,21 +80,42 @@ class _EntryPageState extends ConsumerState<EntryPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Nominal transaksi',
+                  strings.isEnglish
+                      ? 'Transaction amount'
+                      : 'Nominal transaksi',
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
-                const SizedBox(height: 12),
-                TextField(
-                  controller: _amountController,
-                  keyboardType: TextInputType.number,
-                  style: Theme.of(context).textTheme.displaySmall,
-                  decoration: const InputDecoration(
-                    prefixText: 'Rp ',
-                    hintText: 'Masukkan nominal',
-                    border: InputBorder.none,
-                  ),
+                const SizedBox(height: 8),
+                Text(
+                  strings.isEnglish
+                      ? 'Enter the nominal value clearly before choosing type and category.'
+                      : 'Masukkan nominal transaksi terlebih dahulu sebelum memilih jenis dan kategori.',
+                  style: Theme.of(context).textTheme.bodyMedium,
                 ),
                 const SizedBox(height: 12),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 18,
+                    vertical: 10,
+                  ),
+                  decoration: BoxDecoration(
+                    color: panelAltColor(context),
+                    borderRadius: BorderRadius.circular(24),
+                  ),
+                  child: TextField(
+                    controller: _amountController,
+                    keyboardType: TextInputType.number,
+                    style: Theme.of(context).textTheme.displaySmall,
+                    decoration: InputDecoration(
+                      prefixText: 'Rp ',
+                      hintText: strings.isEnglish
+                          ? 'Enter amount'
+                          : 'Masukkan nominal',
+                      border: InputBorder.none,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 16),
                 Row(
                   children: [
                     Expanded(
@@ -133,7 +158,9 @@ class _EntryPageState extends ConsumerState<EntryPage> {
                 const AuthSectionLabel('Detail Transaksi'),
                 const SizedBox(height: 14),
                 AppTextField(
-                  label: 'Nama transaksi',
+                  label: strings.isEnglish
+                      ? 'Transaction title'
+                      : 'Nama transaksi',
                   controller: _titleController,
                   icon: Icons.edit_note_rounded,
                 ),
@@ -143,7 +170,7 @@ class _EntryPageState extends ConsumerState<EntryPage> {
                   runSpacing: 10,
                   children: categories.map((category) {
                     return CategoryChip(
-                      label: category,
+                      label: strings.categoryLabel(category),
                       icon: iconForCategory(category),
                       active: _selectedCategory == category,
                       onTap: () {
@@ -185,11 +212,18 @@ class _EntryPageState extends ConsumerState<EntryPage> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Tanggal transaksi',
+                              strings.isEnglish
+                                  ? 'Transaction date'
+                                  : 'Tanggal transaksi',
                               style: Theme.of(context).textTheme.titleMedium,
                             ),
                             const SizedBox(height: 4),
-                            Text(formatDateLabel(_selectedDate)),
+                            Text(
+                              formatDateLabel(
+                                _selectedDate,
+                                languageCode: strings.languageCode,
+                              ),
+                            ),
                           ],
                         ),
                       ),
@@ -202,7 +236,7 @@ class _EntryPageState extends ConsumerState<EntryPage> {
                     runSpacing: 10,
                     children: [
                       FilterChipCard(
-                        label: 'Hari ini',
+                        label: strings.isEnglish ? 'Today' : 'Hari ini',
                         active: DateUtils.isSameDay(
                           _selectedDate,
                           DateTime.now(),
@@ -214,7 +248,7 @@ class _EntryPageState extends ConsumerState<EntryPage> {
                         },
                       ),
                       FilterChipCard(
-                        label: 'Kemarin',
+                        label: strings.isEnglish ? 'Yesterday' : 'Kemarin',
                         active: DateUtils.isSameDay(
                           _selectedDate,
                           DateTime.now().subtract(const Duration(days: 1)),
@@ -228,7 +262,9 @@ class _EntryPageState extends ConsumerState<EntryPage> {
                         },
                       ),
                       FilterChipCard(
-                        label: 'Pilih tanggal',
+                        label: strings.isEnglish
+                            ? 'Pick date'
+                            : 'Pilih tanggal',
                         onTap: _pickTransactionDate,
                       ),
                     ],
@@ -240,7 +276,9 @@ class _EntryPageState extends ConsumerState<EntryPage> {
           const SizedBox(height: 20),
           SectionPanel(
             child: AppTextField(
-              label: 'Catatan transaksi',
+              label: strings.isEnglish
+                  ? 'Transaction note'
+                  : 'Catatan transaksi',
               controller: _noteController,
               icon: Icons.notes_rounded,
             ),
@@ -253,9 +291,11 @@ class _EntryPageState extends ConsumerState<EntryPage> {
               final note = _noteController.text.trim();
               if (amount == null || amount <= 0 || title.isEmpty) {
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
+                  SnackBar(
                     content: Text(
-                      'Lengkapi nama transaksi dan nominal terlebih dahulu.',
+                      strings.isEnglish
+                          ? 'Please complete the transaction title and amount first.'
+                          : 'Lengkapi nama transaksi dan nominal terlebih dahulu.',
                     ),
                   ),
                 );
@@ -271,7 +311,7 @@ class _EntryPageState extends ConsumerState<EntryPage> {
                 date: _selectedDate,
                 note: note,
                 icon: iconForCategory(_selectedCategory),
-                accountLabel: _isIncome ? 'Jago Pocket Income' : 'BCA Payroll',
+                accountLabel: _isIncome ? 'income_wallet' : 'payroll_account',
               );
 
               ref.read(appStateProvider.notifier).addTransaction(entry);
@@ -279,7 +319,9 @@ class _EntryPageState extends ConsumerState<EntryPage> {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
                   content: Text(
-                    '$title berhasil disimpan ke jurnal transaksi.',
+                    strings.isEnglish
+                        ? '$title was saved to the transaction journal.'
+                        : '$title berhasil disimpan ke jurnal transaksi.',
                   ),
                 ),
               );
@@ -296,7 +338,9 @@ class _EntryPageState extends ConsumerState<EntryPage> {
             style: FilledButton.styleFrom(
               minimumSize: const Size.fromHeight(58),
             ),
-            child: const Text('Simpan transaksi'),
+            child: Text(
+              strings.isEnglish ? 'Save transaction' : 'Simpan transaksi',
+            ),
           ),
         ],
       ),

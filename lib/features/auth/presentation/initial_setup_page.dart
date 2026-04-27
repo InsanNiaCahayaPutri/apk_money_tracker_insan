@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:apk_money_tracker_insan/app/state/app_state_controller.dart';
+import 'package:apk_money_tracker_insan/core/localization/app_strings.dart';
 import 'package:apk_money_tracker_insan/shared/widgets/app_primitives.dart';
 
 class InitialSetupPage extends ConsumerStatefulWidget {
@@ -27,6 +28,7 @@ class _InitialSetupPageState extends ConsumerState<InitialSetupPage> {
 
   @override
   Widget build(BuildContext context) {
+    final strings = context.strings;
     return Scaffold(
       body: Container(
         decoration: pageDecoration(context),
@@ -37,19 +39,25 @@ class _InitialSetupPageState extends ConsumerState<InitialSetupPage> {
               const HeroPanel(compact: true),
               const SizedBox(height: 24),
               Text(
-                'Atur saldo awal supaya catatan keuanganmu mulai dari angka yang benar.',
+                strings.isEnglish
+                    ? 'Set your opening balance so your financial records start from the right number.'
+                    : 'Atur saldo awal supaya catatan keuanganmu mulai dari angka yang benar.',
                 style: Theme.of(context).textTheme.displaySmall,
               ),
               const SizedBox(height: 12),
               Text(
-                'Saldo awal ini akan disimpan sebagai transaksi pertama. Setelah itu dashboard, statistik, dan laporan keuangan akan menghitung semuanya secara otomatis.',
+                strings.isEnglish
+                    ? 'This opening balance will be saved as your first transaction. After that, the dashboard, statistics, and reports will calculate everything automatically.'
+                    : 'Saldo awal ini akan disimpan sebagai transaksi pertama. Setelah itu dashboard, statistik, dan laporan keuangan akan menghitung semuanya secara otomatis.',
                 style: Theme.of(
                   context,
                 ).textTheme.bodyLarge?.copyWith(height: 1.5),
               ),
               const SizedBox(height: 24),
               AppTextField(
-                label: 'Saldo awal rekening utama',
+                label: strings.isEnglish
+                    ? 'Opening balance of main account'
+                    : 'Saldo awal rekening utama',
                 controller: _balanceController,
                 icon: Icons.account_balance_wallet_rounded,
                 keyboardType: TextInputType.number,
@@ -60,9 +68,11 @@ class _InitialSetupPageState extends ConsumerState<InitialSetupPage> {
                   final amount = int.tryParse(_balanceController.text.trim());
                   if (amount == null || amount <= 0) {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
+                      SnackBar(
                         content: Text(
-                          'Masukkan saldo awal dengan angka yang valid.',
+                          strings.isEnglish
+                              ? 'Enter a valid opening balance amount.'
+                              : 'Masukkan saldo awal dengan angka yang valid.',
                         ),
                       ),
                     );
@@ -73,7 +83,11 @@ class _InitialSetupPageState extends ConsumerState<InitialSetupPage> {
                 style: FilledButton.styleFrom(
                   minimumSize: const Size.fromHeight(58),
                 ),
-                child: const Text('Simpan saldo awal dan lanjutkan'),
+                child: Text(
+                  strings.isEnglish
+                      ? 'Save opening balance and continue'
+                      : 'Simpan saldo awal dan lanjutkan',
+                ),
               ),
             ],
           ),

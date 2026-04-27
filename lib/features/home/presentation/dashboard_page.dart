@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:apk_money_tracker_insan/app/state/app_state_controller.dart';
+import 'package:apk_money_tracker_insan/core/localization/app_strings.dart';
 import 'package:apk_money_tracker_insan/core/utils/formatters.dart';
 import 'package:apk_money_tracker_insan/shared/widgets/app_primitives.dart';
 
@@ -10,12 +11,15 @@ class DashboardPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final appState = ref.watch(appStateProvider);
+    final strings = context.strings;
     final summary = buildSummary(appState.transactions);
     final recentTransactions = appState.transactions.take(4).toList();
 
     return AppCanvas(
-      title: 'Ringkasan Keuangan',
-      subtitle: 'Minggu, 26 April 2026',
+      title: strings.isEnglish ? 'Financial Overview' : 'Ringkasan Keuangan',
+      subtitle: strings.isEnglish
+          ? 'Sunday, April 26 2026'
+          : 'Minggu, 26 April 2026',
       profileName: appState.user.fullName,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -26,12 +30,19 @@ class DashboardPage extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const AuthSectionLabel('Aksi Cepat'),
+                AuthSectionLabel(
+                  strings.isEnglish
+                      ? 'Access Recording & Reports'
+                      : 'Akses Pencatatan & Laporan',
+                ),
                 const SizedBox(height: 14),
                 QuickActionCard(
-                  title: 'Tambah pemasukan',
-                  subtitle:
-                      'Catat gaji, bonus, atau project baru tanpa buka menu lain.',
+                  title: strings.isEnglish
+                      ? 'Add transaction'
+                      : 'Tambah transaksi',
+                  subtitle: strings.isEnglish
+                      ? 'Open the transaction form to record income or expenses in one place.'
+                      : 'Buka form transaksi untuk mencatat pemasukan atau pengeluaran dalam satu tempat.',
                   icon: Icons.south_west_rounded,
                   color: const Color(0xFFA2CFCB),
                   onTap: () =>
@@ -39,9 +50,12 @@ class DashboardPage extends ConsumerWidget {
                 ),
                 const SizedBox(height: 14),
                 QuickActionCard(
-                  title: 'Lihat laporan',
-                  subtitle:
-                      'Buka statistik dan laporan keuangan tanpa harus mencari lagi.',
+                  title: strings.isEnglish
+                      ? 'Open statistics'
+                      : 'Buka statistik',
+                  subtitle: strings.isEnglish
+                      ? 'View cash flow charts and financial summaries without searching through menus.'
+                      : 'Lihat grafik arus kas dan ringkasan laporan keuangan tanpa mencari menu lain.',
                   icon: Icons.bar_chart_rounded,
                   color: const Color(0xFFFFDBD0),
                   onTap: () =>
@@ -52,16 +66,20 @@ class DashboardPage extends ConsumerWidget {
           ),
           const SizedBox(height: 24),
           SectionTitle(
-            title: 'Transaksi terbaru',
-            actionLabel: 'Buka jurnal',
+            title: strings.isEnglish
+                ? 'Recent transactions'
+                : 'Transaksi terbaru',
+            actionLabel: strings.isEnglish ? 'Open journal' : 'Buka jurnal',
             onTap: () => ref.read(appStateProvider.notifier).setCurrentIndex(2),
           ),
           const SizedBox(height: 12),
           if (recentTransactions.isEmpty)
-            const SectionPanel(
-              padding: EdgeInsets.all(20),
+            SectionPanel(
+              padding: const EdgeInsets.all(20),
               child: Text(
-                'Belum ada transaksi. Tambahkan transaksi pertamamu supaya dashboard mulai menghitung otomatis.',
+                strings.isEnglish
+                    ? 'No transactions yet. Add your first transaction so the dashboard starts calculating automatically.'
+                    : 'Belum ada transaksi. Tambahkan transaksi pertamamu supaya dashboard mulai menghitung otomatis.',
               ),
             ),
           ...recentTransactions.map(

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:apk_money_tracker_insan/app/state/app_state_controller.dart';
+import 'package:apk_money_tracker_insan/core/localization/app_strings.dart';
 import 'package:apk_money_tracker_insan/core/utils/app_colors.dart';
 import 'package:apk_money_tracker_insan/shared/widgets/app_primitives.dart';
 
@@ -15,27 +16,6 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
   final PageController _pageController = PageController();
   int _currentPage = 0;
 
-  static const _slides = [
-    (
-      title: 'Catat uang masuk dan keluar tanpa ribet.',
-      body:
-          'Mulai dari kebutuhan harian, gaji, bonus, sampai pemasukan freelance. Semua transaksi tersusun rapi di satu aplikasi.',
-      badge: 'TRANSAKSI HARIAN',
-    ),
-    (
-      title: 'Lihat statistik yang benar-benar membantu.',
-      body:
-          'Pantau arus kas, kebiasaan belanja, dan laporan keuangan pribadi dengan tampilan yang ringan dan mudah dibaca.',
-      badge: 'STATISTIK & LAPORAN',
-    ),
-    (
-      title: 'Mulai dari saldo awal yang sesuai kondisi kamu.',
-      body:
-          'Setelah masuk atau daftar, kamu bisa atur saldo awal supaya dashboard dan laporan langsung menghitung dari angka nyata.',
-      badge: 'SETUP PERTAMA',
-    ),
-  ];
-
   @override
   void dispose() {
     _pageController.dispose();
@@ -44,7 +24,25 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
 
   @override
   Widget build(BuildContext context) {
-    final slide = _slides[_currentPage];
+    final strings = context.strings;
+    final slides = [
+      (
+        title: strings.onboardingTitleOne,
+        body: strings.onboardingBodyOne,
+        badge: strings.onboardingDailyBadge,
+      ),
+      (
+        title: strings.onboardingTitleTwo,
+        body: strings.onboardingBodyTwo,
+        badge: strings.onboardingStatsBadge,
+      ),
+      (
+        title: strings.onboardingTitleThree,
+        body: strings.onboardingBodyThree,
+        badge: strings.onboardingSetupBadge,
+      ),
+    ];
+    final slide = slides[_currentPage];
     final theme = Theme.of(context);
 
     return Scaffold(
@@ -73,9 +71,9 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                         _currentPage = index;
                       });
                     },
-                    itemCount: _slides.length,
+                    itemCount: slides.length,
                     itemBuilder: (context, index) {
-                      final item = _slides[index];
+                      final item = slides[index];
                       return SingleChildScrollView(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -96,16 +94,14 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                               ),
                             ),
                             const SizedBox(height: 26),
-                            const SectionPanel(
-                              padding: EdgeInsets.all(18),
+                            SectionPanel(
+                              padding: const EdgeInsets.all(18),
                               child: Row(
                                 children: [
-                                  _SwipeBadge(),
-                                  SizedBox(width: 14),
+                                  const _SwipeBadge(),
+                                  const SizedBox(width: 14),
                                   Expanded(
-                                    child: Text(
-                                      'Geser ke kiri atau kanan untuk melihat ringkasan fitur sebelum mulai masuk ke aplikasi.',
-                                    ),
+                                    child: Text(strings.onboardingSwipeHint),
                                   ),
                                 ],
                               ),
@@ -118,7 +114,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                 ),
                 const SizedBox(height: 16),
                 Row(
-                  children: List.generate(_slides.length, (index) {
+                  children: List.generate(slides.length, (index) {
                     final active = index == _currentPage;
                     return AnimatedContainer(
                       duration: const Duration(milliseconds: 200),
@@ -137,7 +133,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                 const SizedBox(height: 18),
                 FilledButton(
                   onPressed: () {
-                    if (_currentPage < _slides.length - 1) {
+                    if (_currentPage < slides.length - 1) {
                       _pageController.nextPage(
                         duration: const Duration(milliseconds: 250),
                         curve: Curves.easeInOut,
@@ -150,9 +146,9 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                     minimumSize: const Size.fromHeight(58),
                   ),
                   child: Text(
-                    _currentPage == _slides.length - 1
-                        ? 'Lanjut ke metode masuk'
-                        : 'Lanjut slide berikutnya',
+                    _currentPage == slides.length - 1
+                        ? strings.continueToSignIn
+                        : strings.nextSlide,
                   ),
                 ),
               ],

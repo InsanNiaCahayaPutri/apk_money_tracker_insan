@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:apk_money_tracker_insan/app/state/app_state_controller.dart';
+import 'package:apk_money_tracker_insan/core/localization/app_strings.dart';
 import 'package:apk_money_tracker_insan/features/auth/presentation/register_page.dart';
 import 'package:apk_money_tracker_insan/shared/widgets/app_primitives.dart';
 
@@ -35,6 +36,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
     final theme = Theme.of(context);
     final appState = ref.watch(appStateProvider);
     final authMode = appState.selectedAuthMode;
+    final strings = context.strings;
 
     return Scaffold(
       body: Container(
@@ -47,12 +49,21 @@ class _LoginPageState extends ConsumerState<LoginPage> {
               children: [
                 const HeroPanel(compact: true),
                 const SizedBox(height: 24),
-                const AuthSectionLabel('Akses Akun'),
-                const SizedBox(height: 10),
-                Text('Masuk ke akun kamu', style: theme.textTheme.displaySmall),
+                AuthSectionLabel(
+                  strings.isEnglish ? 'Account Access' : 'Akses Akun',
+                ),
                 const SizedBox(height: 10),
                 Text(
-                  'Lanjutkan ke dashboard, jurnal, dan statistik keuangan dengan metode masuk yang paling nyaman buat kamu.',
+                  strings.isEnglish
+                      ? 'Sign in to your account'
+                      : 'Masuk ke akun kamu',
+                  style: theme.textTheme.displaySmall,
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  strings.isEnglish
+                      ? 'Continue to your dashboard, journal, and financial statistics with the sign-in method that feels most comfortable.'
+                      : 'Lanjutkan ke dashboard, jurnal, dan statistik keuangan dengan metode masuk yang paling nyaman buat kamu.',
                   style: theme.textTheme.bodyLarge?.copyWith(height: 1.5),
                 ),
                 const SizedBox(height: 20),
@@ -60,12 +71,17 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const AuthSectionLabel('Metode Cepat'),
+                      AuthSectionLabel(
+                        strings.isEnglish ? 'Quick Methods' : 'Metode Cepat',
+                      ),
                       const SizedBox(height: 14),
                       AuthOptionButton(
-                        label: 'Lanjutkan dengan Google',
-                        subtitle:
-                            'Masuk instan dengan akun utama yang paling sering dipakai.',
+                        label: strings.isEnglish
+                            ? 'Continue with Google'
+                            : 'Lanjutkan dengan Google',
+                        subtitle: strings.isEnglish
+                            ? 'Instant sign-in with the main account you use most often.'
+                            : 'Masuk instan dengan akun utama yang paling sering dipakai.',
                         icon: Icons.mail_outline_rounded,
                         highlight: authMode == 'Google',
                         onTap: () {
@@ -84,9 +100,12 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                       ),
                       const SizedBox(height: 12),
                       AuthOptionButton(
-                        label: 'Masuk dengan email',
-                        subtitle:
-                            'Cocok untuk login manual dengan alamat email aktif.',
+                        label: strings.isEnglish
+                            ? 'Sign in with email'
+                            : 'Masuk dengan email',
+                        subtitle: strings.isEnglish
+                            ? 'Best for manual sign-in using an active email address.'
+                            : 'Cocok untuk login manual dengan alamat email aktif.',
                         icon: Icons.alternate_email_rounded,
                         highlight: authMode == 'Email',
                         onTap: () => ref
@@ -95,9 +114,12 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                       ),
                       const SizedBox(height: 12),
                       AuthOptionButton(
-                        label: 'Masuk dengan nomor HP',
-                        subtitle:
-                            'Gunakan OTP atau PIN untuk akses cepat dari perangkat pribadi.',
+                        label: strings.isEnglish
+                            ? 'Sign in with phone number'
+                            : 'Masuk dengan nomor HP',
+                        subtitle: strings.isEnglish
+                            ? 'Use OTP or PIN for quick access from your personal device.'
+                            : 'Gunakan OTP atau PIN untuk akses cepat dari perangkat pribadi.',
                         icon: Icons.phone_iphone_rounded,
                         highlight: authMode == 'Phone',
                         onTap: () {
@@ -116,11 +138,15 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const AuthSectionLabel('Masuk Manual'),
+                      AuthSectionLabel(
+                        strings.isEnglish ? 'Manual Sign-In' : 'Masuk Manual',
+                      ),
                       const SizedBox(height: 14),
                       AppTextField(
                         label: authMode == 'Phone'
-                            ? 'Nomor HP atau ID OTP'
+                            ? (strings.isEnglish
+                                  ? 'Phone number or OTP ID'
+                                  : 'Nomor HP atau ID OTP')
                             : 'Email',
                         controller: _emailController,
                         icon: authMode == 'Phone'
@@ -130,7 +156,9 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                       const SizedBox(height: 16),
                       AppTextField(
                         label: authMode == 'Phone'
-                            ? 'Kode OTP / PIN'
+                            ? (strings.isEnglish
+                                  ? 'OTP code / PIN'
+                                  : 'Kode OTP / PIN')
                             : 'Password',
                         controller: _passwordController,
                         icon: Icons.lock_rounded,
@@ -156,8 +184,12 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                                 });
                               },
                             ),
-                            const Expanded(
-                              child: Text('Simpan sesi di perangkat ini'),
+                            Expanded(
+                              child: Text(
+                                strings.isEnglish
+                                    ? 'Keep this session on this device'
+                                    : 'Simpan sesi di perangkat ini',
+                              ),
                             ),
                           ],
                         ),
@@ -177,8 +209,12 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                         ),
                         child: Text(
                           authMode == 'Phone'
-                              ? 'Verifikasi dan masuk'
-                              : 'Masuk ke dashboard',
+                              ? (strings.isEnglish
+                                    ? 'Verify and sign in'
+                                    : 'Verifikasi dan masuk')
+                              : (strings.isEnglish
+                                    ? 'Sign in to dashboard'
+                                    : 'Masuk ke dashboard'),
                         ),
                       ),
                     ],
@@ -189,10 +225,14 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const AuthSectionLabel('Akun Baru'),
+                      AuthSectionLabel(
+                        strings.isEnglish ? 'New Account' : 'Akun Baru',
+                      ),
                       const SizedBox(height: 12),
                       Text(
-                        'Belum punya akun? Daftarkan akun baru lalu lanjutkan ke pengaturan saldo awal.',
+                        strings.isEnglish
+                            ? 'Do not have an account yet? Register a new account and continue to the opening balance setup.'
+                            : 'Belum punya akun? Daftarkan akun baru lalu lanjutkan ke pengaturan saldo awal.',
                         style: theme.textTheme.bodyMedium?.copyWith(
                           height: 1.5,
                         ),
@@ -209,7 +249,11 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                         style: OutlinedButton.styleFrom(
                           minimumSize: const Size.fromHeight(54),
                         ),
-                        child: const Text('Buat akun baru'),
+                        child: Text(
+                          strings.isEnglish
+                              ? 'Create new account'
+                              : 'Buat akun baru',
+                        ),
                       ),
                     ],
                   ),
