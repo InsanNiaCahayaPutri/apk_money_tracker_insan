@@ -47,103 +47,172 @@ class _LoginPageState extends ConsumerState<LoginPage> {
               children: [
                 const HeroPanel(compact: true),
                 const SizedBox(height: 24),
+                const AuthSectionLabel('Akses Akun'),
+                const SizedBox(height: 10),
                 Text('Masuk ke akun kamu', style: theme.textTheme.displaySmall),
                 const SizedBox(height: 10),
                 Text(
-                  'Pilih cara masuk yang paling nyaman. Semua opsi dibuat seperti alur aplikasi nyata agar mudah dipresentasikan dan dipahami.',
+                  'Lanjutkan ke dashboard, jurnal, dan statistik keuangan dengan metode masuk yang paling nyaman buat kamu.',
                   style: theme.textTheme.bodyLarge?.copyWith(height: 1.5),
                 ),
                 const SizedBox(height: 20),
-                AuthOptionButton(
-                  label: 'Lanjutkan dengan Google',
-                  icon: Icons.mail_outline_rounded,
-                  highlight: authMode == 'Google',
-                  onTap: () {
-                    ref.read(appStateProvider.notifier).setAuthMode('Google');
-                    _emailController.text = 'insan.rahman@gmail.com';
-                    _passwordController.text = 'Insan123!';
-                    ref
-                        .read(appStateProvider.notifier)
-                        .login(
-                          email: _emailController.text.trim(),
-                          fullName: 'Insan Rahman',
-                        );
-                  },
-                ),
-                const SizedBox(height: 12),
-                AuthOptionButton(
-                  label: 'Masuk dengan email',
-                  icon: Icons.alternate_email_rounded,
-                  highlight: authMode == 'Email',
-                  onTap: () =>
-                      ref.read(appStateProvider.notifier).setAuthMode('Email'),
-                ),
-                const SizedBox(height: 12),
-                AuthOptionButton(
-                  label: 'Masuk dengan nomor HP',
-                  icon: Icons.phone_iphone_rounded,
-                  highlight: authMode == 'Phone',
-                  onTap: () {
-                    ref.read(appStateProvider.notifier).setAuthMode('Phone');
-                    _emailController.text = '081233445566@otp.insan';
-                    _passwordController.text = 'OTP-2026';
-                  },
-                ),
-                const SizedBox(height: 20),
-                AppTextField(
-                  label: authMode == 'Phone' ? 'Nomor HP atau ID OTP' : 'Email',
-                  controller: _emailController,
-                  icon: authMode == 'Phone'
-                      ? Icons.phone_android_rounded
-                      : Icons.alternate_email_rounded,
-                ),
-                const SizedBox(height: 16),
-                AppTextField(
-                  label: authMode == 'Phone' ? 'Kode OTP / PIN' : 'Password',
-                  controller: _passwordController,
-                  icon: Icons.lock_rounded,
-                  obscureText: authMode != 'Phone',
-                ),
-                const SizedBox(height: 12),
-                Row(
-                  children: [
-                    Checkbox(
-                      value: _rememberMe,
-                      onChanged: (value) {
-                        setState(() {
-                          _rememberMe = value ?? true;
-                        });
-                      },
-                    ),
-                    const Expanded(child: Text('Simpan sesi di perangkat ini')),
-                  ],
-                ),
-                const SizedBox(height: 16),
-                FilledButton(
-                  onPressed: () {
-                    ref
-                        .read(appStateProvider.notifier)
-                        .login(
-                          email: _emailController.text.trim(),
-                          fullName: appState.user.fullName,
-                        );
-                  },
-                  style: FilledButton.styleFrom(
-                    minimumSize: const Size.fromHeight(58),
+                AuthSurface(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const AuthSectionLabel('Metode Cepat'),
+                      const SizedBox(height: 14),
+                      AuthOptionButton(
+                        label: 'Lanjutkan dengan Google',
+                        subtitle:
+                            'Masuk instan dengan akun utama yang paling sering dipakai.',
+                        icon: Icons.mail_outline_rounded,
+                        highlight: authMode == 'Google',
+                        onTap: () {
+                          ref
+                              .read(appStateProvider.notifier)
+                              .setAuthMode('Google');
+                          _emailController.text = 'insan.rahman@gmail.com';
+                          _passwordController.text = 'Insan123!';
+                          ref
+                              .read(appStateProvider.notifier)
+                              .login(
+                                email: _emailController.text.trim(),
+                                fullName: 'Insan Rahman',
+                              );
+                        },
+                      ),
+                      const SizedBox(height: 12),
+                      AuthOptionButton(
+                        label: 'Masuk dengan email',
+                        subtitle:
+                            'Cocok untuk login manual dengan alamat email aktif.',
+                        icon: Icons.alternate_email_rounded,
+                        highlight: authMode == 'Email',
+                        onTap: () => ref
+                            .read(appStateProvider.notifier)
+                            .setAuthMode('Email'),
+                      ),
+                      const SizedBox(height: 12),
+                      AuthOptionButton(
+                        label: 'Masuk dengan nomor HP',
+                        subtitle:
+                            'Gunakan OTP atau PIN untuk akses cepat dari perangkat pribadi.',
+                        icon: Icons.phone_iphone_rounded,
+                        highlight: authMode == 'Phone',
+                        onTap: () {
+                          ref
+                              .read(appStateProvider.notifier)
+                              .setAuthMode('Phone');
+                          _emailController.text = '081233445566@otp.insan';
+                          _passwordController.text = 'OTP-2026';
+                        },
+                      ),
+                    ],
                   ),
-                  child: const Text('Masuk ke dashboard'),
                 ),
-                const SizedBox(height: 12),
-                OutlinedButton(
-                  onPressed: () {
-                    Navigator.of(context).push(
-                      MaterialPageRoute(builder: (_) => const RegisterPage()),
-                    );
-                  },
-                  style: OutlinedButton.styleFrom(
-                    minimumSize: const Size.fromHeight(54),
+                const SizedBox(height: 18),
+                AuthSurface(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const AuthSectionLabel('Masuk Manual'),
+                      const SizedBox(height: 14),
+                      AppTextField(
+                        label: authMode == 'Phone'
+                            ? 'Nomor HP atau ID OTP'
+                            : 'Email',
+                        controller: _emailController,
+                        icon: authMode == 'Phone'
+                            ? Icons.phone_android_rounded
+                            : Icons.alternate_email_rounded,
+                      ),
+                      const SizedBox(height: 16),
+                      AppTextField(
+                        label: authMode == 'Phone'
+                            ? 'Kode OTP / PIN'
+                            : 'Password',
+                        controller: _passwordController,
+                        icon: Icons.lock_rounded,
+                        obscureText: authMode != 'Phone',
+                      ),
+                      const SizedBox(height: 14),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 4,
+                        ),
+                        decoration: BoxDecoration(
+                          color: panelAltColor(context),
+                          borderRadius: BorderRadius.circular(18),
+                        ),
+                        child: Row(
+                          children: [
+                            Checkbox(
+                              value: _rememberMe,
+                              onChanged: (value) {
+                                setState(() {
+                                  _rememberMe = value ?? true;
+                                });
+                              },
+                            ),
+                            const Expanded(
+                              child: Text('Simpan sesi di perangkat ini'),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 18),
+                      FilledButton(
+                        onPressed: () {
+                          ref
+                              .read(appStateProvider.notifier)
+                              .login(
+                                email: _emailController.text.trim(),
+                                fullName: appState.user.fullName,
+                              );
+                        },
+                        style: FilledButton.styleFrom(
+                          minimumSize: const Size.fromHeight(58),
+                        ),
+                        child: Text(
+                          authMode == 'Phone'
+                              ? 'Verifikasi dan masuk'
+                              : 'Masuk ke dashboard',
+                        ),
+                      ),
+                    ],
                   ),
-                  child: const Text('Buat akun baru'),
+                ),
+                const SizedBox(height: 18),
+                AuthSurface(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const AuthSectionLabel('Akun Baru'),
+                      const SizedBox(height: 12),
+                      Text(
+                        'Belum punya akun? Daftarkan akun baru lalu lanjutkan ke pengaturan saldo awal.',
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          height: 1.5,
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      OutlinedButton(
+                        onPressed: () {
+                          Navigator.of(context).push(
+                            MaterialPageRoute(
+                              builder: (_) => const RegisterPage(),
+                            ),
+                          );
+                        },
+                        style: OutlinedButton.styleFrom(
+                          minimumSize: const Size.fromHeight(54),
+                        ),
+                        child: const Text('Buat akun baru'),
+                      ),
+                    ],
+                  ),
                 ),
               ],
             ),

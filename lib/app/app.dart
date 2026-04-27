@@ -79,6 +79,52 @@ class MoneyTrackerApp extends ConsumerWidget {
             ? const Color(0xFF0B100F)
             : AppColors.paper,
         textTheme: textTheme,
+        filledButtonTheme: FilledButtonThemeData(
+          style: FilledButton.styleFrom(
+            backgroundColor: AppColors.deepTeal,
+            foregroundColor: Colors.white,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(22),
+            ),
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
+          ),
+        ),
+        outlinedButtonTheme: OutlinedButtonThemeData(
+          style: OutlinedButton.styleFrom(
+            foregroundColor: appTextColor,
+            side: BorderSide(
+              color: isDark ? const Color(0xFF29433D) : AppColors.mintStrong,
+            ),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(22),
+            ),
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
+          ),
+        ),
+        inputDecorationTheme: InputDecorationTheme(
+          filled: true,
+          fillColor: isDark ? const Color(0xFF18201D) : AppColors.paperElevated,
+          labelStyle: TextStyle(
+            color: appTextColor.withValues(alpha: 0.72),
+            fontWeight: FontWeight.w600,
+          ),
+          hintStyle: TextStyle(color: appTextColor.withValues(alpha: 0.48)),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(24),
+            borderSide: BorderSide.none,
+          ),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(24),
+            borderSide: BorderSide.none,
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(24),
+            borderSide: BorderSide(
+              color: AppColors.deepTeal.withValues(alpha: 0.32),
+              width: 1.2,
+            ),
+          ),
+        ),
         appBarTheme: AppBarTheme(
           backgroundColor: Colors.transparent,
           elevation: 0,
@@ -91,6 +137,15 @@ class MoneyTrackerApp extends ConsumerWidget {
           indicatorColor: (isDark ? AppColors.deepTeal : AppColors.mint)
               .withValues(alpha: 0.92),
           labelTextStyle: WidgetStatePropertyAll(textTheme.labelMedium),
+        ),
+        checkboxTheme: CheckboxThemeData(
+          fillColor: WidgetStateProperty.resolveWith((states) {
+            if (states.contains(WidgetState.selected)) {
+              return AppColors.deepTeal;
+            }
+            return isDark ? const Color(0xFF1D2926) : AppColors.paperElevated;
+          }),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
         ),
       ),
       home: const AppLaunchFlow(),

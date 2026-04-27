@@ -20,7 +20,7 @@ BoxDecoration pageDecoration(BuildContext context) {
 
   return const BoxDecoration(
     gradient: LinearGradient(
-      colors: [Color(0xFFFDFBF7), Color(0xFFF4EFE7)],
+      colors: [Color(0xFFFFFCF8), Color(0xFFF5EFE8), Color(0xFFEEF6F2)],
       begin: Alignment.topCenter,
       end: Alignment.bottomCenter,
     ),
@@ -28,7 +28,7 @@ BoxDecoration pageDecoration(BuildContext context) {
 }
 
 Color panelColor(BuildContext context) =>
-    isDarkMode(context) ? const Color(0xFF18201D) : Colors.white;
+    isDarkMode(context) ? const Color(0xFF18201D) : AppColors.paperElevated;
 
 Color panelAltColor(BuildContext context) =>
     isDarkMode(context) ? const Color(0xFF22302B) : AppColors.softSurface;
@@ -122,15 +122,43 @@ class AppTextField extends StatelessWidget {
       controller: controller,
       obscureText: obscureText,
       keyboardType: keyboardType,
-      decoration: InputDecoration(
-        labelText: label,
-        prefixIcon: Icon(icon),
-        filled: true,
-        fillColor: panelColor(context),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(24),
-          borderSide: BorderSide.none,
-        ),
+      decoration: InputDecoration(labelText: label, prefixIcon: Icon(icon)),
+    );
+  }
+}
+
+class AuthSurface extends StatelessWidget {
+  const AuthSurface({required this.child, super.key});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(22),
+      decoration: BoxDecoration(
+        color: panelColor(context).withValues(alpha: 0.94),
+        borderRadius: BorderRadius.circular(30),
+      ),
+      child: child,
+    );
+  }
+}
+
+class AuthSectionLabel extends StatelessWidget {
+  const AuthSectionLabel(this.label, {super.key});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Text(
+      label.toUpperCase(),
+      style: Theme.of(context).textTheme.labelMedium?.copyWith(
+        letterSpacing: 1.1,
+        fontWeight: FontWeight.w800,
+        color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.58),
       ),
     );
   }
@@ -173,6 +201,7 @@ class AuthOptionButton extends StatelessWidget {
     required this.label,
     required this.icon,
     required this.onTap,
+    this.subtitle,
     this.highlight = false,
     super.key,
   });
@@ -180,6 +209,7 @@ class AuthOptionButton extends StatelessWidget {
   final String label;
   final IconData icon;
   final VoidCallback onTap;
+  final String? subtitle;
   final bool highlight;
 
   @override
@@ -192,12 +222,49 @@ class AuthOptionButton extends StatelessWidget {
         decoration: BoxDecoration(
           color: highlight ? AppColors.mint : panelColor(context),
           borderRadius: BorderRadius.circular(22),
+          border: Border.all(
+            color: highlight
+                ? Colors.transparent
+                : Theme.of(context).colorScheme.onSurface.withValues(
+                    alpha: isDarkMode(context) ? 0.08 : 0.06,
+                  ),
+          ),
         ),
         child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(icon, color: AppColors.deepTeal),
+            Container(
+              width: 42,
+              height: 42,
+              decoration: BoxDecoration(
+                color: highlight
+                    ? Colors.white.withValues(alpha: 0.7)
+                    : panelAltColor(context),
+                borderRadius: BorderRadius.circular(14),
+              ),
+              child: Icon(icon, color: AppColors.deepTeal),
+            ),
             const SizedBox(width: 12),
-            Expanded(child: Text(label)),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(label, style: Theme.of(context).textTheme.titleMedium),
+                  if (subtitle != null) ...[
+                    const SizedBox(height: 4),
+                    Text(
+                      subtitle!,
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: Theme.of(
+                          context,
+                        ).colorScheme.onSurface.withValues(alpha: 0.7),
+                        height: 1.4,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
             const Icon(Icons.chevron_right_rounded),
           ],
         ),
