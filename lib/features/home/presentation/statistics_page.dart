@@ -25,13 +25,7 @@ class StatisticsPage extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(24),
-            decoration: BoxDecoration(
-              color: panelColor(context),
-              borderRadius: BorderRadius.circular(32),
-            ),
+          SectionPanel(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -67,46 +61,37 @@ class StatisticsPage extends ConsumerWidget {
               ],
             ),
           ),
-          const SizedBox(height: 20),
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(22),
-            decoration: BoxDecoration(
-              color: panelColor(context),
-              borderRadius: BorderRadius.circular(30),
-            ),
+          const SizedBox(height: 24),
+          SectionPanel(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  'Laporan arus kas',
-                  style: Theme.of(context).textTheme.titleLarge,
-                ),
+                const AuthSectionLabel('Ringkasan Nominal'),
                 const SizedBox(height: 14),
-                ReportRow(
+                SummaryMetricCard(
                   label: 'Total pemasukan',
                   value: hasTransactions
                       ? formatCurrency(summary.totalIncome)
                       : 'Belum ada data',
-                  valueColor: const Color(0xFF004D40),
+                  accentColor: const Color(0xFF004D40),
                 ),
-                const SizedBox(height: 10),
-                ReportRow(
+                const SizedBox(height: 14),
+                SummaryMetricCard(
                   label: 'Total pengeluaran',
                   value: hasTransactions
                       ? formatCurrency(summary.totalExpense)
                       : 'Belum ada data',
-                  valueColor: const Color(0xFFFF7043),
+                  accentColor: const Color(0xFFEA6A45),
                 ),
-                const SizedBox(height: 10),
-                ReportRow(
+                const SizedBox(height: 14),
+                SummaryMetricCard(
                   label: 'Arus kas bersih',
                   value: hasTransactions
                       ? formatCurrency(netCashflow)
                       : 'Belum ada data',
-                  valueColor: netCashflow >= 0
+                  accentColor: netCashflow >= 0
                       ? const Color(0xFF004D40)
-                      : const Color(0xFFFF7043),
+                      : const Color(0xFFEA6A45),
                 ),
                 const SizedBox(height: 18),
                 ClipRRect(
@@ -127,14 +112,8 @@ class StatisticsPage extends ConsumerWidget {
               ],
             ),
           ),
-          const SizedBox(height: 20),
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(22),
-            decoration: BoxDecoration(
-              color: panelColor(context),
-              borderRadius: BorderRadius.circular(30),
-            ),
+          const SizedBox(height: 24),
+          SectionPanel(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -147,14 +126,8 @@ class StatisticsPage extends ConsumerWidget {
               ],
             ),
           ),
-          const SizedBox(height: 20),
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(22),
-            decoration: BoxDecoration(
-              color: panelColor(context),
-              borderRadius: BorderRadius.circular(30),
-            ),
+          const SizedBox(height: 24),
+          SectionPanel(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: buildFinancialNotes(summary, hasTransactions),
@@ -166,31 +139,40 @@ class StatisticsPage extends ConsumerWidget {
   }
 }
 
-class ReportRow extends StatelessWidget {
-  const ReportRow({
+class SummaryMetricCard extends StatelessWidget {
+  const SummaryMetricCard({
     required this.label,
     required this.value,
-    required this.valueColor,
+    required this.accentColor,
     super.key,
   });
 
   final String label;
   final String value;
-  final Color valueColor;
+  final Color accentColor;
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Expanded(child: Text(label)),
-        Text(
-          value,
-          style: Theme.of(context).textTheme.titleMedium?.copyWith(
-            color: valueColor,
-            fontWeight: FontWeight.w800,
+    return Container(
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        color: panelAltColor(context),
+        borderRadius: BorderRadius.circular(22),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(label, style: Theme.of(context).textTheme.bodyMedium),
           ),
-        ),
-      ],
+          Text(
+            value,
+            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+              color: accentColor,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -206,7 +188,7 @@ class CashflowChart extends StatelessWidget {
 
     if (chartBars.isEmpty) {
       return Container(
-        height: 180,
+        height: 196,
         alignment: Alignment.center,
         decoration: BoxDecoration(
           color: panelAltColor(context),
@@ -237,10 +219,10 @@ class CashflowChart extends StatelessWidget {
                         heightFactor: bar.income,
                         color: const Color(0xFF004D40),
                       ),
-                      const SizedBox(width: 8),
+                      const SizedBox(width: 10),
                       _ChartBar(
                         heightFactor: bar.expense,
-                        color: const Color(0xFFFF7043),
+                        color: const Color(0xFFEA6A45),
                       ),
                     ],
                   ),

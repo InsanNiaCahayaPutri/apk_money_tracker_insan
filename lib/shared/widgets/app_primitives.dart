@@ -55,7 +55,7 @@ class AppCanvas extends StatelessWidget {
       decoration: pageDecoration(context),
       child: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(20, 8, 20, 120),
+          padding: const EdgeInsets.fromLTRB(22, 14, 22, 132),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -96,6 +96,61 @@ class AppCanvas extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+class SectionPanel extends StatelessWidget {
+  const SectionPanel({
+    required this.child,
+    this.padding = const EdgeInsets.all(22),
+    super.key,
+  });
+
+  final Widget child;
+  final EdgeInsetsGeometry padding;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: padding,
+      decoration: BoxDecoration(
+        color: panelColor(context),
+        borderRadius: BorderRadius.circular(30),
+      ),
+      child: child,
+    );
+  }
+}
+
+class MetaLine extends StatelessWidget {
+  const MetaLine({required this.icon, required this.label, super.key});
+
+  final IconData icon;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Icon(
+          icon,
+          size: 18,
+          color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6),
+        ),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Text(
+            label,
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+              color: Theme.of(
+                context,
+              ).colorScheme.onSurface.withValues(alpha: 0.82),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

@@ -30,20 +30,35 @@ class JournalPage extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Wrap(
-            spacing: 10,
-            runSpacing: 10,
-            children: filters.map((filter) {
-              return FilterChipCard(
-                label: filter,
-                active: appState.selectedHistoryFilter == filter,
-                onTap: () => ref
-                    .read(appStateProvider.notifier)
-                    .setHistoryFilter(filter),
-              );
-            }).toList(),
+          SectionPanel(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const AuthSectionLabel('Filter Riwayat'),
+                const SizedBox(height: 14),
+                Wrap(
+                  spacing: 10,
+                  runSpacing: 10,
+                  children: filters.map((filter) {
+                    return FilterChipCard(
+                      label: filter,
+                      active: appState.selectedHistoryFilter == filter,
+                      onTap: () => ref
+                          .read(appStateProvider.notifier)
+                          .setHistoryFilter(filter),
+                    );
+                  }).toList(),
+                ),
+              ],
+            ),
           ),
           const SizedBox(height: 24),
+          if (filteredTransactions.isEmpty)
+            const SectionPanel(
+              child: Text(
+                'Belum ada transaksi pada filter ini. Coba pilih kategori lain atau tambah transaksi baru.',
+              ),
+            ),
           ...filteredTransactions.map(
             (entry) => Padding(
               padding: const EdgeInsets.only(bottom: 12),

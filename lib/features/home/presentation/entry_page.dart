@@ -70,13 +70,8 @@ class _EntryPageState extends ConsumerState<EntryPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            width: double.infinity,
+          SectionPanel(
             padding: const EdgeInsets.all(24),
-            decoration: BoxDecoration(
-              color: panelColor(context),
-              borderRadius: BorderRadius.circular(32),
-            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -131,39 +126,43 @@ class _EntryPageState extends ConsumerState<EntryPage> {
             ),
           ),
           const SizedBox(height: 20),
-          AppTextField(
-            label: 'Nama transaksi',
-            controller: _titleController,
-            icon: Icons.edit_note_rounded,
-          ),
-          const SizedBox(height: 20),
-          Wrap(
-            spacing: 10,
-            runSpacing: 10,
-            children: categories.map((category) {
-              return CategoryChip(
-                label: category,
-                icon: iconForCategory(category),
-                active: _selectedCategory == category,
-                onTap: () {
-                  setState(() {
-                    _selectedCategory = category;
-                  });
-                },
-              );
-            }).toList(),
+          SectionPanel(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const AuthSectionLabel('Detail Transaksi'),
+                const SizedBox(height: 14),
+                AppTextField(
+                  label: 'Nama transaksi',
+                  controller: _titleController,
+                  icon: Icons.edit_note_rounded,
+                ),
+                const SizedBox(height: 18),
+                Wrap(
+                  spacing: 10,
+                  runSpacing: 10,
+                  children: categories.map((category) {
+                    return CategoryChip(
+                      label: category,
+                      icon: iconForCategory(category),
+                      active: _selectedCategory == category,
+                      onTap: () {
+                        setState(() {
+                          _selectedCategory = category;
+                        });
+                      },
+                    );
+                  }).toList(),
+                ),
+              ],
+            ),
           ),
           const SizedBox(height: 20),
           InkWell(
             onTap: _pickTransactionDate,
             borderRadius: BorderRadius.circular(24),
-            child: Container(
-              width: double.infinity,
+            child: SectionPanel(
               padding: const EdgeInsets.all(18),
-              decoration: BoxDecoration(
-                color: panelColor(context),
-                borderRadius: BorderRadius.circular(24),
-              ),
               child: Column(
                 children: [
                   Row(
@@ -239,10 +238,12 @@ class _EntryPageState extends ConsumerState<EntryPage> {
             ),
           ),
           const SizedBox(height: 20),
-          AppTextField(
-            label: 'Catatan transaksi',
-            controller: _noteController,
-            icon: Icons.notes_rounded,
+          SectionPanel(
+            child: AppTextField(
+              label: 'Catatan transaksi',
+              controller: _noteController,
+              icon: Icons.notes_rounded,
+            ),
           ),
           const SizedBox(height: 20),
           FilledButton(

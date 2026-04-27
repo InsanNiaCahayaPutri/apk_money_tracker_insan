@@ -19,13 +19,7 @@ class ProfilePage extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(24),
-            decoration: BoxDecoration(
-              color: panelColor(context),
-              borderRadius: BorderRadius.circular(32),
-            ),
+          SectionPanel(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -60,10 +54,24 @@ class ProfilePage extends ConsumerWidget {
                   ],
                 ),
                 const SizedBox(height: 18),
-                Text(appState.user.role),
-                Text(appState.user.city),
-                Text(appState.user.joinedLabel),
-                Text(appState.user.membershipLabel),
+                const AuthSectionLabel('Informasi Akun'),
+                const SizedBox(height: 14),
+                MetaLine(icon: Icons.badge_rounded, label: appState.user.role),
+                const SizedBox(height: 10),
+                MetaLine(
+                  icon: Icons.location_on_rounded,
+                  label: appState.user.city,
+                ),
+                const SizedBox(height: 10),
+                MetaLine(
+                  icon: Icons.calendar_month_rounded,
+                  label: appState.user.joinedLabel,
+                ),
+                const SizedBox(height: 10),
+                MetaLine(
+                  icon: Icons.workspace_premium_rounded,
+                  label: appState.user.membershipLabel,
+                ),
                 const SizedBox(height: 18),
                 Row(
                   children: [
@@ -340,7 +348,7 @@ class SettingsTile extends StatelessWidget {
       onTap: onTap,
       borderRadius: BorderRadius.circular(26),
       child: Container(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.all(22),
         decoration: BoxDecoration(
           color: panelColor(context),
           borderRadius: BorderRadius.circular(26),

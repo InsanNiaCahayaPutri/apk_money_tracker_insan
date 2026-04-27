@@ -21,31 +21,34 @@ class DashboardPage extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           BalanceHeroCard(summary: summary),
-          const SizedBox(height: 20),
-          Row(
-            children: [
-              Expanded(
-                child: QuickActionCard(
+          const SizedBox(height: 24),
+          SectionPanel(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const AuthSectionLabel('Aksi Cepat'),
+                const SizedBox(height: 14),
+                QuickActionCard(
                   title: 'Tambah pemasukan',
-                  subtitle: 'Catat gaji, bonus, atau project',
+                  subtitle:
+                      'Catat gaji, bonus, atau project baru tanpa buka menu lain.',
                   icon: Icons.south_west_rounded,
                   color: const Color(0xFFA2CFCB),
                   onTap: () =>
                       ref.read(appStateProvider.notifier).setCurrentIndex(1),
                 ),
-              ),
-              const SizedBox(width: 14),
-              Expanded(
-                child: QuickActionCard(
+                const SizedBox(height: 14),
+                QuickActionCard(
                   title: 'Lihat laporan',
-                  subtitle: 'Buka statistik dan laporan keuangan',
+                  subtitle:
+                      'Buka statistik dan laporan keuangan tanpa harus mencari lagi.',
                   icon: Icons.bar_chart_rounded,
                   color: const Color(0xFFFFDBD0),
                   onTap: () =>
                       ref.read(appStateProvider.notifier).setCurrentIndex(3),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
           const SizedBox(height: 24),
           SectionTitle(
@@ -55,14 +58,9 @@ class DashboardPage extends ConsumerWidget {
           ),
           const SizedBox(height: 12),
           if (recentTransactions.isEmpty)
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(
-                color: panelColor(context),
-                borderRadius: BorderRadius.circular(24),
-              ),
-              child: const Text(
+            const SectionPanel(
+              padding: EdgeInsets.all(20),
+              child: Text(
                 'Belum ada transaksi. Tambahkan transaksi pertamamu supaya dashboard mulai menghitung otomatis.',
               ),
             ),
@@ -100,7 +98,7 @@ class QuickActionCard extends StatelessWidget {
       onTap: onTap,
       borderRadius: BorderRadius.circular(28),
       child: Container(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.all(22),
         decoration: BoxDecoration(
           color: color,
           borderRadius: BorderRadius.circular(28),
@@ -108,10 +106,18 @@ class QuickActionCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(icon, color: const Color(0xFF1B1C1A)),
-            const SizedBox(height: 20),
+            Container(
+              width: 48,
+              height: 48,
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.58),
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: Icon(icon, color: const Color(0xFF1B1C1A)),
+            ),
+            const SizedBox(height: 18),
             Text(title, style: Theme.of(context).textTheme.titleLarge),
-            const SizedBox(height: 6),
+            const SizedBox(height: 8),
             Text(subtitle),
           ],
         ),

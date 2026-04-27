@@ -81,43 +81,28 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             const HeroPanel(),
-                            const SizedBox(height: 28),
+                            const SizedBox(height: 32),
                             Text(
                               item.title,
                               style: theme.textTheme.displayMedium?.copyWith(
                                 height: 1.06,
                               ),
                             ),
-                            const SizedBox(height: 16),
+                            const SizedBox(height: 18),
                             Text(
                               item.body,
                               style: theme.textTheme.bodyLarge?.copyWith(
                                 height: 1.55,
                               ),
                             ),
-                            const SizedBox(height: 22),
-                            Container(
-                              padding: const EdgeInsets.all(18),
-                              decoration: BoxDecoration(
-                                color: panelColor(context),
-                                borderRadius: BorderRadius.circular(24),
-                              ),
+                            const SizedBox(height: 26),
+                            const SectionPanel(
+                              padding: EdgeInsets.all(18),
                               child: Row(
                                 children: [
-                                  Container(
-                                    width: 48,
-                                    height: 48,
-                                    decoration: BoxDecoration(
-                                      color: panelAltColor(context),
-                                      borderRadius: BorderRadius.circular(16),
-                                    ),
-                                    child: const Icon(
-                                      Icons.swipe_rounded,
-                                      color: AppColors.deepTeal,
-                                    ),
-                                  ),
-                                  const SizedBox(width: 14),
-                                  const Expanded(
+                                  _SwipeBadge(),
+                                  SizedBox(width: 14),
+                                  Expanded(
                                     child: Text(
                                       'Geser ke kiri atau kanan untuk melihat ringkasan fitur sebelum mulai masuk ke aplikasi.',
                                     ),
@@ -175,6 +160,23 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
           ),
         ),
       ),
+    );
+  }
+}
+
+class _SwipeBadge extends StatelessWidget {
+  const _SwipeBadge();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 48,
+      height: 48,
+      decoration: BoxDecoration(
+        color: panelAltColor(context),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: const Icon(Icons.swipe_rounded, color: AppColors.deepTeal),
     );
   }
 }
