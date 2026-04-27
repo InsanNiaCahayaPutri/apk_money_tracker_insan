@@ -4,7 +4,7 @@ class AppSettings {
     this.smartSuggestionsEnabled = true,
     this.darkModeEnabled = false,
     this.currency = 'IDR',
-    this.language = 'Bahasa Indonesia',
+    this.language = 'id',
     this.reportFrequency = 'Bulanan',
   });
 

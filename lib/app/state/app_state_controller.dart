@@ -17,8 +17,8 @@ class AppStateController extends Notifier<AppState> {
       hasCompletedInitialSetup: false,
       isLoggedIn: false,
       currentIndex: 0,
-      selectedHistoryFilter: 'Semua',
-      periodFilter: 'Bulanan',
+      selectedHistoryFilter: 'all',
+      periodFilter: 'monthly',
       selectedAuthMode: 'Google',
       user: const UserProfile(
         fullName: 'Insan Rahman',
@@ -65,7 +65,7 @@ class AppStateController extends Notifier<AppState> {
     state = state.copyWith(
       isLoggedIn: false,
       currentIndex: 0,
-      selectedHistoryFilter: 'Semua',
+      selectedHistoryFilter: 'all',
     );
   }
 
@@ -73,13 +73,13 @@ class AppStateController extends Notifier<AppState> {
     final openingEntry = TransactionEntry(
       id: 'tx-opening-${DateTime.now().microsecondsSinceEpoch}',
       title: 'Saldo awal akun',
-      category: 'Saldo Awal',
+      category: 'opening_balance',
       amount: amount,
       isIncome: true,
       date: DateTime.now(),
       note: 'Saldo awal yang ditetapkan saat pertama kali memakai aplikasi',
-      icon: iconForCategory('Saldo Awal'),
-      accountLabel: 'Akun Utama',
+      icon: iconForCategory('opening_balance'),
+      accountLabel: 'main_account',
     );
 
     state = state.copyWith(
@@ -141,7 +141,7 @@ class AppStateController extends Notifier<AppState> {
     state = state.copyWith(
       transactions: [entry, ...state.transactions],
       currentIndex: 2,
-      selectedHistoryFilter: 'Semua',
+      selectedHistoryFilter: 'all',
     );
   }
 }

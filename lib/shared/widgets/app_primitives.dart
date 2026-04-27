@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:apk_money_tracker_insan/core/localization/app_strings.dart';
 import 'package:apk_money_tracker_insan/core/models/finance_summary.dart';
 import 'package:apk_money_tracker_insan/core/models/transaction_entry.dart';
 import 'package:apk_money_tracker_insan/core/utils/app_colors.dart';
@@ -478,9 +479,11 @@ class TransactionTile extends StatelessWidget {
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
                 const SizedBox(height: 4),
-                Text('${entry.category} - ${formatShortDateLabel(entry.date)}'),
+                Text(
+                  '${context.strings.categoryLabel(entry.category)} - ${formatShortDateLabel(entry.date, languageCode: context.strings.languageCode)}',
+                ),
                 const SizedBox(height: 4),
-                Text(entry.accountLabel),
+                Text(context.strings.accountLabel(entry.accountLabel)),
               ],
             ),
           ),
@@ -523,7 +526,7 @@ class BalanceHeroCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Saldo tersedia',
+            context.strings.isEnglish ? 'Available balance' : 'Saldo tersedia',
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
               color: Colors.white.withValues(alpha: 0.78),
             ),
@@ -540,10 +543,14 @@ class BalanceHeroCard extends StatelessWidget {
             children: [
               Expanded(
                 child: SummaryChip(
-                  label: 'Income bulan ini',
+                  label: context.strings.isEnglish
+                      ? 'Income this month'
+                      : 'Income bulan ini',
                   value: hasAnyValue
                       ? formatCurrency(summary.totalIncome)
-                      : 'Belum ada data',
+                      : (context.strings.isEnglish
+                            ? 'No data yet'
+                            : 'Belum ada data'),
                   background: AppColors.mint.withValues(alpha: 0.18),
                   foreground: Colors.white,
                 ),
@@ -551,10 +558,14 @@ class BalanceHeroCard extends StatelessWidget {
               const SizedBox(width: 12),
               Expanded(
                 child: SummaryChip(
-                  label: 'Expense bulan ini',
+                  label: context.strings.isEnglish
+                      ? 'Expense this month'
+                      : 'Expense bulan ini',
                   value: hasAnyValue
                       ? formatCurrency(summary.totalExpense)
-                      : 'Belum ada data',
+                      : (context.strings.isEnglish
+                            ? 'No data yet'
+                            : 'Belum ada data'),
                   background: Colors.white.withValues(alpha: 0.12),
                   foreground: Colors.white,
                 ),
@@ -675,33 +686,46 @@ class HeroPanel extends StatelessWidget {
           Positioned(
             right: 24,
             bottom: 32,
-            child: Container(
-              width: compact ? 132 : 154,
-              padding: const EdgeInsets.all(18),
-              decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.16),
-                borderRadius: BorderRadius.circular(28),
-              ),
-              child: const Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Icon(Icons.show_chart_rounded, color: Colors.white, size: 28),
-                  SizedBox(height: 16),
-                  Text(
-                    'Stabil',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 26,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  Text(
-                    'arus kas bulan ini',
-                    style: TextStyle(color: Colors.white70),
-                  ),
-                ],
-              ),
+            child: _HeroPulseCard(compact: compact),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _HeroPulseCard extends StatelessWidget {
+  const _HeroPulseCard({required this.compact});
+
+  final bool compact;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: compact ? 132 : 154,
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.16),
+        borderRadius: BorderRadius.circular(28),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Icon(Icons.show_chart_rounded, color: Colors.white, size: 28),
+          const SizedBox(height: 16),
+          Text(
+            context.strings.isEnglish ? 'Stable' : 'Stabil',
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 26,
+              fontWeight: FontWeight.w700,
             ),
+          ),
+          Text(
+            context.strings.isEnglish
+                ? 'cash flow this month'
+                : 'arus kas bulan ini',
+            style: const TextStyle(color: Colors.white70),
           ),
         ],
       ),

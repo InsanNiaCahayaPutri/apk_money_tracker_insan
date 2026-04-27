@@ -17,39 +17,69 @@ String formatCurrency(int amount) {
   return 'Rp $buffer';
 }
 
-String formatDateLabel(DateTime date) {
-  const months = [
-    'Jan',
-    'Feb',
-    'Mar',
-    'Apr',
-    'Mei',
-    'Jun',
-    'Jul',
-    'Agu',
-    'Sep',
-    'Okt',
-    'Nov',
-    'Des',
-  ];
+String formatDateLabel(DateTime date, {String languageCode = 'id'}) {
+  final months = languageCode == 'en'
+      ? const [
+          'Jan',
+          'Feb',
+          'Mar',
+          'Apr',
+          'May',
+          'Jun',
+          'Jul',
+          'Aug',
+          'Sep',
+          'Oct',
+          'Nov',
+          'Dec',
+        ]
+      : const [
+          'Jan',
+          'Feb',
+          'Mar',
+          'Apr',
+          'Mei',
+          'Jun',
+          'Jul',
+          'Agu',
+          'Sep',
+          'Okt',
+          'Nov',
+          'Des',
+        ];
   return '${date.day} ${months[date.month - 1]} ${date.year}';
 }
 
-String formatShortDateLabel(DateTime date) {
-  const months = [
-    'Jan',
-    'Feb',
-    'Mar',
-    'Apr',
-    'Mei',
-    'Jun',
-    'Jul',
-    'Agu',
-    'Sep',
-    'Okt',
-    'Nov',
-    'Des',
-  ];
+String formatShortDateLabel(DateTime date, {String languageCode = 'id'}) {
+  final months = languageCode == 'en'
+      ? const [
+          'Jan',
+          'Feb',
+          'Mar',
+          'Apr',
+          'May',
+          'Jun',
+          'Jul',
+          'Aug',
+          'Sep',
+          'Oct',
+          'Nov',
+          'Dec',
+        ]
+      : const [
+          'Jan',
+          'Feb',
+          'Mar',
+          'Apr',
+          'Mei',
+          'Jun',
+          'Jul',
+          'Agu',
+          'Sep',
+          'Okt',
+          'Nov',
+          'Des',
+        ];
   return '${date.day} ${months[date.month - 1]}';
 }
 
@@ -64,21 +94,21 @@ String initialsFor(String name) {
 
 IconData iconForCategory(String category) {
   switch (category) {
-    case 'Makan & Minum':
+    case 'food':
       return Icons.restaurant_rounded;
-    case 'Transportasi':
+    case 'transport':
       return Icons.train_rounded;
-    case 'Belanja Rumah':
+    case 'groceries':
       return Icons.local_grocery_store_rounded;
-    case 'Gaya Hidup':
+    case 'lifestyle':
       return Icons.spa_rounded;
-    case 'Gaji':
+    case 'salary':
       return Icons.wallet_rounded;
-    case 'Freelance':
+    case 'freelance':
       return Icons.laptop_mac_rounded;
-    case 'Bonus':
+    case 'bonus':
       return Icons.card_giftcard_rounded;
-    case 'Saldo Awal':
+    case 'opening_balance':
       return Icons.flag_rounded;
     default:
       return Icons.payments_rounded;
@@ -112,13 +142,13 @@ List<TransactionEntry> filterTransactions({
   required List<TransactionEntry> transactions,
   required String filter,
 }) {
-  if (filter == 'Semua') {
+  if (filter == 'all') {
     return transactions;
   }
-  if (filter == 'Income') {
+  if (filter == 'income') {
     return transactions.where((tx) => tx.isIncome).toList();
   }
-  if (filter == 'Expense') {
+  if (filter == 'expense') {
     return transactions.where((tx) => !tx.isIncome).toList();
   }
   return transactions.where((tx) => tx.category == filter).toList();
