@@ -33,11 +33,12 @@ class AppStrings {
 
   String get appName => 'Insan Money Tracker';
   String get appDescription => isEnglish
-      ? 'Track income, expenses, and personal financial reports in one tidy flow.'
-      : 'Catat pemasukan, pengeluaran, dan laporan keuangan harian dalam satu alur yang rapi.';
+      ? 'Track daily money flow, monitor spending, and keep your finances in order.'
+      : 'Catat arus uang harian, pantau pengeluaran, dan jaga keuangan tetap rapi.';
   String get splashLoading => isEnglish
-      ? 'Preparing your finance workspace'
-      : 'Menyiapkan workspace keuanganmu';
+      ? 'Getting everything ready for you'
+      : 'Menyiapkan semuanya untuk kamu';
+  String get splashIconPlaceholder => isEnglish ? 'Logo' : 'Logo';
 
   String get onboardingDailyBadge =>
       isEnglish ? 'DAILY TRANSACTIONS' : 'TRANSAKSI HARIAN';
@@ -46,8 +47,8 @@ class AppStrings {
   String get onboardingSetupBadge =>
       isEnglish ? 'FIRST SETUP' : 'SETUP PERTAMA';
   String get onboardingSwipeHint => isEnglish
-      ? 'Swipe left or right to review the key features before entering the app.'
-      : 'Geser ke kiri atau kanan untuk melihat ringkasan fitur sebelum mulai masuk ke aplikasi.';
+      ? 'Swipe to preview the main features before you continue.'
+      : 'Geser untuk melihat fitur utama sebelum lanjut masuk.';
 
   String get onboardingTitleOne => isEnglish
       ? 'Track money in and out without the hassle.'
@@ -71,6 +72,14 @@ class AppStrings {
       isEnglish ? 'Continue to next slide' : 'Lanjut slide berikutnya';
   String get continueToSignIn =>
       isEnglish ? 'Continue to sign-in methods' : 'Lanjut ke metode masuk';
+  String get onboardingCardTitle =>
+      isEnglish ? 'What you can do here' : 'Yang bisa kamu lakukan';
+  String get onboardingCardHighlight => isEnglish
+      ? 'Daily records, monthly reports, and balances that update automatically.'
+      : 'Catatan harian, laporan bulanan, dan saldo yang terbarui otomatis.';
+  String get onboardingCardHint => isEnglish
+      ? 'Everything is prepared so you can start tracking right away.'
+      : 'Semuanya disiapkan supaya kamu bisa langsung mulai mencatat.';
 
   String get home => isEnglish ? 'Home' : 'Beranda';
   String get transactions => isEnglish ? 'Transactions' : 'Transaksi';
@@ -99,10 +108,15 @@ class AppStrings {
 
   String filterLabel(String key) => switch (key) {
     'all' => isEnglish ? 'All' : 'Semua',
-    'income' => 'Income',
-    'expense' => 'Expense',
+    'income' => isEnglish ? 'Income' : 'Pemasukan',
+    'expense' => isEnglish ? 'Expense' : 'Pengeluaran',
     'food' => categoryLabel('food'),
     'transport' => categoryLabel('transport'),
+    'groceries' => categoryLabel('groceries'),
+    'lifestyle' => categoryLabel('lifestyle'),
+    'salary' => categoryLabel('salary'),
+    'freelance' => categoryLabel('freelance'),
+    'bonus' => categoryLabel('bonus'),
     _ => key,
   };
 

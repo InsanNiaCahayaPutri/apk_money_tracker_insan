@@ -8,6 +8,10 @@ void main() {
   testWidgets('supports onboarding login transaction and logout flow', (
     tester,
   ) async {
+    Future<void> settleStep() async {
+      await tester.pump(const Duration(milliseconds: 450));
+    }
+
     final container = ProviderContainer();
     addTearDown(container.dispose);
 
@@ -20,34 +24,34 @@ void main() {
 
     expect(find.text('Insan Money Tracker'), findsOneWidget);
     await tester.pump(const Duration(milliseconds: 1700));
-    await tester.pumpAndSettle();
+    await settleStep();
 
     expect(find.text('Lanjut slide berikutnya'), findsOneWidget);
 
     await tester.tap(find.text('Lanjut slide berikutnya'));
-    await tester.pumpAndSettle();
+    await settleStep();
     await tester.tap(find.text('Lanjut slide berikutnya'));
-    await tester.pumpAndSettle();
+    await settleStep();
     await tester.tap(find.text('Lanjut ke metode masuk'));
-    await tester.pumpAndSettle();
+    await settleStep();
 
     expect(find.text('Masuk ke dashboard'), findsOneWidget);
 
     await tester.ensureVisible(find.text('Masuk ke dashboard'));
     await tester.tap(find.text('Masuk ke dashboard'));
-    await tester.pumpAndSettle();
+    await settleStep();
 
     expect(
       find.text('Simpan saldo awal dan lanjutkan', skipOffstage: false),
       findsOneWidget,
     );
     container.read(appStateProvider.notifier).setInitialBalance(3500000);
-    await tester.pumpAndSettle();
+    await settleStep();
 
     expect(find.text('Ringkasan Keuangan'), findsOneWidget);
 
     await tester.tap(find.text('Transaksi'));
-    await tester.pumpAndSettle();
+    await settleStep();
 
     await tester.enterText(find.byType(TextField).at(0), '165000');
     await tester.enterText(find.byType(TextField).at(1), 'Makan siang tim');
@@ -57,19 +61,19 @@ void main() {
     );
     await tester.ensureVisible(find.text('Simpan transaksi'));
     await tester.tap(find.text('Simpan transaksi'));
-    await tester.pumpAndSettle();
+    await settleStep();
 
     expect(find.text('Makan siang tim'), findsOneWidget);
 
     await tester.tap(find.text('Profil'));
-    await tester.pumpAndSettle();
+    await settleStep();
 
     await tester.ensureVisible(find.text('Keluar dari akun'));
     await tester.tap(find.text('Keluar dari akun'));
-    await tester.pumpAndSettle();
+    await settleStep();
 
     await tester.tap(find.text('Keluar').last);
-    await tester.pumpAndSettle();
+    await settleStep();
 
     expect(find.text('Masuk ke dashboard'), findsOneWidget);
   });

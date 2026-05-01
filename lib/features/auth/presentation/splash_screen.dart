@@ -65,7 +65,7 @@ class _SplashScreenState extends State<SplashScreen> {
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        context.strings.isEnglish ? 'App Icon' : 'Icon App',
+                        context.strings.splashIconPlaceholder,
                         style: Theme.of(context).textTheme.labelMedium
                             ?.copyWith(
                               color: Colors.white.withValues(alpha: 0.82),

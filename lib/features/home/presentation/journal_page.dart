@@ -8,12 +8,27 @@ import 'package:apk_money_tracker_insan/shared/widgets/app_primitives.dart';
 class JournalPage extends ConsumerWidget {
   const JournalPage({super.key});
 
-  static const filters = ['all', 'income', 'expense', 'food', 'transport'];
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final appState = ref.watch(appStateProvider);
     final strings = context.strings;
+    final dynamicCategories = appState.transactions
+        .where((entry) => entry.category != 'opening_balance')
+        .map((entry) => entry.category)
+        .toSet()
+        .toList()
+      ..sort();
+    final filters = [
+      'all',
+      'income',
+      'expense',
+      ...dynamicCategories,
+      if (!dynamicCategories.contains(appState.selectedHistoryFilter) &&
+          appState.selectedHistoryFilter != 'all' &&
+          appState.selectedHistoryFilter != 'income' &&
+          appState.selectedHistoryFilter != 'expense')
+        appState.selectedHistoryFilter,
+    ];
     final filteredTransactions = filterTransactions(
       transactions: appState.transactions,
       filter: appState.selectedHistoryFilter,
@@ -29,10 +44,12 @@ class JournalPage extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SectionPanel(
-            child: Column(
+              child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const AuthSectionLabel('Filter Riwayat'),
+                AuthSectionLabel(
+                  strings.isEnglish ? 'Transaction filters' : 'Filter riwayat',
+                ),
                 const SizedBox(height: 14),
                 Wrap(
                   spacing: 10,

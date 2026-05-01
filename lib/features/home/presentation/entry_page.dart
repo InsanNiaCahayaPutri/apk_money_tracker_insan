@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:apk_money_tracker_insan/app/state/app_state_controller.dart';
 import 'package:apk_money_tracker_insan/core/localization/app_strings.dart';
 import 'package:apk_money_tracker_insan/core/models/transaction_entry.dart';
+import 'package:apk_money_tracker_insan/core/utils/app_colors.dart';
 import 'package:apk_money_tracker_insan/core/utils/formatters.dart';
 import 'package:apk_money_tracker_insan/shared/widgets/app_primitives.dart';
 
@@ -64,6 +65,10 @@ class _EntryPageState extends ConsumerState<EntryPage> {
     final appState = ref.watch(appStateProvider);
     final strings = context.strings;
     final categories = _isIncome ? _incomeCategories : _expenseCategories;
+    final amountAccent = _isIncome ? AppColors.deepTeal : AppColors.coral;
+    final amountSurface = _isIncome
+        ? const Color(0xFFDDF3EE)
+        : const Color(0xFFFFE8E0);
 
     return AppCanvas(
       title: strings.isEnglish ? 'Add Transaction' : 'Tambah Transaksi',
@@ -85,34 +90,61 @@ class _EntryPageState extends ConsumerState<EntryPage> {
                       : 'Nominal transaksi',
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
-                const SizedBox(height: 8),
-                Text(
-                  strings.isEnglish
-                      ? 'Enter the nominal value clearly before choosing type and category.'
-                      : 'Masukkan nominal transaksi terlebih dahulu sebelum memilih jenis dan kategori.',
-                  style: Theme.of(context).textTheme.bodyMedium,
-                ),
-                const SizedBox(height: 12),
+                const SizedBox(height: 14),
                 Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 18,
-                    vertical: 10,
-                  ),
+                  padding: const EdgeInsets.symmetric(horizontal: 18),
+                  height: 86,
+                  alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    color: panelAltColor(context),
-                    borderRadius: BorderRadius.circular(24),
-                  ),
-                  child: TextField(
-                    controller: _amountController,
-                    keyboardType: TextInputType.number,
-                    style: Theme.of(context).textTheme.displaySmall,
-                    decoration: InputDecoration(
-                      prefixText: 'Rp ',
-                      hintText: strings.isEnglish
-                          ? 'Enter amount'
-                          : 'Masukkan nominal',
-                      border: InputBorder.none,
+                    color: amountSurface,
+                    borderRadius: BorderRadius.circular(26),
+                    border: Border.all(
+                      color: amountAccent.withValues(alpha: 0.12),
                     ),
+                  ),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 46,
+                        height: 46,
+                        decoration: BoxDecoration(
+                          color: Colors.white.withValues(alpha: 0.82),
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                        child: Icon(
+                          _isIncome
+                              ? Icons.south_west_rounded
+                              : Icons.north_east_rounded,
+                          color: amountAccent,
+                        ),
+                      ),
+                      const SizedBox(width: 14),
+                      Text(
+                        'Rp',
+                        style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                          color: amountAccent,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: TextField(
+                          controller: _amountController,
+                          keyboardType: TextInputType.number,
+                          style: Theme.of(context).textTheme.headlineMedium
+                              ?.copyWith(
+                                color: amountAccent,
+                                fontWeight: FontWeight.w800,
+                              ),
+                          decoration: InputDecoration(
+                            hintText: strings.isEnglish
+                                ? '0'
+                                : '0',
+                            border: InputBorder.none,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
                 const SizedBox(height: 16),
@@ -122,7 +154,7 @@ class _EntryPageState extends ConsumerState<EntryPage> {
                       child: SegmentButton(
                         label: 'Expense',
                         selected: !_isIncome,
-                        color: const Color(0xFFFFDBD0),
+                        color: const Color(0xFFFFD9CF),
                         onTap: () {
                           setState(() {
                             _isIncome = false;
@@ -136,7 +168,7 @@ class _EntryPageState extends ConsumerState<EntryPage> {
                       child: SegmentButton(
                         label: 'Income',
                         selected: _isIncome,
-                        color: const Color(0xFFBEEBE7),
+                        color: const Color(0xFFCFEFE9),
                         onTap: () {
                           setState(() {
                             _isIncome = true;

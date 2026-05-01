@@ -94,17 +94,13 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                               ),
                             ),
                             const SizedBox(height: 26),
-                            SectionPanel(
-                              padding: const EdgeInsets.all(18),
-                              child: Row(
-                                children: [
-                                  const _SwipeBadge(),
-                                  const SizedBox(width: 14),
-                                  Expanded(
-                                    child: Text(strings.onboardingSwipeHint),
-                                  ),
-                                ],
-                              ),
+                            _OnboardingInfoCard(
+                              currentPage: index,
+                              totalPages: slides.length,
+                              title: strings.onboardingCardTitle,
+                              highlight: strings.onboardingCardHighlight,
+                              hint: strings.onboardingCardHint,
+                              swipeHint: strings.onboardingSwipeHint,
                             ),
                           ],
                         ),
@@ -160,19 +156,115 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
   }
 }
 
-class _SwipeBadge extends StatelessWidget {
-  const _SwipeBadge();
+class _OnboardingInfoCard extends StatelessWidget {
+  const _OnboardingInfoCard({
+    required this.currentPage,
+    required this.totalPages,
+    required this.title,
+    required this.highlight,
+    required this.hint,
+    required this.swipeHint,
+  });
+
+  final int currentPage;
+  final int totalPages;
+  final String title;
+  final String highlight;
+  final String hint;
+  final String swipeHint;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return SectionPanel(
+      padding: const EdgeInsets.all(20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 48,
+                height: 48,
+                decoration: BoxDecoration(
+                  color: panelAltColor(context),
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: const Icon(
+                  Icons.swipe_rounded,
+                  color: AppColors.deepTeal,
+                ),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(title, style: theme.textTheme.titleMedium),
+                    const SizedBox(height: 4),
+                    Text(
+                      '0${currentPage + 1}/0$totalPages',
+                      style: theme.textTheme.labelMedium?.copyWith(
+                        color: theme.colorScheme.onSurface.withValues(
+                          alpha: 0.58,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 18),
+          _OnboardingPoint(
+            icon: Icons.check_circle_rounded,
+            text: highlight,
+          ),
+          const SizedBox(height: 12),
+          _OnboardingPoint(
+            icon: Icons.tips_and_updates_rounded,
+            text: hint,
+          ),
+          const SizedBox(height: 16),
+          Text(
+            swipeHint,
+            style: theme.textTheme.bodyMedium?.copyWith(height: 1.5),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _OnboardingPoint extends StatelessWidget {
+  const _OnboardingPoint({required this.icon, required this.text});
+
+  final IconData icon;
+  final String text;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 48,
-      height: 48,
+      padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: panelAltColor(context),
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(20),
       ),
-      child: const Icon(Icons.swipe_rounded, color: AppColors.deepTeal),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, size: 18, color: AppColors.deepTeal),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              text,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                height: 1.45,
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

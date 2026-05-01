@@ -56,7 +56,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
               const HeroPanel(compact: true),
               const SizedBox(height: 20),
               AuthSectionLabel(
-                strings.isEnglish ? 'Account Registration' : 'Pendaftaran Akun',
+                strings.isEnglish ? 'Create your account' : 'Buat akun kamu',
               ),
               const SizedBox(height: 10),
               Text(
@@ -78,9 +78,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     AuthSectionLabel(
-                      strings.isEnglish
-                          ? 'Primary Identity'
-                          : 'Identitas Utama',
+                      strings.isEnglish ? 'Account details' : 'Detail akun',
                     ),
                     const SizedBox(height: 14),
                     AppTextField(

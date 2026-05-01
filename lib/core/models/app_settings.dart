@@ -5,7 +5,7 @@ class AppSettings {
     this.darkModeEnabled = false,
     this.currency = 'IDR',
     this.language = 'id',
-    this.reportFrequency = 'Bulanan',
+    this.reportFrequency = 'monthly',
   });
 
   final bool biometricEnabled;

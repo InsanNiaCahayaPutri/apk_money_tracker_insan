@@ -142,8 +142,8 @@ class ProfilePage extends ConsumerWidget {
             icon: Icons.logout_rounded,
             title: strings.isEnglish ? 'Sign out' : 'Keluar dari akun',
             subtitle: strings.isEnglish
-                ? 'Return to the sign-in page like a real app'
-                : 'Kembali ke halaman masuk seperti aplikasi nyata',
+                ? 'Return safely to the sign-in page'
+                : 'Kembali dengan aman ke halaman masuk',
             onTap: () async {
               final confirmed = await showDialog<bool>(
                 context: context,
@@ -155,8 +155,8 @@ class ProfilePage extends ConsumerWidget {
                   ),
                   content: Text(
                     strings.isEnglish
-                        ? 'You will return to the login page, but demo data will remain available for the next simulation.'
-                        : 'Kamu akan kembali ke halaman login, tetapi data demo tetap tersedia untuk simulasi berikutnya.',
+                        ? 'You will be returned to the sign-in page and can log back in at any time.'
+                        : 'Kamu akan kembali ke halaman login dan bisa masuk lagi kapan saja.',
                   ),
                   actions: [
                     TextButton(
@@ -292,6 +292,18 @@ class SettingsPage extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
         children: [
+          SectionPanel(
+            padding: const EdgeInsets.all(18),
+            child: Text(
+              strings.isEnglish
+                  ? 'Adjust the app to match how you manage your daily finances.'
+                  : 'Sesuaikan aplikasi dengan cara kamu mengelola keuangan harian.',
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                height: 1.5,
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
           SwitchListTile(
             value: settings.biometricEnabled,
             title: Text(
@@ -357,7 +369,6 @@ class SettingsPage extends ConsumerWidget {
               }
             },
           ),
-          const SizedBox(height: 12),
           const SizedBox(height: 12),
           DropdownButtonFormField<String>(
             initialValue: settings.language,

@@ -72,7 +72,9 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       AuthSectionLabel(
-                        strings.isEnglish ? 'Quick Methods' : 'Metode Cepat',
+                        strings.isEnglish
+                            ? 'Choose a sign-in option'
+                            : 'Pilih cara masuk',
                       ),
                       const SizedBox(height: 14),
                       AuthOptionButton(
@@ -80,8 +82,8 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                             ? 'Continue with Google'
                             : 'Lanjutkan dengan Google',
                         subtitle: strings.isEnglish
-                            ? 'Instant sign-in with the main account you use most often.'
-                            : 'Masuk instan dengan akun utama yang paling sering dipakai.',
+                            ? 'Use the Google account you rely on every day.'
+                            : 'Gunakan akun Google yang biasa kamu pakai setiap hari.',
                         icon: Icons.mail_outline_rounded,
                         highlight: authMode == 'Google',
                         onTap: () {
@@ -104,8 +106,8 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                             ? 'Sign in with email'
                             : 'Masuk dengan email',
                         subtitle: strings.isEnglish
-                            ? 'Best for manual sign-in using an active email address.'
-                            : 'Cocok untuk login manual dengan alamat email aktif.',
+                            ? 'Sign in with an active email address.'
+                            : 'Masuk dengan alamat email aktif.',
                         icon: Icons.alternate_email_rounded,
                         highlight: authMode == 'Email',
                         onTap: () => ref
@@ -118,8 +120,8 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                             ? 'Sign in with phone number'
                             : 'Masuk dengan nomor HP',
                         subtitle: strings.isEnglish
-                            ? 'Use OTP or PIN for quick access from your personal device.'
-                            : 'Gunakan OTP atau PIN untuk akses cepat dari perangkat pribadi.',
+                            ? 'Access your account with OTP or PIN from your phone.'
+                            : 'Akses akun dengan OTP atau PIN dari nomor HP kamu.',
                         icon: Icons.phone_iphone_rounded,
                         highlight: authMode == 'Phone',
                         onTap: () {
@@ -139,7 +141,9 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       AuthSectionLabel(
-                        strings.isEnglish ? 'Manual Sign-In' : 'Masuk Manual',
+                        strings.isEnglish
+                            ? 'Email or phone details'
+                            : 'Email atau nomor HP',
                       ),
                       const SizedBox(height: 14),
                       AppTextField(
@@ -226,7 +230,9 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       AuthSectionLabel(
-                        strings.isEnglish ? 'New Account' : 'Akun Baru',
+                        strings.isEnglish
+                            ? 'Need a new account?'
+                            : 'Belum punya akun?',
                       ),
                       const SizedBox(height: 12),
                       Text(
