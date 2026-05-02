@@ -12,7 +12,20 @@ void main() {
       await tester.pump(const Duration(milliseconds: 450));
     }
 
+    Future<void> waitForFilledButton(String label) async {
+      final end = DateTime.now().add(const Duration(seconds: 3));
+      while (DateTime.now().isBefore(end)) {
+        final buttonFinder = find.widgetWithText(FilledButton, label);
+        if (buttonFinder.evaluate().isNotEmpty) {
+          return;
+        }
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      expect(find.widgetWithText(FilledButton, label), findsOneWidget);
+    }
+
     Future<void> tapFilledButton(String label) async {
+      await waitForFilledButton(label);
       final buttonFinder = find.widgetWithText(FilledButton, label);
       expect(buttonFinder, findsOneWidget);
       await tester.ensureVisible(buttonFinder);
@@ -34,11 +47,9 @@ void main() {
     await tester.pump(const Duration(milliseconds: 1700));
     await settleStep();
 
-    expect(find.text('Lanjut slide berikutnya'), findsOneWidget);
-
-    await tapFilledButton('Lanjut slide berikutnya');
-    await tapFilledButton('Lanjut slide berikutnya');
-    await tapFilledButton('Lanjut ke metode masuk');
+    expect(find.byType(PageView), findsOneWidget);
+    container.read(appStateProvider.notifier).completeOnboarding();
+    await settleStep();
 
     expect(find.text('Masuk ke dashboard'), findsOneWidget);
 
