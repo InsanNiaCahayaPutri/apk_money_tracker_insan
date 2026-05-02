@@ -12,6 +12,14 @@ void main() {
       await tester.pump(const Duration(milliseconds: 450));
     }
 
+    Future<void> tapFilledButton(String label) async {
+      final buttonFinder = find.widgetWithText(FilledButton, label);
+      expect(buttonFinder, findsOneWidget);
+      await tester.ensureVisible(buttonFinder);
+      await tester.tap(buttonFinder);
+      await settleStep();
+    }
+
     final container = ProviderContainer();
     addTearDown(container.dispose);
 
@@ -28,18 +36,13 @@ void main() {
 
     expect(find.text('Lanjut slide berikutnya'), findsOneWidget);
 
-    await tester.tap(find.text('Lanjut slide berikutnya'));
-    await settleStep();
-    await tester.tap(find.text('Lanjut slide berikutnya'));
-    await settleStep();
-    await tester.tap(find.text('Lanjut ke metode masuk'));
-    await settleStep();
+    await tapFilledButton('Lanjut slide berikutnya');
+    await tapFilledButton('Lanjut slide berikutnya');
+    await tapFilledButton('Lanjut ke metode masuk');
 
     expect(find.text('Masuk ke dashboard'), findsOneWidget);
 
-    await tester.ensureVisible(find.text('Masuk ke dashboard'));
-    await tester.tap(find.text('Masuk ke dashboard'));
-    await settleStep();
+    await tapFilledButton('Masuk ke dashboard');
 
     expect(
       find.text('Simpan saldo awal dan lanjutkan', skipOffstage: false),
@@ -59,9 +62,7 @@ void main() {
       find.byType(TextField).at(2),
       'Makan siang bersama tim proyek',
     );
-    await tester.ensureVisible(find.text('Simpan transaksi'));
-    await tester.tap(find.text('Simpan transaksi'));
-    await settleStep();
+    await tapFilledButton('Simpan transaksi');
 
     expect(find.text('Makan siang tim'), findsOneWidget);
 
