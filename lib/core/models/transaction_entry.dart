@@ -22,4 +22,28 @@ class TransactionEntry {
   final String note;
   final IconData icon;
   final String accountLabel;
+
+  TransactionEntry copyWith({
+    String? id,
+    String? title,
+    String? category,
+    int? amount,
+    bool? isIncome,
+    DateTime? date,
+    String? note,
+    IconData? icon,
+    String? accountLabel,
+  }) {
+    return TransactionEntry(
+      id: id ?? this.id,
+      title: title ?? this.title,
+      category: category ?? this.category,
+      amount: amount ?? this.amount,
+      isIncome: isIncome ?? this.isIncome,
+      date: date ?? this.date,
+      note: note ?? this.note,
+      icon: icon ?? this.icon,
+      accountLabel: accountLabel ?? this.accountLabel,
+    );
+  }
 }

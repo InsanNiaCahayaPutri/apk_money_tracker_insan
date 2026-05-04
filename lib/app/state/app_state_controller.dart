@@ -144,4 +144,20 @@ class AppStateController extends Notifier<AppState> {
       selectedHistoryFilter: 'all',
     );
   }
+
+  void updateTransaction(TransactionEntry updatedEntry) {
+    state = state.copyWith(
+      transactions: state.transactions
+          .map((entry) => entry.id == updatedEntry.id ? updatedEntry : entry)
+          .toList(),
+    );
+  }
+
+  void deleteTransaction(String transactionId) {
+    state = state.copyWith(
+      transactions: state.transactions
+          .where((entry) => entry.id != transactionId)
+          .toList(),
+    );
+  }
 }

@@ -440,9 +440,16 @@ class FilterChipCard extends StatelessWidget {
 }
 
 class TransactionTile extends StatelessWidget {
-  const TransactionTile({required this.entry, super.key});
+  const TransactionTile({
+    required this.entry,
+    this.onEdit,
+    this.onDelete,
+    super.key,
+  });
 
   final TransactionEntry entry;
+  final VoidCallback? onEdit;
+  final VoidCallback? onDelete;
 
   @override
   Widget build(BuildContext context) {
@@ -487,17 +494,175 @@ class TransactionTile extends StatelessWidget {
               ],
             ),
           ),
-          Text(
-            '${entry.isIncome ? '+' : '-'}${formatCurrency(entry.amount)}',
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(
-              color: amountColor,
-              fontWeight: FontWeight.w800,
-            ),
+          const SizedBox(width: 10),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Text(
+                '${entry.isIncome ? '+' : '-'}${formatCurrency(entry.amount)}',
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                  color: amountColor,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              if (onEdit != null || onDelete != null) ...[
+                const SizedBox(height: 10),
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (onEdit != null)
+                      _TileActionButton(
+                        icon: Icons.edit_rounded,
+                        onTap: onEdit!,
+                      ),
+                    if (onEdit != null && onDelete != null)
+                      const SizedBox(width: 8),
+                    if (onDelete != null)
+                      _TileActionButton(
+                        icon: Icons.delete_outline_rounded,
+                        onTap: onDelete!,
+                        isDanger: true,
+                      ),
+                  ],
+                ),
+              ],
+            ],
           ),
         ],
       ),
     );
   }
+}
+
+class _TileActionButton extends StatelessWidget {
+  const _TileActionButton({
+    required this.icon,
+    required this.onTap,
+    this.isDanger = false,
+  });
+
+  final IconData icon;
+  final VoidCallback onTap;
+  final bool isDanger;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(12),
+      child: Container(
+        width: 34,
+        height: 34,
+        decoration: BoxDecoration(
+          color: isDanger
+              ? const Color(0xFFFFE1D7)
+              : panelAltColor(context),
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Icon(
+          icon,
+          size: 18,
+          color: isDanger ? AppColors.coral : AppColors.deepTeal,
+        ),
+      ),
+    );
+  }
+}
+
+Future<void> showTransactionEditorSheet({
+  required BuildContext context,
+  required TransactionEntry entry,
+  required ValueChanged<TransactionEntry> onSave,
+}) async {
+  final titleController = TextEditingController(text: entry.title);
+  final amountController = TextEditingController(text: entry.amount.toString());
+  final noteController = TextEditingController(text: entry.note);
+
+  await showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    builder: (context) {
+      return Padding(
+        padding: EdgeInsets.only(
+          left: 20,
+          right: 20,
+          top: 20,
+          bottom: MediaQuery.of(context).viewInsets.bottom + 24,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              context.strings.isEnglish
+                  ? 'Edit transaction'
+                  : 'Edit transaksi',
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+            const SizedBox(height: 16),
+            AppTextField(
+              label: context.strings.isEnglish
+                  ? 'Transaction title'
+                  : 'Nama transaksi',
+              controller: titleController,
+              icon: Icons.edit_note_rounded,
+            ),
+            const SizedBox(height: 12),
+            AppTextField(
+              label: context.strings.isEnglish ? 'Amount' : 'Nominal',
+              controller: amountController,
+              icon: Icons.payments_rounded,
+              keyboardType: TextInputType.number,
+            ),
+            const SizedBox(height: 12),
+            AppTextField(
+              label: context.strings.isEnglish ? 'Note' : 'Catatan',
+              controller: noteController,
+              icon: Icons.notes_rounded,
+            ),
+            const SizedBox(height: 18),
+            FilledButton(
+              onPressed: () {
+                final parsedAmount = int.tryParse(amountController.text.trim());
+                final parsedTitle = titleController.text.trim();
+                if (parsedAmount == null || parsedAmount <= 0 || parsedTitle.isEmpty) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text(
+                        context.strings.isEnglish
+                            ? 'Complete the title and amount first.'
+                            : 'Lengkapi nama dan nominal terlebih dahulu.',
+                      ),
+                    ),
+                  );
+                  return;
+                }
+
+                onSave(
+                  entry.copyWith(
+                    title: parsedTitle,
+                    amount: parsedAmount,
+                    note: noteController.text.trim(),
+                  ),
+                );
+                Navigator.of(context).pop();
+              },
+              style: FilledButton.styleFrom(
+                minimumSize: const Size.fromHeight(54),
+              ),
+              child: Text(
+                context.strings.isEnglish ? 'Save changes' : 'Simpan perubahan',
+              ),
+            ),
+          ],
+        ),
+      );
+    },
+  );
+
+  titleController.dispose();
+  amountController.dispose();
+  noteController.dispose();
 }
 
 class BalanceHeroCard extends StatelessWidget {

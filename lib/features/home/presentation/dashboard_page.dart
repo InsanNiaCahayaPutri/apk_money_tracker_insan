@@ -85,7 +85,25 @@ class DashboardPage extends ConsumerWidget {
           ...recentTransactions.map(
             (entry) => Padding(
               padding: const EdgeInsets.only(bottom: 12),
-              child: TransactionTile(entry: entry),
+              child: TransactionTile(
+                entry: entry,
+                onEdit: () async {
+                  await showTransactionEditorSheet(
+                    context: context,
+                    entry: entry,
+                    onSave: (updatedEntry) {
+                      ref
+                          .read(appStateProvider.notifier)
+                          .updateTransaction(updatedEntry);
+                    },
+                  );
+                },
+                onDelete: () {
+                  ref
+                      .read(appStateProvider.notifier)
+                      .deleteTransaction(entry.id);
+                },
+              ),
             ),
           ),
         ],
