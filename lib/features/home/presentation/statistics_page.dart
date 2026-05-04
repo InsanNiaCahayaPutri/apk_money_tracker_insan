@@ -230,8 +230,6 @@ class CashflowChart extends StatelessWidget {
       );
     }
 
-    final theme = Theme.of(context);
-
     return Container(
       padding: const EdgeInsets.fromLTRB(18, 18, 18, 14),
       decoration: BoxDecoration(
@@ -240,137 +238,48 @@ class CashflowChart extends StatelessWidget {
       ),
       child: Column(
         children: [
-          Row(
+          Wrap(
+            spacing: 12,
+            runSpacing: 12,
             children: [
-              Expanded(
-                child: _ChartLegend(
-                  label: context.strings.isEnglish ? 'Income' : 'Pemasukan',
-                  color: AppColors.deepTeal,
-                ),
+              _ChartLegend(
+                label: context.strings.isEnglish ? 'Income' : 'Pemasukan',
+                color: AppColors.deepTeal,
               ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: _ChartLegend(
-                  label: context.strings.isEnglish ? 'Expense' : 'Pengeluaran',
-                  color: AppColors.coral,
-                ),
+              _ChartLegend(
+                label: context.strings.isEnglish ? 'Expense' : 'Pengeluaran',
+                color: AppColors.coral,
               ),
             ],
           ),
           const SizedBox(height: 18),
           SizedBox(
-            height: 210,
-            child: LayoutBuilder(
-              builder: (context, constraints) {
-                final groupCount = chartBars.length;
-                final widthPerGroup = constraints.maxWidth / groupCount;
-                final compactChart = widthPerGroup < 64;
-                final barWidth = compactChart ? 12.0 : 20.0;
-                final barGap = compactChart ? 6.0 : 10.0;
-                final horizontalPadding = compactChart ? 2.0 : 5.0;
-                final labelPadding = compactChart ? 6.0 : 10.0;
-
-                return Stack(
-                  children: [
-                    Column(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: List.generate(4, (_) {
-                        return Container(
-                          height: 1,
-                          color: Theme.of(
-                            context,
-                          ).colorScheme.onSurface.withValues(alpha: 0.08),
-                        );
-                      }),
-                    ),
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: chartBars.map((bar) {
-                        final netPositive =
-                            bar.incomeValue >= bar.expenseValue;
-                        return Expanded(
-                          child: Padding(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: horizontalPadding,
-                            ),
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.end,
-                              children: [
-                                Container(
-                                  width: double.infinity,
-                                  margin: const EdgeInsets.only(bottom: 10),
-                                  padding: EdgeInsets.symmetric(
-                                    horizontal: labelPadding,
-                                    vertical: 6,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: (netPositive
-                                            ? AppColors.mint
-                                            : const Color(0xFFFFE3DA))
-                                        .withValues(alpha: 0.95),
-                                    borderRadius: BorderRadius.circular(999),
-                                  ),
-                                  child: FittedBox(
-                                    fit: BoxFit.scaleDown,
-                                    child: Text(
-                                      formatCurrency(
-                                        bar.incomeValue - bar.expenseValue,
-                                      ),
-                                      maxLines: 1,
-                                      style: theme.textTheme.labelSmall
-                                          ?.copyWith(
-                                            color: netPositive
-                                                ? AppColors.deepTeal
-                                                : AppColors.coral,
-                                            letterSpacing: 0.2,
-                                          ),
-                                    ),
-                                  ),
-                                ),
-                                SizedBox(
-                                  height: 150,
-                                  child: Row(
-                                    crossAxisAlignment: CrossAxisAlignment.end,
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      _ChartBar(
-                                        width: barWidth,
-                                        heightFactor: bar.income,
-                                        color: const Color(0xFF004D40),
-                                        glowColor: AppColors.mintStrong,
-                                      ),
-                                      SizedBox(width: barGap),
-                                      _ChartBar(
-                                        width: barWidth,
-                                        heightFactor: bar.expense,
-                                        color: const Color(0xFFEA6A45),
-                                        glowColor: const Color(0xFFFFD8CC),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                const SizedBox(height: 14),
-                                FittedBox(
-                                  fit: BoxFit.scaleDown,
-                                  child: Text(
-                                    bar.label,
-                                    style: theme.textTheme.labelMedium
-                                        ?.copyWith(
-                                          color: theme.colorScheme.onSurface
-                                              .withValues(alpha: 0.72),
-                                        ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        );
-                      }).toList(),
-                    ),
-                  ],
-                );
-              },
+            height: 188,
+            child: CustomPaint(
+              painter: _CashflowChartPainter(
+                incomePoints: chartBars.map((bar) => bar.income).toList(),
+                expensePoints: chartBars.map((bar) => bar.expense).toList(),
+              ),
+              child: const SizedBox.expand(),
             ),
+          ),
+          const SizedBox(height: 12),
+          Row(
+            children: chartBars.map((bar) {
+              return Expanded(
+                child: Text(
+                  bar.label,
+                  textAlign: TextAlign.center,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                    color: Theme.of(
+                      context,
+                    ).colorScheme.onSurface.withValues(alpha: 0.72),
+                  ),
+                ),
+              );
+            }).toList(),
           ),
         ],
       ),
@@ -378,40 +287,109 @@ class CashflowChart extends StatelessWidget {
   }
 }
 
-class _ChartBar extends StatelessWidget {
-  const _ChartBar({
-    required this.width,
-    required this.heightFactor,
-    required this.color,
-    required this.glowColor,
+class _CashflowChartPainter extends CustomPainter {
+  _CashflowChartPainter({
+    required this.incomePoints,
+    required this.expensePoints,
   });
 
-  final double width;
-  final double heightFactor;
-  final Color color;
-  final Color glowColor;
+  final List<double> incomePoints;
+  final List<double> expensePoints;
 
   @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: width,
-      height: 130 * heightFactor,
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: [color, Color.lerp(color, Colors.white, 0.16)!],
-          begin: Alignment.bottomCenter,
-          end: Alignment.topCenter,
-        ),
-        borderRadius: BorderRadius.circular(999),
-        boxShadow: [
-          BoxShadow(
-            color: glowColor.withValues(alpha: 0.55),
-            blurRadius: 18,
-            offset: const Offset(0, 10),
-          ),
-        ],
-      ),
+  void paint(Canvas canvas, Size size) {
+    const topPadding = 16.0;
+    const bottomPadding = 18.0;
+    final chartHeight = size.height - topPadding - bottomPadding;
+    final chartWidth = size.width;
+
+    final gridPaint = Paint()
+      ..color = const Color(0x14000000)
+      ..strokeWidth = 1;
+    for (var i = 0; i < 4; i++) {
+      final y = topPadding + (chartHeight / 3) * i;
+      canvas.drawLine(Offset(0, y), Offset(chartWidth, y), gridPaint);
+    }
+
+    _drawSeries(
+      canvas: canvas,
+      size: size,
+      points: incomePoints,
+      color: AppColors.deepTeal,
+      fillColor: AppColors.mint.withValues(alpha: 0.18),
+      topPadding: topPadding,
+      bottomPadding: bottomPadding,
     );
+    _drawSeries(
+      canvas: canvas,
+      size: size,
+      points: expensePoints,
+      color: AppColors.coral,
+      fillColor: const Color(0xFFFFE2D9),
+      topPadding: topPadding,
+      bottomPadding: bottomPadding,
+    );
+  }
+
+  void _drawSeries({
+    required Canvas canvas,
+    required Size size,
+    required List<double> points,
+    required Color color,
+    required Color fillColor,
+    required double topPadding,
+    required double bottomPadding,
+  }) {
+    if (points.isEmpty) {
+      return;
+    }
+
+    final chartHeight = size.height - topPadding - bottomPadding;
+    final chartWidth = size.width;
+    final spacing = points.length == 1 ? 0.0 : chartWidth / (points.length - 1);
+    final offsets = <Offset>[];
+
+    for (var i = 0; i < points.length; i++) {
+      final x = points.length == 1 ? chartWidth / 2 : spacing * i;
+      final y = topPadding + chartHeight - (chartHeight * points[i]);
+      offsets.add(Offset(x, y));
+    }
+
+    final linePath = Path()..moveTo(offsets.first.dx, offsets.first.dy);
+    for (final point in offsets.skip(1)) {
+      linePath.lineTo(point.dx, point.dy);
+    }
+
+    final fillPath = Path.from(linePath)
+      ..lineTo(offsets.last.dx, size.height - bottomPadding)
+      ..lineTo(offsets.first.dx, size.height - bottomPadding)
+      ..close();
+
+    final fillPaint = Paint()
+      ..color = fillColor
+      ..style = PaintingStyle.fill;
+    canvas.drawPath(fillPath, fillPaint);
+
+    final linePaint = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 3
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+    canvas.drawPath(linePath, linePaint);
+
+    final pointPaint = Paint()..color = color;
+    final pointInnerPaint = Paint()..color = Colors.white;
+    for (final point in offsets) {
+      canvas.drawCircle(point, 5, pointPaint);
+      canvas.drawCircle(point, 2.3, pointInnerPaint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _CashflowChartPainter oldDelegate) {
+    return oldDelegate.incomePoints != incomePoints ||
+        oldDelegate.expensePoints != expensePoints;
   }
 }
 
@@ -424,6 +402,7 @@ class _ChartLegend extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
+      constraints: const BoxConstraints(minWidth: 128),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: BoxDecoration(
         color: panelColor(context),
