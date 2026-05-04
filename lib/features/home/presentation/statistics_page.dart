@@ -4,6 +4,7 @@ import 'package:apk_money_tracker_insan/app/state/app_state_controller.dart';
 import 'package:apk_money_tracker_insan/core/localization/app_strings.dart';
 import 'package:apk_money_tracker_insan/core/models/finance_summary.dart';
 import 'package:apk_money_tracker_insan/core/models/transaction_entry.dart';
+import 'package:apk_money_tracker_insan/core/utils/app_colors.dart';
 import 'package:apk_money_tracker_insan/core/utils/formatters.dart';
 import 'package:apk_money_tracker_insan/shared/widgets/app_primitives.dart';
 
@@ -208,70 +209,210 @@ class CashflowChart extends StatelessWidget {
 
     if (chartBars.isEmpty) {
       return Container(
-        height: 196,
+        height: 220,
         alignment: Alignment.center,
         decoration: BoxDecoration(
           color: panelAltColor(context),
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: BorderRadius.circular(28),
         ),
-        child: const Text(
-          'Belum ada data grafik. Simpan saldo awal atau transaksi agar statistik mulai terbaca.',
-          textAlign: TextAlign.center,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 24),
+          child: Text(
+            context.strings.isEnglish
+                ? 'No chart data yet. Save your opening balance or first transaction so the cash flow chart can start reading your activity.'
+                : 'Belum ada data grafik. Simpan saldo awal atau transaksi pertama supaya grafik arus kas mulai membaca aktivitas keuanganmu.',
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+              height: 1.5,
+            ),
+          ),
         ),
       );
     }
 
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.end,
-      children: chartBars.map((bar) {
-        return Expanded(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 4),
-            child: Column(
-              children: [
-                SizedBox(
-                  height: 160,
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      _ChartBar(
-                        heightFactor: bar.income,
-                        color: const Color(0xFF004D40),
-                      ),
-                      const SizedBox(width: 10),
-                      _ChartBar(
-                        heightFactor: bar.expense,
-                        color: const Color(0xFFEA6A45),
-                      ),
-                    ],
-                  ),
+    final theme = Theme.of(context);
+
+    return Container(
+      padding: const EdgeInsets.fromLTRB(18, 18, 18, 14),
+      decoration: BoxDecoration(
+        color: panelAltColor(context),
+        borderRadius: BorderRadius.circular(28),
+      ),
+      child: Column(
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: _ChartLegend(
+                  label: context.strings.isEnglish ? 'Income' : 'Pemasukan',
+                  color: AppColors.deepTeal,
                 ),
-                const SizedBox(height: 10),
-                Text(bar.label),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: _ChartLegend(
+                  label: context.strings.isEnglish ? 'Expense' : 'Pengeluaran',
+                  color: AppColors.coral,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 18),
+          SizedBox(
+            height: 210,
+            child: Stack(
+              children: [
+                Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: List.generate(4, (_) {
+                    return Container(
+                      height: 1,
+                      color: Theme.of(
+                        context,
+                      ).colorScheme.onSurface.withValues(alpha: 0.08),
+                    );
+                  }),
+                ),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: chartBars.map((bar) {
+                    final netPositive = bar.incomeValue >= bar.expenseValue;
+                    return Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 5),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: [
+                            Container(
+                              margin: const EdgeInsets.only(bottom: 10),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 10,
+                                vertical: 6,
+                              ),
+                              decoration: BoxDecoration(
+                                color: (netPositive
+                                        ? AppColors.mint
+                                        : const Color(0xFFFFE3DA))
+                                    .withValues(alpha: 0.95),
+                                borderRadius: BorderRadius.circular(999),
+                              ),
+                              child: Text(
+                                formatCurrency(
+                                  bar.incomeValue - bar.expenseValue,
+                                ),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: theme.textTheme.labelSmall?.copyWith(
+                                  color: netPositive
+                                      ? AppColors.deepTeal
+                                      : AppColors.coral,
+                                  letterSpacing: 0.2,
+                                ),
+                              ),
+                            ),
+                            SizedBox(
+                              height: 150,
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.end,
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  _ChartBar(
+                                    heightFactor: bar.income,
+                                    color: const Color(0xFF004D40),
+                                    glowColor: AppColors.mintStrong,
+                                  ),
+                                  const SizedBox(width: 10),
+                                  _ChartBar(
+                                    heightFactor: bar.expense,
+                                    color: const Color(0xFFEA6A45),
+                                    glowColor: const Color(0xFFFFD8CC),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(height: 14),
+                            Text(
+                              bar.label,
+                              style: theme.textTheme.labelMedium?.copyWith(
+                                color: theme.colorScheme.onSurface.withValues(
+                                  alpha: 0.72,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
+                  }).toList(),
+                ),
               ],
             ),
           ),
-        );
-      }).toList(),
+        ],
+      ),
     );
   }
 }
 
 class _ChartBar extends StatelessWidget {
-  const _ChartBar({required this.heightFactor, required this.color});
+  const _ChartBar({
+    required this.heightFactor,
+    required this.color,
+    required this.glowColor,
+  });
 
   final double heightFactor;
+  final Color color;
+  final Color glowColor;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 20,
+      height: 130 * heightFactor,
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: [color, Color.lerp(color, Colors.white, 0.16)!],
+          begin: Alignment.bottomCenter,
+          end: Alignment.topCenter,
+        ),
+        borderRadius: BorderRadius.circular(999),
+        boxShadow: [
+          BoxShadow(
+            color: glowColor.withValues(alpha: 0.55),
+            blurRadius: 18,
+            offset: const Offset(0, 10),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ChartLegend extends StatelessWidget {
+  const _ChartLegend({required this.label, required this.color});
+
+  final String label;
   final Color color;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 18,
-      height: 128 * heightFactor,
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: BoxDecoration(
-        color: color,
-        borderRadius: BorderRadius.circular(999),
+        color: panelColor(context),
+        borderRadius: BorderRadius.circular(18),
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 12,
+            height: 12,
+            decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+          ),
+          const SizedBox(width: 8),
+          Text(label, style: Theme.of(context).textTheme.bodySmall),
+        ],
       ),
     );
   }
@@ -285,43 +426,160 @@ List<Widget> buildFinancialNotes(
   final strings = context.strings;
   if (!hasTransactions) {
     return [
-      Text(strings.isEnglish ? 'Period insights' : 'Insight periode ini'),
-      const SizedBox(height: 12),
       Text(
-        strings.isEnglish
+        strings.isEnglish ? 'Period insights' : 'Insight periode ini',
+        style: Theme.of(context).textTheme.titleLarge,
+      ),
+      const SizedBox(height: 12),
+      _InsightEmptyState(
+        message: strings.isEnglish
             ? 'No transactions are available to analyze yet. Once the opening balance and first transaction are saved, this section will update automatically.'
-            : 'Belum ada transaksi yang bisa dianalisis. Setelah saldo awal dan transaksi pertama disimpan, laporan akan terisi otomatis.',
+            : 'Belum ada transaksi yang bisa dianalisis. Setelah saldo awal dan transaksi pertama disimpan, insight akan terisi otomatis.',
       ),
     ];
   }
 
-  final notes = <String>[
-    strings.isEnglish
-        ? 'Recorded income reached ${formatCurrency(summary.totalIncome)} and expenses reached ${formatCurrency(summary.totalExpense)} in the active period.'
-        : 'Pemasukan tercatat ${formatCurrency(summary.totalIncome)} dan pengeluaran berada di ${formatCurrency(summary.totalExpense)} untuk periode aktif.',
-    summary.balance >= 0
+  final noteCards = <({IconData icon, String title, String body, Color color})>[
+    (
+      icon: Icons.trending_up_rounded,
+      title: strings.isEnglish ? 'Cash flow summary' : 'Ringkasan arus kas',
+      body: strings.isEnglish
+          ? 'Income reached ${formatCurrency(summary.totalIncome)} while expenses stayed at ${formatCurrency(summary.totalExpense)} in the active period.'
+          : 'Pemasukan mencapai ${formatCurrency(summary.totalIncome)} sementara pengeluaran berada di ${formatCurrency(summary.totalExpense)} pada periode aktif.',
+      color: AppColors.deepTeal,
+    ),
+    (
+      icon: summary.balance >= 0
+          ? Icons.verified_rounded
+          : Icons.warning_amber_rounded,
+      title: strings.isEnglish ? 'Balance condition' : 'Kondisi saldo',
+      body: summary.balance >= 0
         ? (strings.isEnglish
-              ? 'The balance is still in a safe zone. Expenses have not exceeded the recorded income.'
+              ? 'Your balance is still in a healthy zone because spending has not passed the recorded income.'
               : 'Saldo masih berada di zona aman. Pengeluaran belum melebihi total pemasukan yang sudah dicatat.')
         : (strings.isEnglish
-              ? 'Expenses have exceeded income. Review the categories with the highest burden.'
+              ? 'Expenses have exceeded income. Review the categories with the biggest pressure first.'
               : 'Pengeluaran sudah melampaui pemasukan. Perlu evaluasi kategori dengan beban tertinggi.'),
-    strings.isEnglish
-        ? 'These insights refresh automatically whenever you add a new transaction.'
-        : 'Insight ini akan berubah otomatis setiap kali kamu menambah transaksi baru.',
+      color: summary.balance >= 0 ? AppColors.mintStrong : AppColors.coral,
+    ),
+    (
+      icon: Icons.autorenew_rounded,
+      title: strings.isEnglish ? 'Update behavior' : 'Pembaruan insight',
+      body: strings.isEnglish
+          ? 'These insights refresh automatically whenever a new transaction is added to your journal.'
+          : 'Insight ini akan berubah otomatis setiap kali ada transaksi baru yang masuk ke jurnal.',
+      color: const Color(0xFF6BBF59),
+    ),
   ];
 
   return [
-    Text(strings.isEnglish ? 'Period insights' : 'Insight periode ini'),
-    const SizedBox(height: 12),
-    for (var index = 0; index < notes.length; index++) ...[
-      Text(notes[index]),
-      if (index != notes.length - 1) const SizedBox(height: 6),
+    Text(
+      strings.isEnglish ? 'Period insights' : 'Insight periode ini',
+      style: Theme.of(context).textTheme.titleLarge,
+    ),
+    const SizedBox(height: 14),
+    for (var index = 0; index < noteCards.length; index++) ...[
+      _InsightCard(
+        icon: noteCards[index].icon,
+        title: noteCards[index].title,
+        body: noteCards[index].body,
+        color: noteCards[index].color,
+      ),
+      if (index != noteCards.length - 1) const SizedBox(height: 12),
     ],
   ];
 }
 
-List<({String label, double income, double expense})> buildCashflowBars(
+class _InsightCard extends StatelessWidget {
+  const _InsightCard({
+    required this.icon,
+    required this.title,
+    required this.body,
+    required this.color,
+  });
+
+  final IconData icon;
+  final String title;
+  final String body;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        color: panelAltColor(context),
+        borderRadius: BorderRadius.circular(24),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width: 42,
+            height: 42,
+            decoration: BoxDecoration(
+              color: color.withValues(alpha: 0.12),
+              borderRadius: BorderRadius.circular(14),
+            ),
+            child: Icon(icon, color: color),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  body,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    height: 1.55,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _InsightEmptyState extends StatelessWidget {
+  const _InsightEmptyState({required this.message});
+
+  final String message;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(22),
+      decoration: BoxDecoration(
+        color: panelAltColor(context),
+        borderRadius: BorderRadius.circular(24),
+      ),
+      child: Text(
+        message,
+        style: Theme.of(context).textTheme.bodyMedium?.copyWith(height: 1.55),
+      ),
+    );
+  }
+}
+
+List<
+  ({
+    String label,
+    double income,
+    double expense,
+    int incomeValue,
+    int expenseValue,
+  })
+>
+buildCashflowBars(
   List<TransactionEntry> transactions,
 ) {
   if (transactions.isEmpty) {
@@ -362,6 +620,8 @@ List<({String label, double income, double expense})> buildCashflowBars(
           label: item.key,
           income: item.value.income / maxValue,
           expense: item.value.expense / maxValue,
+          incomeValue: item.value.income,
+          expenseValue: item.value.expense,
         ),
       )
       .toList();
