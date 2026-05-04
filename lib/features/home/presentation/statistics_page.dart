@@ -260,92 +260,116 @@ class CashflowChart extends StatelessWidget {
           const SizedBox(height: 18),
           SizedBox(
             height: 210,
-            child: Stack(
-              children: [
-                Column(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: List.generate(4, (_) {
-                    return Container(
-                      height: 1,
-                      color: Theme.of(
-                        context,
-                      ).colorScheme.onSurface.withValues(alpha: 0.08),
-                    );
-                  }),
-                ),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: chartBars.map((bar) {
-                    final netPositive = bar.incomeValue >= bar.expenseValue;
-                    return Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 5),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.end,
-                          children: [
-                            Container(
-                              margin: const EdgeInsets.only(bottom: 10),
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 10,
-                                vertical: 6,
-                              ),
-                              decoration: BoxDecoration(
-                                color: (netPositive
-                                        ? AppColors.mint
-                                        : const Color(0xFFFFE3DA))
-                                    .withValues(alpha: 0.95),
-                                borderRadius: BorderRadius.circular(999),
-                              ),
-                              child: Text(
-                                formatCurrency(
-                                  bar.incomeValue - bar.expenseValue,
-                                ),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: theme.textTheme.labelSmall?.copyWith(
-                                  color: netPositive
-                                      ? AppColors.deepTeal
-                                      : AppColors.coral,
-                                  letterSpacing: 0.2,
-                                ),
-                              ),
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final groupCount = chartBars.length;
+                final widthPerGroup = constraints.maxWidth / groupCount;
+                final compactChart = widthPerGroup < 64;
+                final barWidth = compactChart ? 12.0 : 20.0;
+                final barGap = compactChart ? 6.0 : 10.0;
+                final horizontalPadding = compactChart ? 2.0 : 5.0;
+                final labelPadding = compactChart ? 6.0 : 10.0;
+
+                return Stack(
+                  children: [
+                    Column(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: List.generate(4, (_) {
+                        return Container(
+                          height: 1,
+                          color: Theme.of(
+                            context,
+                          ).colorScheme.onSurface.withValues(alpha: 0.08),
+                        );
+                      }),
+                    ),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: chartBars.map((bar) {
+                        final netPositive =
+                            bar.incomeValue >= bar.expenseValue;
+                        return Expanded(
+                          child: Padding(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: horizontalPadding,
                             ),
-                            SizedBox(
-                              height: 150,
-                              child: Row(
-                                crossAxisAlignment: CrossAxisAlignment.end,
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  _ChartBar(
-                                    heightFactor: bar.income,
-                                    color: const Color(0xFF004D40),
-                                    glowColor: AppColors.mintStrong,
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.end,
+                              children: [
+                                Container(
+                                  width: double.infinity,
+                                  margin: const EdgeInsets.only(bottom: 10),
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: labelPadding,
+                                    vertical: 6,
                                   ),
-                                  const SizedBox(width: 10),
-                                  _ChartBar(
-                                    heightFactor: bar.expense,
-                                    color: const Color(0xFFEA6A45),
-                                    glowColor: const Color(0xFFFFD8CC),
+                                  decoration: BoxDecoration(
+                                    color: (netPositive
+                                            ? AppColors.mint
+                                            : const Color(0xFFFFE3DA))
+                                        .withValues(alpha: 0.95),
+                                    borderRadius: BorderRadius.circular(999),
                                   ),
-                                ],
-                              ),
-                            ),
-                            const SizedBox(height: 14),
-                            Text(
-                              bar.label,
-                              style: theme.textTheme.labelMedium?.copyWith(
-                                color: theme.colorScheme.onSurface.withValues(
-                                  alpha: 0.72,
+                                  child: FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    child: Text(
+                                      formatCurrency(
+                                        bar.incomeValue - bar.expenseValue,
+                                      ),
+                                      maxLines: 1,
+                                      style: theme.textTheme.labelSmall
+                                          ?.copyWith(
+                                            color: netPositive
+                                                ? AppColors.deepTeal
+                                                : AppColors.coral,
+                                            letterSpacing: 0.2,
+                                          ),
+                                    ),
+                                  ),
                                 ),
-                              ),
+                                SizedBox(
+                                  height: 150,
+                                  child: Row(
+                                    crossAxisAlignment: CrossAxisAlignment.end,
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      _ChartBar(
+                                        width: barWidth,
+                                        heightFactor: bar.income,
+                                        color: const Color(0xFF004D40),
+                                        glowColor: AppColors.mintStrong,
+                                      ),
+                                      SizedBox(width: barGap),
+                                      _ChartBar(
+                                        width: barWidth,
+                                        heightFactor: bar.expense,
+                                        color: const Color(0xFFEA6A45),
+                                        glowColor: const Color(0xFFFFD8CC),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                const SizedBox(height: 14),
+                                FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  child: Text(
+                                    bar.label,
+                                    style: theme.textTheme.labelMedium
+                                        ?.copyWith(
+                                          color: theme.colorScheme.onSurface
+                                              .withValues(alpha: 0.72),
+                                        ),
+                                  ),
+                                ),
+                              ],
                             ),
-                          ],
-                        ),
-                      ),
-                    );
-                  }).toList(),
-                ),
-              ],
+                          ),
+                        );
+                      }).toList(),
+                    ),
+                  ],
+                );
+              },
             ),
           ),
         ],
@@ -356,11 +380,13 @@ class CashflowChart extends StatelessWidget {
 
 class _ChartBar extends StatelessWidget {
   const _ChartBar({
+    required this.width,
     required this.heightFactor,
     required this.color,
     required this.glowColor,
   });
 
+  final double width;
   final double heightFactor;
   final Color color;
   final Color glowColor;
@@ -368,7 +394,7 @@ class _ChartBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 20,
+      width: width,
       height: 130 * heightFactor,
       decoration: BoxDecoration(
         gradient: LinearGradient(
