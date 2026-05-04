@@ -43,7 +43,7 @@ void main() {
       ),
     );
 
-    expect(find.text('Insan Money Tracker'), findsOneWidget);
+    expect(find.text('SanMoney Tracker'), findsOneWidget);
     await tester.pump(const Duration(milliseconds: 1700));
     await settleStep();
 
@@ -51,9 +51,9 @@ void main() {
     container.read(appStateProvider.notifier).completeOnboarding();
     await settleStep();
 
-    expect(find.text('Masuk ke dashboard'), findsOneWidget);
+    expect(find.text('Masuk'), findsOneWidget);
 
-    await tapFilledButton('Masuk ke dashboard');
+    await tapFilledButton('Masuk');
 
     expect(
       find.text('Simpan saldo awal dan lanjutkan', skipOffstage: false),
@@ -87,6 +87,6 @@ void main() {
     await tester.tap(find.text('Keluar').last);
     await settleStep();
 
-    expect(find.text('Masuk ke dashboard'), findsOneWidget);
+    expect(find.text('Masuk'), findsOneWidget);
   });
 }

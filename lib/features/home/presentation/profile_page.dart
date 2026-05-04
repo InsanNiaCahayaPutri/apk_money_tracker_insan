@@ -422,6 +422,34 @@ class SettingsPage extends ConsumerWidget {
               }
             },
           ),
+          const SizedBox(height: 16),
+          SectionPanel(
+            padding: const EdgeInsets.all(18),
+            child: Row(
+              children: [
+                const Icon(Icons.info_outline_rounded),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        strings.isEnglish
+                            ? 'App version'
+                            : 'Versi aplikasi',
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        'SanMoney Tracker 1.0.0+1',
+                        style: Theme.of(context).textTheme.bodyMedium,
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
         ],
       ),
     );

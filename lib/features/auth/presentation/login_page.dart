@@ -35,7 +35,6 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final appState = ref.watch(appStateProvider);
-    final authMode = appState.selectedAuthMode;
     final strings = context.strings;
 
     return Scaffold(
@@ -63,7 +62,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                 Text(
                   strings.isEnglish
                       ? 'Continue to your dashboard, journal, and financial statistics with the sign-in method that feels most comfortable.'
-                      : 'Lanjutkan ke dashboard, jurnal, dan statistik keuangan dengan metode masuk yang paling nyaman buat kamu.',
+                      : 'Masuk untuk lanjut ke catatan transaksi, statistik, dan pengaturan keuangan harian kamu.',
                   style: theme.textTheme.bodyLarge?.copyWith(height: 1.5),
                 ),
                 const SizedBox(height: 20),
@@ -72,131 +71,64 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       AuthSectionLabel(
-                        strings.isEnglish
-                            ? 'Choose a sign-in option'
-                            : 'Pilih cara masuk',
-                      ),
-                      const SizedBox(height: 14),
-                      AuthOptionButton(
-                        label: strings.isEnglish
-                            ? 'Continue with Google'
-                            : 'Lanjutkan dengan Google',
-                        subtitle: strings.isEnglish
-                            ? 'Use the Google account you rely on every day.'
-                            : 'Gunakan akun Google yang biasa kamu pakai setiap hari.',
-                        icon: Icons.mail_outline_rounded,
-                        highlight: authMode == 'Google',
-                        onTap: () {
-                          ref
-                              .read(appStateProvider.notifier)
-                              .setAuthMode('Google');
-                          _emailController.text = 'insan.rahman@gmail.com';
-                          _passwordController.text = 'Insan123!';
-                          ref
-                              .read(appStateProvider.notifier)
-                              .login(
-                                email: _emailController.text.trim(),
-                                fullName: 'Insan Rahman',
-                              );
-                        },
-                      ),
-                      const SizedBox(height: 12),
-                      AuthOptionButton(
-                        label: strings.isEnglish
-                            ? 'Sign in with email'
-                            : 'Masuk dengan email',
-                        subtitle: strings.isEnglish
-                            ? 'Sign in with an active email address.'
-                            : 'Masuk dengan alamat email aktif.',
-                        icon: Icons.alternate_email_rounded,
-                        highlight: authMode == 'Email',
-                        onTap: () => ref
-                            .read(appStateProvider.notifier)
-                            .setAuthMode('Email'),
-                      ),
-                      const SizedBox(height: 12),
-                      AuthOptionButton(
-                        label: strings.isEnglish
-                            ? 'Sign in with phone number'
-                            : 'Masuk dengan nomor HP',
-                        subtitle: strings.isEnglish
-                            ? 'Access your account with OTP or PIN from your phone.'
-                            : 'Akses akun dengan OTP atau PIN dari nomor HP kamu.',
-                        icon: Icons.phone_iphone_rounded,
-                        highlight: authMode == 'Phone',
-                        onTap: () {
-                          ref
-                              .read(appStateProvider.notifier)
-                              .setAuthMode('Phone');
-                          _emailController.text = '081233445566@otp.insan';
-                          _passwordController.text = 'OTP-2026';
-                        },
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 18),
-                AuthSurface(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      AuthSectionLabel(
-                        strings.isEnglish
-                            ? 'Email or phone details'
-                            : 'Email atau nomor HP',
+                        strings.isEnglish ? 'Login details' : 'Detail login',
                       ),
                       const SizedBox(height: 14),
                       AppTextField(
-                        label: authMode == 'Phone'
-                            ? (strings.isEnglish
-                                  ? 'Phone number or OTP ID'
-                                  : 'Nomor HP atau ID OTP')
-                            : 'Email',
+                        label: 'Email',
                         controller: _emailController,
-                        icon: authMode == 'Phone'
-                            ? Icons.phone_android_rounded
-                            : Icons.alternate_email_rounded,
+                        icon: Icons.alternate_email_rounded,
                       ),
                       const SizedBox(height: 16),
                       AppTextField(
-                        label: authMode == 'Phone'
-                            ? (strings.isEnglish
-                                  ? 'OTP code / PIN'
-                                  : 'Kode OTP / PIN')
-                            : 'Password',
+                        label: 'Password',
                         controller: _passwordController,
                         icon: Icons.lock_rounded,
-                        obscureText: authMode != 'Phone',
+                        obscureText: true,
                       ),
                       const SizedBox(height: 14),
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 8,
-                          vertical: 4,
-                        ),
-                        decoration: BoxDecoration(
-                          color: panelAltColor(context),
-                          borderRadius: BorderRadius.circular(18),
-                        ),
-                        child: Row(
-                          children: [
-                            Checkbox(
-                              value: _rememberMe,
-                              onChanged: (value) {
-                                setState(() {
-                                  _rememberMe = value ?? true;
-                                });
-                              },
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Row(
+                              children: [
+                                Checkbox(
+                                  value: _rememberMe,
+                                  onChanged: (value) {
+                                    setState(() {
+                                      _rememberMe = value ?? true;
+                                    });
+                                  },
+                                ),
+                                Expanded(
+                                  child: Text(
+                                    strings.isEnglish
+                                        ? 'Remember me'
+                                        : 'Ingat saya',
+                                  ),
+                                ),
+                              ],
                             ),
-                            Expanded(
-                              child: Text(
-                                strings.isEnglish
-                                    ? 'Keep this session on this device'
-                                    : 'Simpan sesi di perangkat ini',
-                              ),
+                          ),
+                          TextButton(
+                            onPressed: () {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Text(
+                                    strings.isEnglish
+                                        ? 'Password reset feature will be available soon.'
+                                        : 'Fitur lupa password akan segera tersedia.',
+                                  ),
+                                ),
+                              );
+                            },
+                            child: Text(
+                              strings.isEnglish
+                                  ? 'Forgot password?'
+                                  : 'Lupa password?',
                             ),
-                          ],
-                        ),
+                          ),
+                        ],
                       ),
                       const SizedBox(height: 18),
                       FilledButton(
@@ -212,54 +144,83 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                           minimumSize: const Size.fromHeight(58),
                         ),
                         child: Text(
-                          authMode == 'Phone'
-                              ? (strings.isEnglish
-                                    ? 'Verify and sign in'
-                                    : 'Verifikasi dan masuk')
-                              : (strings.isEnglish
-                                    ? 'Sign in to dashboard'
-                                    : 'Masuk ke dashboard'),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 18),
-                AuthSurface(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      AuthSectionLabel(
-                        strings.isEnglish
-                            ? 'Need a new account?'
-                            : 'Belum punya akun?',
-                      ),
-                      const SizedBox(height: 12),
-                      Text(
-                        strings.isEnglish
-                            ? 'Do not have an account yet? Register a new account and continue to the opening balance setup.'
-                            : 'Belum punya akun? Daftarkan akun baru lalu lanjutkan ke pengaturan saldo awal.',
-                        style: theme.textTheme.bodyMedium?.copyWith(
-                          height: 1.5,
+                          strings.isEnglish ? 'Sign in' : 'Masuk',
                         ),
                       ),
                       const SizedBox(height: 16),
-                      OutlinedButton(
-                        onPressed: () {
-                          Navigator.of(context).push(
-                            MaterialPageRoute(
-                              builder: (_) => const RegisterPage(),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Container(
+                              height: 1,
+                              color: Theme.of(
+                                context,
+                              ).colorScheme.onSurface.withValues(alpha: 0.1),
                             ),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 12),
+                            child: Text(
+                              strings.isEnglish ? 'or' : 'atau',
+                              style: theme.textTheme.bodySmall,
+                            ),
+                          ),
+                          Expanded(
+                            child: Container(
+                              height: 1,
+                              color: Theme.of(
+                                context,
+                              ).colorScheme.onSurface.withValues(alpha: 0.1),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 16),
+                      OutlinedButton.icon(
+                        icon: const Icon(Icons.g_mobiledata_rounded, size: 28),
+                        label: Text(
+                          strings.isEnglish
+                              ? 'Continue with Google'
+                              : 'Lanjutkan dengan Google',
+                        ),
+                        onPressed: () {
+                          ref.read(appStateProvider.notifier).setAuthMode(
+                            'Google',
+                          );
+                          _emailController.text = 'insan.rahman@gmail.com';
+                          _passwordController.text = 'Insan123!';
+                          ref.read(appStateProvider.notifier).login(
+                            email: _emailController.text.trim(),
+                            fullName: 'Insan Rahman',
                           );
                         },
                         style: OutlinedButton.styleFrom(
                           minimumSize: const Size.fromHeight(54),
                         ),
-                        child: Text(
-                          strings.isEnglish
-                              ? 'Create new account'
-                              : 'Buat akun baru',
-                        ),
+                      ),
+                      const SizedBox(height: 18),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            strings.isEnglish
+                                ? 'Do not have an account?'
+                                : 'Belum punya akun?',
+                            style: theme.textTheme.bodyMedium,
+                          ),
+                          TextButton(
+                            onPressed: () {
+                              Navigator.of(context).push(
+                                MaterialPageRoute(
+                                  builder: (_) => const RegisterPage(),
+                                ),
+                              );
+                            },
+                            child: Text(
+                              strings.isEnglish ? 'Register' : 'Daftar',
+                            ),
+                          ),
+                        ],
                       ),
                     ],
                   ),
