@@ -12,6 +12,7 @@ class JournalPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final appState = ref.watch(appStateProvider);
     final strings = context.strings;
+    final hasAnyTransaction = appState.transactions.isNotEmpty;
     final dynamicCategories = appState.transactions
         .where((entry) => entry.category != 'opening_balance')
         .map((entry) => entry.category)
@@ -68,12 +69,96 @@ class JournalPage extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: 24),
+          if (!hasAnyTransaction) ...[
+            SectionPanel(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  AuthSectionLabel(
+                    strings.isEnglish ? 'Journal Preview' : 'Gambaran Jurnal',
+                  ),
+                  const SizedBox(height: 14),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: _JournalInfoCard(
+                          icon: Icons.receipt_long_rounded,
+                          title: strings.isEnglish
+                              ? 'Daily records'
+                              : 'Catatan harian',
+                          subtitle: strings.isEnglish
+                              ? 'Every transaction you save will appear here in time order.'
+                              : 'Setiap transaksi yang kamu simpan akan muncul di sini sesuai urutan waktu.',
+                          color: const Color(0xFFBEEBE7),
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: _JournalInfoCard(
+                          icon: Icons.tune_rounded,
+                          title: strings.isEnglish
+                              ? 'Smart filters'
+                              : 'Filter cepat',
+                          subtitle: strings.isEnglish
+                              ? 'Use category and type filters after your journal starts filling up.'
+                              : 'Gunakan filter kategori dan jenis transaksi setelah jurnal mulai terisi.',
+                          color: const Color(0xFFFFDBD0),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 14),
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(18),
+                    decoration: BoxDecoration(
+                      color: panelAltColor(context),
+                      borderRadius: BorderRadius.circular(22),
+                    ),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Container(
+                          width: 42,
+                          height: 42,
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFE8F5F2),
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                          child: const Icon(
+                            Icons.lightbulb_outline_rounded,
+                            color: Color(0xFF004D40),
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Text(
+                            strings.isEnglish
+                                ? 'Once you add income or expense entries, this page will become your daily transaction archive and make it easier to review spending patterns.'
+                                : 'Setelah kamu menambahkan transaksi pemasukan atau pengeluaran, halaman ini akan menjadi arsip transaksi harian yang memudahkan kamu meninjau pola pengeluaran.',
+                            style: Theme.of(
+                              context,
+                            ).textTheme.bodyMedium?.copyWith(height: 1.55),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 24),
+          ],
           if (filteredTransactions.isEmpty)
             SectionPanel(
               child: Text(
-                strings.isEnglish
-                    ? 'There are no transactions in this filter. Try another category or add a new transaction.'
-                    : 'Belum ada transaksi pada filter ini. Coba pilih kategori lain atau tambah transaksi baru.',
+                hasAnyTransaction
+                    ? (strings.isEnglish
+                          ? 'There are no transactions in this filter. Try another category or add a new transaction.'
+                          : 'Belum ada transaksi pada filter ini. Coba pilih kategori lain atau tambah transaksi baru.')
+                    : (strings.isEnglish
+                          ? 'Your journal is still empty. Add your first transaction so this page can start recording your financial activity.'
+                          : 'Jurnal kamu masih kosong. Tambahkan transaksi pertamamu supaya halaman ini mulai mencatat aktivitas keuanganmu.'),
               ),
             ),
           ...filteredTransactions.map(
@@ -98,6 +183,54 @@ class JournalPage extends ConsumerWidget {
                       .deleteTransaction(entry.id);
                 },
               ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _JournalInfoCard extends StatelessWidget {
+  const _JournalInfoCard({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.color,
+  });
+
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: color,
+        borderRadius: BorderRadius.circular(22),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(
+              color: Colors.white.withValues(alpha: 0.6),
+              borderRadius: BorderRadius.circular(14),
+            ),
+            child: Icon(icon, color: const Color(0xFF1B1C1A)),
+          ),
+          const SizedBox(height: 12),
+          Text(title, style: Theme.of(context).textTheme.titleMedium),
+          const SizedBox(height: 6),
+          Text(
+            subtitle,
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+              height: 1.5,
             ),
           ),
         ],
