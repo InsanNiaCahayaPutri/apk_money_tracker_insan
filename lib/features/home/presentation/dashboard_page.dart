@@ -14,12 +14,14 @@ class DashboardPage extends ConsumerWidget {
     final strings = context.strings;
     final summary = buildSummary(appState.transactions);
     final recentTransactions = appState.transactions.take(4).toList();
+    final currentDateLabel = formatLongDateLabel(
+      DateTime.now(),
+      languageCode: strings.languageCode,
+    );
 
     return AppCanvas(
       title: strings.isEnglish ? 'Financial Overview' : 'Ringkasan Keuangan',
-      subtitle: strings.isEnglish
-          ? 'Sunday, April 26 2026'
-          : 'Minggu, 26 April 2026',
+      subtitle: currentDateLabel,
       profileName: appState.user.fullName,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

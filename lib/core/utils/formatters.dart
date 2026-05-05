@@ -83,6 +83,58 @@ String formatShortDateLabel(DateTime date, {String languageCode = 'id'}) {
   return '${date.day} ${months[date.month - 1]}';
 }
 
+String formatLongDateLabel(DateTime date, {String languageCode = 'id'}) {
+  final weekdays = languageCode == 'en'
+      ? const [
+          'Monday',
+          'Tuesday',
+          'Wednesday',
+          'Thursday',
+          'Friday',
+          'Saturday',
+          'Sunday',
+        ]
+      : const [
+          'Senin',
+          'Selasa',
+          'Rabu',
+          'Kamis',
+          'Jumat',
+          'Sabtu',
+          'Minggu',
+        ];
+  final months = languageCode == 'en'
+      ? const [
+          'January',
+          'February',
+          'March',
+          'April',
+          'May',
+          'June',
+          'July',
+          'August',
+          'September',
+          'October',
+          'November',
+          'December',
+        ]
+      : const [
+          'Januari',
+          'Februari',
+          'Maret',
+          'April',
+          'Mei',
+          'Juni',
+          'Juli',
+          'Agustus',
+          'September',
+          'Oktober',
+          'November',
+          'Desember',
+        ];
+  return '${weekdays[date.weekday - 1]}, ${date.day} ${months[date.month - 1]} ${date.year}';
+}
+
 String initialsFor(String name) {
   final parts = name.trim().split(RegExp(r'\s+'));
   if (parts.length == 1) {
