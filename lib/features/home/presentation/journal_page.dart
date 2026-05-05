@@ -78,71 +78,47 @@ class JournalPage extends ConsumerWidget {
                     strings.isEnglish ? 'Journal Preview' : 'Gambaran Jurnal',
                   ),
                   const SizedBox(height: 14),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: _JournalInfoCard(
-                          icon: Icons.receipt_long_rounded,
-                          title: strings.isEnglish
-                              ? 'Daily records'
-                              : 'Catatan harian',
-                          subtitle: strings.isEnglish
-                              ? 'Every transaction you save will appear here in time order.'
-                              : 'Setiap transaksi yang kamu simpan akan muncul di sini sesuai urutan waktu.',
-                          color: const Color(0xFFBEEBE7),
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: _JournalInfoCard(
-                          icon: Icons.tune_rounded,
-                          title: strings.isEnglish
-                              ? 'Smart filters'
-                              : 'Filter cepat',
-                          subtitle: strings.isEnglish
-                              ? 'Use category and type filters after your journal starts filling up.'
-                              : 'Gunakan filter kategori dan jenis transaksi setelah jurnal mulai terisi.',
-                          color: const Color(0xFFFFDBD0),
-                        ),
-                      ),
-                    ],
+                  Text(
+                    strings.isEnglish
+                        ? 'This page will store your daily transaction history in chronological order so it is easier to review where your money goes.'
+                        : 'Halaman ini akan menyimpan riwayat transaksi harianmu secara berurutan agar lebih mudah meninjau ke mana uangmu digunakan.',
+                    style: Theme.of(
+                      context,
+                    ).textTheme.bodyMedium?.copyWith(height: 1.55),
                   ),
                   const SizedBox(height: 14),
-                  Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.all(18),
-                    decoration: BoxDecoration(
-                      color: panelAltColor(context),
-                      borderRadius: BorderRadius.circular(22),
-                    ),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Container(
-                          width: 42,
-                          height: 42,
-                          decoration: BoxDecoration(
-                            color: const Color(0xFFE8F5F2),
-                            borderRadius: BorderRadius.circular(14),
-                          ),
-                          child: const Icon(
-                            Icons.lightbulb_outline_rounded,
-                            color: Color(0xFF004D40),
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: Text(
-                            strings.isEnglish
-                                ? 'Once you add income or expense entries, this page will become your daily transaction archive and make it easier to review spending patterns.'
-                                : 'Setelah kamu menambahkan transaksi pemasukan atau pengeluaran, halaman ini akan menjadi arsip transaksi harian yang memudahkan kamu meninjau pola pengeluaran.',
-                            style: Theme.of(
-                              context,
-                            ).textTheme.bodyMedium?.copyWith(height: 1.55),
-                          ),
-                        ),
-                      ],
-                    ),
+                  Column(
+                    children: [
+                      _JournalContentLine(
+                        icon: Icons.receipt_long_rounded,
+                        title: strings.isEnglish
+                            ? 'Daily records'
+                            : 'Catatan harian',
+                        subtitle: strings.isEnglish
+                            ? 'Every income and expense entry you save will appear here automatically.'
+                            : 'Setiap pemasukan dan pengeluaran yang kamu simpan akan muncul di sini secara otomatis.',
+                      ),
+                      const SizedBox(height: 12),
+                      _JournalContentLine(
+                        icon: Icons.tune_rounded,
+                        title: strings.isEnglish
+                            ? 'Smart filters'
+                            : 'Filter cepat',
+                        subtitle: strings.isEnglish
+                            ? 'Use the filters above to sort journal entries by type or category once the list starts filling up.'
+                            : 'Gunakan filter di atas untuk menyaring jurnal berdasarkan jenis atau kategori saat daftar transaksi mulai terisi.',
+                      ),
+                      const SizedBox(height: 12),
+                      _JournalContentLine(
+                        icon: Icons.insights_rounded,
+                        title: strings.isEnglish
+                            ? 'Review spending habits'
+                            : 'Tinjau pola pengeluaran',
+                        subtitle: strings.isEnglish
+                            ? 'A filled journal helps you review recurring spending habits more clearly.'
+                            : 'Jurnal yang terisi akan membantumu melihat kebiasaan pengeluaran berulang dengan lebih jelas.',
+                      ),
+                    ],
                   ),
                 ],
               ),
@@ -191,46 +167,51 @@ class JournalPage extends ConsumerWidget {
   }
 }
 
-class _JournalInfoCard extends StatelessWidget {
-  const _JournalInfoCard({
+class _JournalContentLine extends StatelessWidget {
+  const _JournalContentLine({
     required this.icon,
     required this.title,
     required this.subtitle,
-    required this.color,
   });
 
   final IconData icon;
   final String title;
   final String subtitle;
-  final Color color;
 
   @override
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: color,
+        color: panelAltColor(context),
         borderRadius: BorderRadius.circular(22),
       ),
-      child: Column(
+      child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
             width: 40,
             height: 40,
             decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.6),
+              color: panelColor(context),
               borderRadius: BorderRadius.circular(14),
             ),
-            child: Icon(icon, color: const Color(0xFF1B1C1A)),
+            child: Icon(icon, color: const Color(0xFF004D40)),
           ),
-          const SizedBox(height: 12),
-          Text(title, style: Theme.of(context).textTheme.titleMedium),
-          const SizedBox(height: 6),
-          Text(
-            subtitle,
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-              height: 1.5,
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title, style: Theme.of(context).textTheme.titleMedium),
+                const SizedBox(height: 6),
+                Text(
+                  subtitle,
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    height: 1.5,
+                  ),
+                ),
+              ],
             ),
           ),
         ],
