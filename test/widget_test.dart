@@ -44,7 +44,7 @@ void main() {
     );
 
     expect(find.text('SanMoney Tracker'), findsOneWidget);
-    await tester.pump(const Duration(milliseconds: 1700));
+    await tester.pump(const Duration(milliseconds: 2800));
     await settleStep();
 
     expect(find.byType(PageView), findsOneWidget);
