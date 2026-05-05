@@ -39,6 +39,7 @@ class MoneyTrackerApp extends ConsumerWidget {
     const appFont = 'Manrope';
     final textTheme = baseTextTheme.copyWith(
       displayLarge: baseTextTheme.displayLarge?.copyWith(
+        fontSize: 52,
         fontWeight: FontWeight.w800,
         color: appTextColor,
         letterSpacing: -1.4,
@@ -46,6 +47,7 @@ class MoneyTrackerApp extends ConsumerWidget {
         fontFamily: appFont,
       ),
       displayMedium: baseTextTheme.displayMedium?.copyWith(
+        fontSize: 38,
         fontWeight: FontWeight.w800,
         color: appTextColor,
         letterSpacing: -1.2,
@@ -53,6 +55,7 @@ class MoneyTrackerApp extends ConsumerWidget {
         fontFamily: appFont,
       ),
       displaySmall: baseTextTheme.displaySmall?.copyWith(
+        fontSize: 30,
         fontWeight: FontWeight.w800,
         color: appTextColor,
         letterSpacing: -0.9,
@@ -60,6 +63,7 @@ class MoneyTrackerApp extends ConsumerWidget {
         fontFamily: appFont,
       ),
       headlineLarge: baseTextTheme.headlineLarge?.copyWith(
+        fontSize: 29,
         fontWeight: FontWeight.w700,
         color: appTextColor,
         letterSpacing: -0.6,
@@ -67,6 +71,7 @@ class MoneyTrackerApp extends ConsumerWidget {
         fontFamily: appFont,
       ),
       headlineMedium: baseTextTheme.headlineMedium?.copyWith(
+        fontSize: 24,
         fontWeight: FontWeight.w700,
         color: appTextColor,
         letterSpacing: -0.4,
@@ -74,45 +79,53 @@ class MoneyTrackerApp extends ConsumerWidget {
         fontFamily: appFont,
       ),
       titleLarge: baseTextTheme.titleLarge?.copyWith(
+        fontSize: 20,
         fontWeight: FontWeight.w700,
         color: appTextColor,
         height: 1.18,
         fontFamily: appFont,
       ),
       titleMedium: baseTextTheme.titleMedium?.copyWith(
+        fontSize: 16,
         fontWeight: FontWeight.w700,
         color: appTextColor,
         height: 1.22,
         fontFamily: appFont,
       ),
       bodyLarge: baseTextTheme.bodyLarge?.copyWith(
+        fontSize: 15,
         color: appTextColor,
         height: 1.58,
         fontFamily: appFont,
       ),
       bodyMedium: baseTextTheme.bodyMedium?.copyWith(
+        fontSize: 14,
         color: appTextColor,
         height: 1.55,
         fontFamily: appFont,
       ),
       bodySmall: baseTextTheme.bodySmall?.copyWith(
+        fontSize: 12,
         color: appTextColor.withValues(alpha: 0.82),
         height: 1.45,
         fontFamily: appFont,
       ),
       labelMedium: baseTextTheme.labelMedium?.copyWith(
+        fontSize: 12,
         color: appTextColor.withValues(alpha: 0.76),
         letterSpacing: 0.45,
         fontWeight: FontWeight.w700,
         fontFamily: appFont,
       ),
       labelLarge: baseTextTheme.labelLarge?.copyWith(
+        fontSize: 14,
         color: appTextColor,
         fontWeight: FontWeight.w700,
         letterSpacing: 0.25,
         fontFamily: appFont,
       ),
       labelSmall: baseTextTheme.labelSmall?.copyWith(
+        fontSize: 11,
         color: appTextColor.withValues(alpha: 0.72),
         letterSpacing: 0.9,
         fontWeight: FontWeight.w800,
