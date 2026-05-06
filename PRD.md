@@ -1,306 +1,324 @@
 # Product Requirements Document
 
-## 1. Ringkasan Produk
+## 1. Ringkasan Dokumen
 
-**Nama Produk:** Insan Money Tracker  
-**Platform:** Mobile app (Android sebagai prioritas awal)  
-**Versi Dokumen:** 1.0  
-**Tanggal:** 24 April 2026
+**Nama Produk:** SanMoney Tracker  
+**Package Name Android:** `com.ti24a6.app23`  
+**Platform:** Android (Flutter)  
+**Versi Dokumen:** 2.0  
+**Tanggal Pembaruan:** 6 Mei 2026  
+**Status Produk:** Sudah dirilis dan diunggah ke Google Play Console
 
-Insan Money Tracker adalah aplikasi pencatatan keuangan pribadi yang membantu pengguna mencatat pemasukan dan pengeluaran harian, memantau kondisi keuangan, dan membangun kebiasaan finansial yang lebih sehat. Fokus utama produk adalah kemudahan input transaksi, visibilitas saldo dan pengeluaran, serta laporan sederhana yang mudah dipahami.
+Dokumen ini menggambarkan kondisi aplikasi SanMoney Tracker yang sudah dirilis saat ini. Fokus PRD ini adalah mendokumentasikan fitur yang benar-benar tersedia pada build sekarang, bukan rencana pengembangan jangka panjang.
 
-## 2. Latar Belakang
+## 2. Gambaran Produk Saat Ini
 
-Banyak pengguna masih mencatat pengeluaran secara manual di catatan, spreadsheet, atau bahkan tidak mencatat sama sekali. Akibatnya, mereka sulit mengetahui ke mana uang mereka digunakan, kategori pengeluaran terbesar, dan apakah pengeluaran mereka sesuai anggaran.
+SanMoney Tracker adalah aplikasi pencatatan keuangan pribadi berbasis Flutter untuk membantu pengguna mencatat pemasukan dan pengeluaran, melihat ringkasan saldo, meninjau jurnal transaksi, membaca statistik sederhana, dan mengatur profil serta preferensi aplikasi.
 
-Aplikasi ini dirancang untuk menyederhanakan proses pencatatan keuangan pribadi agar:
+Versi rilis saat ini menonjolkan UI Flutter yang fungsional, alur penggunaan yang lengkap dari onboarding sampai transaksi, serta navigasi yang seluruh tombol utamanya sudah aktif dan dapat digunakan. Aplikasi berjalan tanpa database dan tanpa penyimpanan backend. Seluruh state dikelola di sisi aplikasi selama sesi berjalan.
 
-- pengguna dapat mencatat transaksi dalam beberapa langkah singkat,
-- pengguna dapat melihat ringkasan kondisi keuangan secara cepat,
-- pengguna dapat memahami pola pengeluaran bulanan,
-- pengguna dapat mulai membangun kebiasaan budgeting yang konsisten.
-
-## 3. Tujuan Produk
-
-### Tujuan Bisnis
-
-- Membangun aplikasi mobile keuangan pribadi yang sederhana dan mudah digunakan.
-- Menyediakan fondasi produk yang dapat dikembangkan ke fitur budgeting, target tabungan, dan insight keuangan.
-- Menjadi portofolio aplikasi mobile yang menunjukkan implementasi CRUD, visualisasi data, dan local persistence.
+## 3. Tujuan Produk Saat Ini
 
 ### Tujuan Pengguna
 
-- Mencatat pemasukan dan pengeluaran dengan cepat.
-- Mengetahui total saldo saat ini.
-- Melihat riwayat transaksi secara rapi.
-- Memahami kategori pengeluaran terbesar.
-- Melihat ringkasan keuangan per hari, minggu, atau bulan.
+- Mencatat transaksi pemasukan dan pengeluaran dengan cepat.
+- Menetapkan saldo awal sebelum mulai memakai aplikasi.
+- Melihat saldo, total pemasukan, dan total pengeluaran secara langsung.
+- Meninjau riwayat transaksi dalam bentuk jurnal.
+- Melihat statistik keuangan sederhana berdasarkan transaksi yang sudah dimasukkan.
+- Mengubah profil dan preferensi aplikasi dari dalam aplikasi.
 
-## 4. Persona Pengguna
+### Tujuan Produk
 
-### Persona 1: Mahasiswa
+- Menyediakan aplikasi money tracker Android dengan UI Flutter yang siap dipresentasikan dan dipublikasikan.
+- Menyajikan pengalaman penggunaan yang utuh dan konsisten di seluruh halaman utama.
+- Menjadi produk rilis yang stabil secara fungsional untuk kebutuhan demo, portofolio, dan distribusi awal.
 
-- Usia 18-24 tahun
-- Memiliki uang saku bulanan
-- Ingin mengontrol pengeluaran harian seperti makan, transportasi, dan kebutuhan kuliah
-- Membutuhkan aplikasi yang sederhana dan cepat
+## 4. Ruang Lingkup Rilis Saat Ini
 
-### Persona 2: Karyawan Pemula
+### Fitur yang Tersedia
 
-- Usia 22-30 tahun
-- Baru mulai mengatur gaji bulanan
-- Ingin tahu apakah pengeluaran masih aman sebelum akhir bulan
-- Membutuhkan ringkasan bulanan dan kategori pengeluaran
+- Splash screen
+- Onboarding
+- Login
+- Registrasi
+- Pengaturan saldo awal
+- Dashboard ringkasan keuangan
+- Form tambah transaksi
+- Jurnal transaksi
+- Statistik keuangan
+- Profil pengguna
+- Pengaturan aplikasi
+- Edit transaksi
+- Hapus transaksi
+- Edit profil
+- Logout
+- Pengaturan bahasa, mata uang, mode gelap, biometrik, saran pintar, dan frekuensi laporan
 
-## 5. Problem Statement
+### Kondisi Implementasi
 
-Pengguna kesulitan mengelola keuangan pribadi karena pencatatan transaksi tidak konsisten, tidak ada visibilitas saldo yang jelas, dan tidak ada ringkasan yang membantu mereka memahami pola pengeluaran.
+- UI dibangun dengan Flutter dan seluruh alur utama sudah dapat dijalankan.
+- Seluruh tombol utama pada halaman aplikasi sudah memiliki aksi dan berfungsi sesuai layar masing-masing.
+- Data aplikasi tidak menggunakan database lokal maupun database online.
+- Data tidak tersinkron ke server dan tidak memiliki mekanisme login backend.
+- State aplikasi dikelola secara lokal di memori menggunakan Riverpod.
+- Aset Play Store untuk kebutuhan publikasi dinyatakan lengkap: icon aplikasi, screenshot, dan banner.
 
-## 6. Value Proposition
+## 5. Pengguna Sasaran
 
-Insan Money Tracker memberikan cara yang cepat, sederhana, dan terstruktur untuk mencatat transaksi serta memahami kondisi keuangan pribadi tanpa proses yang rumit.
+- Pengguna individu yang ingin mencoba aplikasi pencatatan keuangan sederhana.
+- Mahasiswa atau pekerja yang membutuhkan simulasi pencatatan pemasukan dan pengeluaran harian.
+- Reviewer, dosen, recruiter, atau pihak evaluasi yang menilai kualitas implementasi UI dan alur aplikasi Flutter.
 
-## 7. Ruang Lingkup MVP
+## 6. Problem Statement
 
-### Fitur Dalam Scope
+Pengguna membutuhkan aplikasi pencatatan keuangan yang sederhana, mudah dipahami, dan langsung dapat dipakai untuk mencoba alur pencatatan saldo awal, pemasukan, pengeluaran, jurnal, dan statistik tanpa konfigurasi teknis yang rumit.
 
-- Registrasi lokal sederhana atau onboarding tanpa akun
-- Tambah transaksi pemasukan
-- Tambah transaksi pengeluaran
-- Kategori transaksi
-- Riwayat transaksi
+## 7. Value Proposition
+
+SanMoney Tracker menawarkan pengalaman pencatatan keuangan pribadi yang ringan dan langsung dapat digunakan melalui UI Flutter yang lengkap, navigasi yang aktif di seluruh fitur utama, dan tampilan statistik yang mudah dipahami.
+
+## 8. Arsitektur Produk Saat Ini
+
+### Teknologi
+
+- Flutter
+- Dart
+- Riverpod untuk state management
+
+### Model Data dan Penyimpanan
+
+- Tidak menggunakan database.
+- Tidak menggunakan API backend.
+- Tidak menggunakan sinkronisasi cloud.
+- Transaksi, profil, dan pengaturan dikelola pada state aplikasi selama sesi aktif.
+
+## 9. Alur Pengguna Utama
+
+1. Pengguna membuka aplikasi dan melihat splash screen.
+2. Pengguna melewati onboarding.
+3. Pengguna masuk melalui halaman login atau membuat akun melalui registrasi.
+4. Pengguna mengisi saldo awal.
+5. Pengguna masuk ke halaman utama dengan navigasi bawah.
+6. Pengguna menambah transaksi pemasukan atau pengeluaran.
+7. Pengguna melihat hasilnya pada dashboard, jurnal, dan statistik.
+8. Pengguna dapat memperbarui transaksi, menghapus transaksi, memperbarui profil, membuka pengaturan, dan logout.
+
+## 10. Struktur Halaman
+
+### 10.1 Splash Screen
+
+- Menampilkan identitas awal aplikasi sebelum alur masuk dimulai.
+
+### 10.2 Onboarding
+
+- Menjelaskan manfaat aplikasi secara singkat.
+- Tombol lanjut menuju proses autentikasi.
+
+### 10.3 Login
+
+- Input email
+- Input password
+- Checkbox remember me
+- Tombol sign in
+- Tombol continue with Google
+- Tombol forgot password
+- Tombol menuju registrasi
+
+Catatan: autentikasi pada rilis saat ini bersifat lokal pada level state aplikasi dan belum terhubung ke layanan backend.
+
+### 10.4 Registrasi
+
+- Input nama lengkap
+- Input email
+- Input nomor HP
+- Input password
+- Tombol daftar
+- Tombol kembali ke login
+
+### 10.5 Initial Setup
+
+- Input saldo awal
+- Validasi nominal
+- Tombol simpan saldo awal dan lanjutkan
+
+Saldo awal disimpan sebagai transaksi pertama pada sesi aplikasi.
+
+### 10.6 Dashboard
+
 - Ringkasan saldo
-- Statistik total pemasukan dan pengeluaran
-- Filter transaksi berdasarkan tanggal atau kategori
-- Dashboard ringkas
-- Penyimpanan data lokal
+- Ringkasan pemasukan dan pengeluaran
+- Quick action ke tambah transaksi
+- Quick action ke statistik
+- Daftar transaksi terbaru
+- Aksi edit dan hapus transaksi dari daftar terbaru
 
-### Fitur Di Luar Scope MVP
+### 10.7 Tambah Transaksi
 
-- Sinkronisasi cloud
-- Login dengan Google/Apple
-- Multi-device sync
-- Integrasi rekening bank atau e-wallet
-- Notifikasi cerdas berbasis AI
-- Split bill
-- Ekspor PDF/Excel
-- Multi-currency
+- Input nominal
+- Pilihan jenis transaksi: expense atau income
+- Input nama transaksi
+- Pilihan kategori transaksi
+- Pilihan tanggal transaksi
+- Input catatan
+- Tombol simpan transaksi
 
-## 8. User Journey Utama
+Kategori yang tersedia saat ini:
 
-1. Pengguna membuka aplikasi untuk pertama kali.
-2. Pengguna melihat onboarding singkat tentang manfaat aplikasi.
-3. Pengguna masuk ke halaman dashboard.
-4. Pengguna menambahkan transaksi pemasukan atau pengeluaran.
-5. Pengguna melihat saldo otomatis diperbarui.
-6. Pengguna membuka riwayat transaksi untuk meninjau catatan.
-7. Pengguna membuka halaman statistik untuk melihat pola pengeluaran.
+- Expense: `food`, `transport`, `groceries`, `lifestyle`
+- Income: `salary`, `freelance`, `bonus`
 
-## 9. User Stories
+### 10.8 Jurnal Transaksi
 
-### Dashboard
+- Daftar riwayat transaksi
+- Filter `all`
+- Filter `income`
+- Filter `expense`
+- Filter kategori dinamis berdasarkan transaksi yang sudah dibuat
+- Aksi edit transaksi
+- Aksi hapus transaksi
 
-- Sebagai pengguna, saya ingin melihat saldo saat ini agar saya tahu kondisi keuangan saya secara cepat.
-- Sebagai pengguna, saya ingin melihat total pemasukan dan pengeluaran bulan ini agar saya tahu ringkasan keuangan saya.
+### 10.9 Statistik
 
-### Input Transaksi
+- Ringkasan periode aktif
+- Pilihan periode `weekly`, `monthly`, `yearly`
+- Total pemasukan
+- Total pengeluaran
+- Arus kas bersih
+- Progress indikator savings rate
+- Grafik arus kas
+- Insight keuangan berbasis data transaksi yang ada
 
-- Sebagai pengguna, saya ingin menambahkan transaksi pemasukan agar pemasukan saya tercatat.
-- Sebagai pengguna, saya ingin menambahkan transaksi pengeluaran agar saya bisa memantau uang yang saya keluarkan.
-- Sebagai pengguna, saya ingin memilih kategori transaksi agar catatan keuangan lebih terorganisir.
+Catatan: pilihan periode saat ini berfungsi pada level state/filter tampilan. Perhitungan statistik tetap berbasis transaksi yang tersimpan pada sesi aplikasi saat berjalan.
 
-### Riwayat
+### 10.10 Profil
 
-- Sebagai pengguna, saya ingin melihat daftar transaksi agar saya bisa meninjau transaksi sebelumnya.
-- Sebagai pengguna, saya ingin memfilter transaksi berdasarkan kategori atau tanggal agar pencarian data lebih mudah.
-- Sebagai pengguna, saya ingin mengedit atau menghapus transaksi jika terjadi kesalahan input.
+- Informasi akun
+- Saldo saat ini
+- Total transaksi
+- Tombol update profile
+- Tombol app settings
+- Tombol sign out
 
-### Statistik
+### 10.11 Pengaturan Aplikasi
 
-- Sebagai pengguna, saya ingin melihat grafik pemasukan dan pengeluaran agar saya memahami pola keuangan saya.
-- Sebagai pengguna, saya ingin melihat kategori pengeluaran terbesar agar saya tahu area pengeluaran yang perlu dikontrol.
+- Toggle biometric lock
+- Toggle smart spending suggestions
+- Toggle dark mode
+- Pilihan mata uang: IDR, USD, SGD
+- Pilihan bahasa: Indonesia, English
+- Pilihan frekuensi laporan: weekly, monthly, yearly
+- Informasi versi aplikasi `SanMoney Tracker 1.0.0+1`
 
-## 10. Functional Requirements
+## 11. Functional Requirements
 
-### 10.1 Dashboard
+### 11.1 Navigasi dan Alur
 
-- Sistem harus menampilkan total saldo pengguna.
-- Sistem harus menampilkan total pemasukan dan total pengeluaran untuk periode aktif.
-- Sistem harus menampilkan daftar transaksi terbaru.
+- Sistem harus menampilkan alur splash, onboarding, login/register, initial setup, lalu home.
+- Sistem harus menyediakan bottom navigation dengan lima tab: dashboard, add transaction, journal, statistics, dan profile.
+- Setiap tombol utama harus mengarah ke aksi atau perpindahan layar yang valid.
 
-### 10.2 Manajemen Transaksi
+### 11.2 Autentikasi dan Setup
+
+- Pengguna harus dapat masuk dari halaman login.
+- Pengguna harus dapat mendaftar dari halaman registrasi.
+- Pengguna harus dapat menetapkan saldo awal sebelum menggunakan halaman utama.
+- Sistem harus membuat saldo awal sebagai transaksi pertama.
+
+### 11.3 Manajemen Transaksi
 
 - Pengguna harus dapat menambahkan transaksi baru.
-- Setiap transaksi harus memiliki jenis transaksi: pemasukan atau pengeluaran.
-- Setiap transaksi harus memiliki nominal.
-- Setiap transaksi harus memiliki tanggal.
-- Setiap transaksi harus memiliki kategori.
+- Transaksi harus memiliki jenis income atau expense.
+- Transaksi harus memiliki nominal valid.
+- Transaksi harus memiliki judul transaksi.
+- Transaksi harus dapat diberi kategori.
+- Transaksi harus dapat diberi tanggal.
 - Transaksi dapat memiliki catatan opsional.
 - Pengguna harus dapat mengedit transaksi.
 - Pengguna harus dapat menghapus transaksi.
 
-### 10.3 Kategori
+### 11.4 Dashboard dan Jurnal
 
-- Sistem harus menyediakan kategori default seperti makan, transportasi, belanja, tagihan, hiburan, gaji, bonus, dan lainnya.
-- Sistem sebaiknya mendukung penambahan kategori kustom pada iterasi berikutnya.
+- Sistem harus menampilkan ringkasan saldo saat ini.
+- Sistem harus menampilkan daftar transaksi terbaru pada dashboard.
+- Sistem harus menampilkan daftar riwayat transaksi pada jurnal.
+- Sistem harus menyediakan filter jurnal berdasarkan jenis dan kategori yang tersedia pada transaksi aktif.
 
-### 10.4 Riwayat dan Filter
+### 11.5 Statistik
 
-- Sistem harus menampilkan riwayat transaksi dalam urutan terbaru ke terlama.
-- Pengguna harus dapat memfilter transaksi berdasarkan rentang tanggal.
-- Pengguna harus dapat memfilter transaksi berdasarkan kategori.
-- Pengguna harus dapat memfilter transaksi berdasarkan jenis transaksi.
+- Sistem harus menghitung total pemasukan.
+- Sistem harus menghitung total pengeluaran.
+- Sistem harus menghitung saldo bersih.
+- Sistem harus menampilkan grafik arus kas sederhana.
+- Sistem harus menampilkan insight teks berdasarkan transaksi yang tersedia.
 
-### 10.5 Statistik
+### 11.6 Profil dan Pengaturan
 
-- Sistem harus menampilkan ringkasan pemasukan dan pengeluaran per bulan.
-- Sistem harus menampilkan visualisasi sederhana untuk distribusi kategori pengeluaran.
-- Sistem harus menampilkan tren pengeluaran pada periode tertentu.
+- Pengguna harus dapat memperbarui nama, pekerjaan, nomor HP, dan domisili.
+- Pengguna harus dapat mengubah pengaturan aplikasi yang tersedia pada halaman settings.
+- Pengguna harus dapat logout kembali ke halaman login.
 
-### 10.6 Data dan Penyimpanan
-
-- Data transaksi harus tersimpan secara lokal pada perangkat.
-- Data harus tetap tersedia setelah aplikasi ditutup dan dibuka kembali.
-- Sistem harus menjaga integritas nominal dan tanggal transaksi.
-
-## 11. Non-Functional Requirements
+## 12. Non-Functional Requirements
 
 ### Usability
 
-- Pengguna harus dapat menambahkan transaksi dalam maksimal 3 langkah utama.
-- Tampilan harus sederhana dan mudah dipahami pengguna baru.
+- Antarmuka harus mudah dipahami untuk pengguna umum.
+- Alur tombol utama harus jelas dan dapat diselesaikan tanpa kebingungan.
+- Seluruh layar utama harus dapat digunakan sebagai demo aplikasi yang utuh.
 
 ### Performance
 
-- Dashboard harus termuat dalam kurang dari 2 detik pada perangkat target.
-- Penyimpanan dan pembacaan data lokal harus responsif untuk minimal 5.000 transaksi.
+- Perpindahan antarhalaman harus responsif pada perangkat Android target.
+- Penambahan, pengeditan, dan penghapusan transaksi harus langsung tercermin pada UI aktif.
 
 ### Reliability
 
-- Data transaksi tidak boleh hilang saat aplikasi ditutup normal.
-- Validasi input harus mencegah nominal kosong atau tidak valid.
+- Validasi nominal dan judul transaksi harus mencegah input kosong atau tidak valid.
+- Validasi saldo awal harus mencegah input non-numerik atau kurang dari sama dengan nol.
+- Setiap aksi tombol utama harus memberikan hasil yang konsisten pada state aplikasi.
 
 ### Compatibility
 
-- MVP diprioritaskan untuk Android.
-- Struktur aplikasi sebaiknya disiapkan agar dapat dikembangkan ke iOS bila menggunakan framework cross-platform.
+- Aplikasi ditujukan untuk Android.
+- Implementasi UI menggunakan Flutter sehingga codebase tetap berada pada jalur cross-platform, meskipun rilis saat ini difokuskan ke Android.
 
-### Security
+### Data Handling
 
-- Data disimpan lokal dan tidak dibagikan ke server pada fase MVP.
-- Jika ada PIN atau biometrik pada iterasi lanjutan, data sensitif harus dilindungi dengan mekanisme keamanan perangkat.
+- Aplikasi tidak menyimpan data ke database.
+- Aplikasi tidak menyimpan data ke server.
+- Data sesi tidak dirancang sebagai penyimpanan permanen pada versi rilis saat ini.
 
-## 12. Struktur Halaman
+## 13. Batasan Produk Saat Ini
 
-### 1. Onboarding
+- Tidak ada database lokal.
+- Tidak ada backend autentikasi.
+- Tidak ada sinkronisasi cloud.
+- Tidak ada backup dan restore.
+- Tidak ada ekspor PDF atau Excel.
+- Tidak ada integrasi bank atau e-wallet.
+- Tidak ada persistence data lintas restart aplikasi yang dijamin pada PRD ini.
 
-- Penjelasan singkat manfaat aplikasi
-- Tombol mulai
+## 14. Status Aset Rilis
 
-### 2. Dashboard
+- Package Android sudah ditetapkan sebagai `com.ti24a6.app23`.
+- Icon launcher Android tersedia pada resource aplikasi.
+- Aset Play Store untuk publikasi dinyatakan sudah lengkap, mencakup icon, screenshot, dan banner.
+- Aplikasi sudah diunggah ke Google Play Console.
 
-- Kartu saldo utama
-- Ringkasan pemasukan
-- Ringkasan pengeluaran
-- Transaksi terbaru
-- Tombol tambah transaksi
+## 15. Definition of Done untuk Kondisi Rilis Saat Ini
 
-### 3. Tambah/Edit Transaksi
+Rilis SanMoney Tracker saat ini dianggap memenuhi target dokumen bila:
 
-- Input nominal
-- Pilih jenis transaksi
-- Pilih kategori
-- Pilih tanggal
-- Input catatan opsional
-- Tombol simpan
-
-### 4. Riwayat Transaksi
-
-- List transaksi
-- Filter tanggal
-- Filter kategori
-- Aksi edit dan hapus
-
-### 5. Statistik
-
-- Grafik pemasukan vs pengeluaran
-- Grafik distribusi kategori pengeluaran
-- Ringkasan periode
-
-## 13. KPI dan Success Metrics
-
-### KPI Produk
-
-- 80% pengguna berhasil menambahkan transaksi pertama pada sesi pertama
-- Rata-rata waktu input transaksi kurang dari 30 detik
-- Minimal 60% transaksi memiliki kategori yang valid
-
-### KPI Engagement
-
-- Pengguna aktif mingguan kembali membuka aplikasi minimal 3 kali per minggu
-- Pengguna mencatat minimal 10 transaksi pada bulan pertama
-
-## 14. Risiko Produk
-
-- Pengguna berhenti memakai aplikasi jika input terasa terlalu panjang
-- Visualisasi data kurang berguna bila transaksi yang dicatat sedikit
-- Penyimpanan lokal tanpa backup berisiko kehilangan data saat aplikasi dihapus
-
-## 15. Mitigasi Risiko
-
-- Sederhanakan form input transaksi
-- Tampilkan empty state yang membantu saat data masih sedikit
-- Rencanakan fitur backup/export pada fase berikutnya
-
-## 16. Roadmap Bertahap
-
-### Fase 1: MVP
-
-- Dashboard
-- CRUD transaksi
-- Kategori default
-- Riwayat transaksi
-- Filter dasar
-- Statistik sederhana
-- Local storage
-
-### Fase 2: Peningkatan Pengalaman
-
-- Budget bulanan per kategori
-- Target tabungan
-- Kategori kustom
-- PIN atau biometrik
-- Pengingat pencatatan harian
-
-### Fase 3: Pengembangan Lanjutan
-
-- Sinkronisasi cloud
-- Backup dan restore
-- Ekspor laporan
-- Insight keuangan otomatis
-- Dukungan multi-device
-
-## 17. Kebutuhan Teknis Awal
-
-- Arsitektur aplikasi mobile yang modular
-- State management yang konsisten
-- Local database atau local persistence
-- Komponen chart untuk statistik
-- Validasi form transaksi
-
-## 18. Definition of Done MVP
-
-MVP dianggap selesai jika:
-
+- UI Flutter seluruh halaman utama dapat dibuka dan digunakan,
+- seluruh tombol utama pada aplikasi berfungsi,
+- pengguna dapat login atau registrasi lalu melanjutkan ke saldo awal,
 - pengguna dapat menambah, mengedit, dan menghapus transaksi,
-- pengguna dapat melihat saldo dan ringkasan keuangan,
-- pengguna dapat melihat riwayat transaksi,
-- pengguna dapat memfilter transaksi,
-- pengguna dapat melihat statistik sederhana,
-- seluruh data tersimpan lokal dan tetap tersedia setelah aplikasi ditutup.
+- dashboard, jurnal, statistik, profil, dan pengaturan dapat diakses,
+- aplikasi berjalan tanpa database,
+- aset publikasi Play Store sudah tersedia lengkap untuk proses rilis.
 
-## 19. Catatan Asumsi
+## 16. Catatan Dokumentasi
 
-- PRD ini dibuat berdasarkan nama repository `apk_money_tracker_insan` karena repo belum memiliki source code atau dokumentasi tambahan.
-- Target utama diasumsikan pengguna individu untuk pencatatan keuangan pribadi, bukan bisnis atau akuntansi perusahaan.
-- Fokus platform awal diasumsikan Android karena penamaan proyek menggunakan istilah "apk".
+- Dokumen ini diperbarui agar sesuai dengan kondisi aplikasi yang sudah dirilis, bukan lagi dokumen asumsi MVP awal.
+- Informasi tentang kelengkapan aset Play Store mengikuti status rilis yang diberikan untuk aplikasi saat ini.
+- Jika ada pengembangan lanjutan setelah rilis ini, PRD sebaiknya dipisahkan antara "kondisi rilis saat ini" dan "roadmap versi berikutnya".
