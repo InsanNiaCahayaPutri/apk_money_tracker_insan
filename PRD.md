@@ -5,8 +5,8 @@
 **Nama Produk:** SanMoney Tracker  
 **Package Name Android:** `com.ti24a6.app23`  
 **Platform:** Android (Flutter)  
-**Versi Dokumen:** 2.0  
-**Tanggal Pembaruan:** 6 Mei 2026  
+**Versi Dokumen:** 2.1  
+**Tanggal Pembaruan:** 7 Mei 2026  
 **Status Produk:** Sudah dirilis dan diunggah ke Google Play Console
 
 Dokumen ini menggambarkan kondisi aplikasi SanMoney Tracker yang sudah dirilis saat ini. Fokus PRD ini adalah mendokumentasikan fitur yang benar-benar tersedia pada build sekarang, bukan rencana pengembangan jangka panjang.
@@ -15,7 +15,7 @@ Dokumen ini menggambarkan kondisi aplikasi SanMoney Tracker yang sudah dirilis s
 
 SanMoney Tracker adalah aplikasi pencatatan keuangan pribadi berbasis Flutter untuk membantu pengguna mencatat pemasukan dan pengeluaran, melihat ringkasan saldo, meninjau jurnal transaksi, membaca statistik sederhana, dan mengatur profil serta preferensi aplikasi.
 
-Versi rilis saat ini menonjolkan UI Flutter yang fungsional, alur penggunaan yang lengkap dari onboarding sampai transaksi, serta navigasi yang seluruh tombol utamanya sudah aktif dan dapat digunakan. Aplikasi berjalan tanpa database dan tanpa penyimpanan backend. Seluruh state dikelola di sisi aplikasi selama sesi berjalan.
+Versi rilis saat ini menonjolkan UI Flutter yang fungsional, alur penggunaan yang lengkap dari onboarding sampai transaksi, serta navigasi yang seluruh tombol utamanya sudah aktif dan dapat digunakan. Tampilan aplikasi juga sudah memiliki efek visual dan animasi ringan yang mendukung kesan produk tanpa mengganggu alur penggunaan. Aplikasi berjalan tanpa database dan tanpa penyimpanan backend. Seluruh state dikelola di sisi aplikasi selama sesi berjalan.
 
 ## 3. Tujuan Produk Saat Ini
 
@@ -54,6 +54,9 @@ Versi rilis saat ini menonjolkan UI Flutter yang fungsional, alur penggunaan yan
 - Edit profil
 - Logout
 - Pengaturan bahasa, mata uang, mode gelap, biometrik, saran pintar, dan frekuensi laporan
+- Halaman bantuan/support di pengaturan
+- Pilihan banyak bahasa pada aplikasi
+- Efek animasi ringan pada splash screen dan beberapa elemen tampilan utama
 
 ### Kondisi Implementasi
 
@@ -63,6 +66,7 @@ Versi rilis saat ini menonjolkan UI Flutter yang fungsional, alur penggunaan yan
 - Data tidak tersinkron ke server dan tidak memiliki mekanisme login backend.
 - State aplikasi dikelola secara lokal di memori menggunakan Riverpod.
 - Aset Play Store untuk kebutuhan publikasi dinyatakan lengkap: icon aplikasi, screenshot, dan banner.
+- Label aplikasi Android sudah menggunakan nama produk `SanMoney Tracker`.
 
 ## 5. Pengguna Sasaran
 
@@ -109,10 +113,12 @@ SanMoney Tracker menawarkan pengalaman pencatatan keuangan pribadi yang ringan d
 ### 10.1 Splash Screen
 
 - Menampilkan identitas awal aplikasi sebelum alur masuk dimulai.
+- Menggunakan efek visual ringan agar tampilan pembuka terasa lebih menarik dan modern.
 
 ### 10.2 Onboarding
 
 - Menjelaskan manfaat aplikasi secara singkat.
+- Dilanjutkan dengan pemilihan bahasa aplikasi sebelum masuk ke autentikasi.
 - Tombol lanjut menuju proses autentikasi.
 
 ### 10.3 Login
@@ -148,6 +154,7 @@ Saldo awal disimpan sebagai transaksi pertama pada sesi aplikasi.
 
 - Ringkasan saldo
 - Ringkasan pemasukan dan pengeluaran
+- Komponen promo/informasi dengan animasi ringan
 - Quick action ke tambah transaksi
 - Quick action ke statistik
 - Daftar transaksi terbaru
@@ -163,10 +170,12 @@ Saldo awal disimpan sebagai transaksi pertama pada sesi aplikasi.
 - Input catatan
 - Tombol simpan transaksi
 
-Kategori yang tersedia saat ini:
+Kategori yang tersedia saat ini mencakup lebih dari set awal dan ditampilkan dalam bentuk daftar pilihan/dropdown agar tidak memakan banyak ruang.
 
-- Expense: `food`, `transport`, `groceries`, `lifestyle`
-- Income: `salary`, `freelance`, `bonus`
+Contoh kategori aktif saat ini:
+
+- Expense: `food`, `transport`, `groceries`, `lifestyle`, `bills`, `shopping`, `health`, `education`, `entertainment`
+- Income: `salary`, `freelance`, `bonus`, `investment`, `gift`, `opening_balance`
 
 ### 10.8 Jurnal Transaksi
 
@@ -175,8 +184,9 @@ Kategori yang tersedia saat ini:
 - Filter `income`
 - Filter `expense`
 - Filter kategori dinamis berdasarkan transaksi yang sudah dibuat
-- Aksi edit transaksi
 - Aksi hapus transaksi
+
+Catatan: pada kondisi aplikasi saat ini, halaman jurnal difokuskan untuk melihat dan memfilter riwayat, sedangkan aksi edit transaksi tidak menjadi fokus utama dari layar jurnal.
 
 ### 10.9 Statistik
 
@@ -187,6 +197,8 @@ Kategori yang tersedia saat ini:
 - Arus kas bersih
 - Progress indikator savings rate
 - Grafik arus kas
+- Laporan keuangan ringkas
+- Tombol ekspor PDF dan CSV sebagai touchpoint UI laporan
 - Insight keuangan berbasis data transaksi yang ada
 
 Catatan: pilihan periode saat ini berfungsi pada level state/filter tampilan. Perhitungan statistik tetap berbasis transaksi yang tersimpan pada sesi aplikasi saat berjalan.
@@ -206,9 +218,10 @@ Catatan: pilihan periode saat ini berfungsi pada level state/filter tampilan. Pe
 - Toggle smart spending suggestions
 - Toggle dark mode
 - Pilihan mata uang: IDR, USD, SGD
-- Pilihan bahasa: Indonesia, English
+- Pilihan bahasa: Indonesia, English, Melayu, Spanish, French, German, Arabic, Hindi, Japanese, Korean, Chinese, Thai
 - Pilihan frekuensi laporan: weekly, monthly, yearly
-- Informasi versi aplikasi `SanMoney Tracker 1.0.0+1`
+- Halaman bantuan/support yang dapat dibuka dari pengaturan
+- Informasi versi aplikasi `SanMoney Tracker 1.0.1+2`
 
 ## 11. Functional Requirements
 
@@ -256,6 +269,8 @@ Catatan: pilihan periode saat ini berfungsi pada level state/filter tampilan. Pe
 
 - Pengguna harus dapat memperbarui nama, pekerjaan, nomor HP, dan domisili.
 - Pengguna harus dapat mengubah pengaturan aplikasi yang tersedia pada halaman settings.
+- Pengguna harus dapat membuka halaman bantuan/support dari pengaturan aplikasi.
+- Pengguna harus dapat mengganti bahasa aplikasi dari pilihan bahasa yang tersedia.
 - Pengguna harus dapat logout kembali ke halaman login.
 
 ## 12. Non-Functional Requirements
@@ -301,6 +316,7 @@ Catatan: pilihan periode saat ini berfungsi pada level state/filter tampilan. Pe
 ## 14. Status Aset Rilis
 
 - Package Android sudah ditetapkan sebagai `com.ti24a6.app23`.
+- Label aplikasi Android ditetapkan sebagai `SanMoney Tracker`.
 - Icon launcher Android tersedia pada resource aplikasi.
 - Aset Play Store untuk publikasi dinyatakan sudah lengkap, mencakup icon, screenshot, dan banner.
 - Aplikasi sudah diunggah ke Google Play Console.
