@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:apk_money_tracker_insan/app/state/app_state_controller.dart';
-import 'package:apk_money_tracker_insan/core/utils/app_colors.dart';
 import 'package:apk_money_tracker_insan/shared/widgets/app_primitives.dart';
 
 class LanguageSelectionPage extends ConsumerStatefulWidget {
@@ -55,30 +54,27 @@ class _LanguageSelectionPageState
                 ),
                 const SizedBox(height: 18),
                 Expanded(
-                  child: GridView.builder(
-                    itemCount: _languageOptions.length,
-                    gridDelegate:
-                        const SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 2,
-                          crossAxisSpacing: 12,
-                          mainAxisSpacing: 12,
-                          childAspectRatio: 1.28,
-                        ),
-                    itemBuilder: (context, index) {
-                      final item = _languageOptions[index];
-                      final selected = _selectedLanguage == item.$1;
-                      return _LanguageCard(
-                        code: item.$1.toUpperCase(),
-                        title: item.$2,
-                        subtitle: item.$3,
-                        selected: selected,
-                        onTap: () {
-                          setState(() {
-                            _selectedLanguage = item.$1;
-                          });
-                        },
-                      );
-                    },
+                  child: SectionPanel(
+                    padding: const EdgeInsets.all(18),
+                    child: ListView.separated(
+                      itemCount: _languageOptions.length,
+                      separatorBuilder: (_, _) => const SizedBox(height: 10),
+                      itemBuilder: (context, index) {
+                        final item = _languageOptions[index];
+                        final selected = _selectedLanguage == item.$1;
+                        return _LanguageRow(
+                          code: item.$1.toUpperCase(),
+                          title: item.$2,
+                          subtitle: item.$3,
+                          selected: selected,
+                          onTap: () {
+                            setState(() {
+                              _selectedLanguage = item.$1;
+                            });
+                          },
+                        );
+                      },
+                    ),
                   ),
                 ),
                 const SizedBox(height: 16),
@@ -103,8 +99,8 @@ class _LanguageSelectionPageState
   }
 }
 
-class _LanguageCard extends StatelessWidget {
-  const _LanguageCard({
+class _LanguageRow extends StatelessWidget {
+  const _LanguageRow({
     required this.code,
     required this.title,
     required this.subtitle,
@@ -122,67 +118,53 @@ class _LanguageCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(26),
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 180),
-        padding: const EdgeInsets.all(18),
+      borderRadius: BorderRadius.circular(20),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         decoration: BoxDecoration(
-          color: selected ? AppColors.deepTeal : panelColor(context),
-          borderRadius: BorderRadius.circular(26),
+          color: selected ? panelAltColor(context) : Colors.transparent,
+          borderRadius: BorderRadius.circular(20),
           border: Border.all(
             color: selected
-                ? Colors.transparent
-                : Theme.of(context).colorScheme.outline.withValues(alpha: 0.2),
+                ? Theme.of(context).colorScheme.primary.withValues(alpha: 0.16)
+                : Theme.of(context).colorScheme.outline.withValues(alpha: 0.16),
           ),
-          boxShadow: selected
-              ? [
-                  BoxShadow(
-                    color: AppColors.deepTeal.withValues(alpha: 0.22),
-                    blurRadius: 24,
-                    offset: const Offset(0, 12),
-                  ),
-                ]
-              : null,
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        child: Row(
           children: [
             Container(
-              width: 44,
-              height: 44,
+              width: 42,
+              height: 42,
+              alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: selected
-                    ? Colors.white.withValues(alpha: 0.16)
-                    : panelAltColor(context),
-                borderRadius: BorderRadius.circular(16),
+                color: panelColor(context),
+                borderRadius: BorderRadius.circular(14),
               ),
-              child: Center(
-                child: Text(
-                  code,
-                  style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                    color: selected ? Colors.white : AppColors.deepTeal,
-                    fontWeight: FontWeight.w800,
-                  ),
+              child: Text(
+                code,
+                style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                  fontWeight: FontWeight.w800,
                 ),
               ),
             ),
-            const Spacer(),
-            Text(
-              title,
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                color: selected ? Colors.white : null,
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(title, style: Theme.of(context).textTheme.titleMedium),
+                  const SizedBox(height: 4),
+                  Text(subtitle, style: Theme.of(context).textTheme.bodySmall),
+                ],
               ),
             ),
-            const SizedBox(height: 4),
-            Text(
-              subtitle,
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: selected
-                    ? Colors.white.withValues(alpha: 0.78)
-                    : Theme.of(
-                        context,
-                      ).colorScheme.onSurface.withValues(alpha: 0.62),
-              ),
+            Icon(
+              selected
+                  ? Icons.radio_button_checked_rounded
+                  : Icons.radio_button_off_rounded,
+              color: selected
+                  ? Theme.of(context).colorScheme.primary
+                  : Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.34),
             ),
           ],
         ),

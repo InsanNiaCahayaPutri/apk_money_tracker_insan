@@ -128,7 +128,7 @@ class StatisticsPage extends ConsumerWidget {
                 ),
                 const SizedBox(height: 14),
                 SummaryMetricCard(
-                  label: strings.isEnglish ? 'Total income' : 'Total pemasukan',
+                  label: strings.isEnglish ? 'Income recorded' : 'Pemasukan tercatat',
                   value: hasTransactions
                       ? formatCurrency(summary.totalIncome)
                       : (strings.isEnglish ? 'No data yet' : 'Belum ada data'),
@@ -137,8 +137,8 @@ class StatisticsPage extends ConsumerWidget {
                 const SizedBox(height: 14),
                 SummaryMetricCard(
                   label: strings.isEnglish
-                      ? 'Total expenses'
-                      : 'Total pengeluaran',
+                      ? 'Expense recorded'
+                      : 'Pengeluaran tercatat',
                   value: hasTransactions
                       ? formatCurrency(summary.totalExpense)
                       : (strings.isEnglish ? 'No data yet' : 'Belum ada data'),
@@ -147,8 +147,8 @@ class StatisticsPage extends ConsumerWidget {
                 const SizedBox(height: 14),
                 SummaryMetricCard(
                   label: strings.isEnglish
-                      ? 'Net cash flow'
-                      : 'Arus kas bersih',
+                      ? 'Net result'
+                      : 'Hasil bersih',
                   value: hasTransactions
                       ? formatCurrency(netCashflow)
                       : (strings.isEnglish ? 'No data yet' : 'Belum ada data'),
@@ -214,13 +214,53 @@ class StatisticsPage extends ConsumerWidget {
                 else
                   Column(
                     children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: OutlinedButton.icon(
+                              onPressed: () {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    content: Text(
+                                      strings.isEnglish
+                                          ? 'PDF export can be connected here when report files are ready.'
+                                          : 'Ekspor PDF bisa dihubungkan di sini saat file laporan sudah disiapkan.',
+                                    ),
+                                  ),
+                                );
+                              },
+                              icon: const Icon(Icons.picture_as_pdf_rounded),
+                              label: const Text('PDF'),
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: OutlinedButton.icon(
+                              onPressed: () {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    content: Text(
+                                      strings.isEnglish
+                                          ? 'CSV export can be connected here when transaction data is prepared.'
+                                          : 'Ekspor CSV bisa dihubungkan di sini saat data transaksi sudah disiapkan.',
+                                    ),
+                                  ),
+                                );
+                              },
+                              icon: const Icon(Icons.table_view_rounded),
+                              label: const Text('CSV'),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 14),
                       FinancialReportCard(
                         title: strings.isEnglish
-                            ? 'Opening and current balance'
-                            : 'Saldo awal dan saldo sekarang',
+                            ? 'Balance position'
+                            : 'Posisi saldo',
                         subtitle: strings.isEnglish
-                            ? 'Shows the current position of your recorded money.'
-                            : 'Menampilkan posisi uang yang sudah tercatat saat ini.',
+                            ? 'Shows the final position based on recorded money in this session.'
+                            : 'Menampilkan posisi akhir berdasarkan uang yang tercatat pada sesi ini.',
                         icon: Icons.account_balance_wallet_rounded,
                         accent: AppColors.deepTeal,
                         value: formatCurrency(summary.balance),
@@ -228,11 +268,11 @@ class StatisticsPage extends ConsumerWidget {
                       const SizedBox(height: 12),
                       FinancialReportCard(
                         title: strings.isEnglish
-                            ? 'Total inflow'
-                            : 'Total arus masuk',
+                            ? 'Operational inflow'
+                            : 'Arus masuk operasional',
                         subtitle: strings.isEnglish
-                            ? 'All recorded income in the active session.'
-                            : 'Seluruh pemasukan yang tercatat pada sesi aktif.',
+                            ? 'Highlights all income movement collected from transaction entries.'
+                            : 'Menyorot seluruh pergerakan pemasukan dari entri transaksi.',
                         icon: Icons.south_west_rounded,
                         accent: AppColors.mintStrong,
                         value: formatCurrency(summary.totalIncome),
@@ -240,11 +280,11 @@ class StatisticsPage extends ConsumerWidget {
                       const SizedBox(height: 12),
                       FinancialReportCard(
                         title: strings.isEnglish
-                            ? 'Total outflow'
-                            : 'Total arus keluar',
+                            ? 'Operational outflow'
+                            : 'Arus keluar operasional',
                         subtitle: strings.isEnglish
-                            ? 'All expenses that have reduced the balance.'
-                            : 'Seluruh pengeluaran yang mengurangi saldo.',
+                            ? 'Highlights all spending movement that reduced the available balance.'
+                            : 'Menyorot seluruh pergerakan pengeluaran yang mengurangi saldo tersedia.',
                         icon: Icons.north_east_rounded,
                         accent: AppColors.coral,
                         value: formatCurrency(summary.totalExpense),

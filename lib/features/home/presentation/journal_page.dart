@@ -84,18 +84,23 @@ class JournalPage extends ConsumerWidget {
                   ],
                 ),
                 const SizedBox(height: 14),
-                Wrap(
-                  spacing: 10,
-                  runSpacing: 10,
-                  children: filters.map((filter) {
-                    return FilterChipCard(
-                      label: strings.filterLabel(filter),
-                      active: appState.selectedHistoryFilter == filter,
-                      onTap: () => ref
-                          .read(appStateProvider.notifier)
-                          .setHistoryFilter(filter),
-                    );
-                  }).toList(),
+                SizedBox(
+                  height: 46,
+                  child: ListView.separated(
+                    scrollDirection: Axis.horizontal,
+                    itemCount: filters.length,
+                    separatorBuilder: (_, _) => const SizedBox(width: 10),
+                    itemBuilder: (context, index) {
+                      final filter = filters[index];
+                      return FilterChipCard(
+                        label: strings.filterLabel(filter),
+                        active: appState.selectedHistoryFilter == filter,
+                        onTap: () => ref
+                            .read(appStateProvider.notifier)
+                            .setHistoryFilter(filter),
+                      );
+                    },
+                  ),
                 ),
               ],
             ),

@@ -42,16 +42,47 @@ class ProfilePage extends ConsumerWidget {
                     ),
                     const SizedBox(width: 16),
                     Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                      child: Row(
                         children: [
-                          Text(
-                            appState.user.fullName,
-                            style: Theme.of(context).textTheme.titleLarge,
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  appState.user.fullName,
+                                  style: Theme.of(context).textTheme.titleLarge,
+                                ),
+                                const SizedBox(height: 4),
+                                Text(appState.user.email),
+                                Text(appState.user.phoneNumber),
+                              ],
+                            ),
                           ),
-                          const SizedBox(height: 4),
-                          Text(appState.user.email),
-                          Text(appState.user.phoneNumber),
+                          const SizedBox(width: 12),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 10,
+                            ),
+                            decoration: BoxDecoration(
+                              color: panelAltColor(context),
+                              borderRadius: BorderRadius.circular(18),
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  strings.isEnglish ? 'Member' : 'Member',
+                                  style: Theme.of(context).textTheme.bodySmall,
+                                ),
+                                const SizedBox(height: 4),
+                                Text(
+                                  appState.user.membershipLabel,
+                                  style: Theme.of(context).textTheme.labelLarge,
+                                ),
+                              ],
+                            ),
+                          ),
                         ],
                       ),
                     ),
@@ -138,43 +169,49 @@ class ProfilePage extends ConsumerWidget {
             },
           ),
           const SizedBox(height: 12),
-          SettingsTile(
-            icon: Icons.logout_rounded,
-            title: strings.isEnglish ? 'Logout' : 'Logout',
-            subtitle: strings.isEnglish
-                ? 'Return safely to the sign-in page'
-                : 'Kembali dengan aman ke halaman masuk',
-            onTap: () async {
-              final confirmed = await showDialog<bool>(
-                context: context,
-                builder: (context) => AlertDialog(
-                  title: Text(
-                    strings.isEnglish
-                        ? 'Sign out of your account?'
-                        : 'Keluar dari akun?',
-                  ),
-                  content: Text(
-                    strings.isEnglish
-                        ? 'You will be returned to the sign-in page and can log back in at any time.'
-                        : 'Kamu akan kembali ke halaman login dan bisa masuk lagi kapan saja.',
-                  ),
-                  actions: [
-                    TextButton(
-                      onPressed: () => Navigator.of(context).pop(false),
-                      child: Text(strings.isEnglish ? 'Cancel' : 'Batal'),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: OutlinedButton.icon(
+              onPressed: () async {
+                final confirmed = await showDialog<bool>(
+                  context: context,
+                  builder: (context) => AlertDialog(
+                    title: Text(
+                      strings.isEnglish
+                          ? 'Sign out of your account?'
+                          : 'Keluar dari akun?',
                     ),
-                    FilledButton(
-                      onPressed: () => Navigator.of(context).pop(true),
-                      child: Text(strings.isEnglish ? 'Sign out' : 'Keluar'),
+                    content: Text(
+                      strings.isEnglish
+                          ? 'You will be returned to the sign-in page and can log back in at any time.'
+                          : 'Kamu akan kembali ke halaman login dan bisa masuk lagi kapan saja.',
                     ),
-                  ],
-                ),
-              );
+                    actions: [
+                      TextButton(
+                        onPressed: () => Navigator.of(context).pop(false),
+                        child: Text(strings.isEnglish ? 'Cancel' : 'Batal'),
+                      ),
+                      FilledButton(
+                        onPressed: () => Navigator.of(context).pop(true),
+                        child: Text(strings.isEnglish ? 'Sign out' : 'Keluar'),
+                      ),
+                    ],
+                  ),
+                );
 
-              if (confirmed == true && context.mounted) {
-                ref.read(appStateProvider.notifier).logout();
-              }
-            },
+                if (confirmed == true && context.mounted) {
+                  ref.read(appStateProvider.notifier).logout();
+                }
+              },
+              icon: const Icon(Icons.logout_rounded),
+              label: Text(strings.isEnglish ? 'Logout' : 'Logout'),
+              style: OutlinedButton.styleFrom(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 18,
+                  vertical: 14,
+                ),
+              ),
+            ),
           ),
         ],
       ),
@@ -381,97 +418,106 @@ class SettingsPage extends ConsumerWidget {
                 .updateSettings(darkModeEnabled: value),
           ),
           const SizedBox(height: 14),
-          AuthSectionLabel(
-            strings.isEnglish
-                ? 'Preferences & Reports'
-                : 'Preferensi & Laporan',
-          ),
-          const SizedBox(height: 10),
-          DropdownButtonFormField<String>(
-            initialValue: settings.currency,
-            decoration: InputDecoration(
-              labelText: strings.isEnglish
-                  ? 'Primary currency'
-                  : 'Mata uang utama',
-            ),
-            items: const [
-              DropdownMenuItem(value: 'IDR', child: Text('IDR - Rupiah')),
-              DropdownMenuItem(value: 'USD', child: Text('USD - Dollar')),
-              DropdownMenuItem(
-                value: 'SGD',
-                child: Text('SGD - Singapore Dollar'),
-              ),
-            ],
-            onChanged: (value) {
-              if (value != null) {
-                ref
-                    .read(appStateProvider.notifier)
-                    .updateSettings(currency: value);
-              }
-            },
-          ),
-          const SizedBox(height: 12),
-          DropdownButtonFormField<String>(
-            initialValue: settings.language,
-            decoration: InputDecoration(
-              labelText: strings.isEnglish ? 'App language' : 'Bahasa aplikasi',
-            ),
-            items: [
-              DropdownMenuItem(
-                value: 'id',
-                child: Text(
-                  strings.isEnglish ? 'Indonesian' : 'Bahasa Indonesia',
+          SectionPanel(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                AuthSectionLabel(
+                  strings.isEnglish
+                      ? 'Preferences & Reports'
+                      : 'Preferensi & Laporan',
                 ),
-              ),
-              const DropdownMenuItem(value: 'en', child: Text('English')),
-              const DropdownMenuItem(value: 'ms', child: Text('Bahasa Melayu')),
-              const DropdownMenuItem(value: 'es', child: Text('Espanol')),
-              const DropdownMenuItem(value: 'fr', child: Text('Francais')),
-              const DropdownMenuItem(value: 'de', child: Text('Deutsch')),
-              const DropdownMenuItem(value: 'ar', child: Text('Arabic')),
-              const DropdownMenuItem(value: 'hi', child: Text('Hindi')),
-              const DropdownMenuItem(value: 'ja', child: Text('Japanese')),
-              const DropdownMenuItem(value: 'ko', child: Text('Korean')),
-              const DropdownMenuItem(value: 'zh', child: Text('Chinese')),
-              const DropdownMenuItem(value: 'th', child: Text('Thai')),
-            ],
-            onChanged: (value) {
-              if (value != null) {
-                ref
-                    .read(appStateProvider.notifier)
-                    .updateSettings(language: value);
-              }
-            },
-          ),
-          const SizedBox(height: 12),
-          DropdownButtonFormField<String>(
-            initialValue: settings.reportFrequency,
-            decoration: InputDecoration(
-              labelText: strings.isEnglish
-                  ? 'Report frequency'
-                  : 'Frekuensi laporan',
+                const SizedBox(height: 14),
+                DropdownButtonFormField<String>(
+                  initialValue: settings.currency,
+                  decoration: InputDecoration(
+                    labelText: strings.isEnglish
+                        ? 'Primary currency'
+                        : 'Mata uang utama',
+                  ),
+                  items: const [
+                    DropdownMenuItem(value: 'IDR', child: Text('IDR - Rupiah')),
+                    DropdownMenuItem(value: 'USD', child: Text('USD - Dollar')),
+                    DropdownMenuItem(
+                      value: 'SGD',
+                      child: Text('SGD - Singapore Dollar'),
+                    ),
+                  ],
+                  onChanged: (value) {
+                    if (value != null) {
+                      ref
+                          .read(appStateProvider.notifier)
+                          .updateSettings(currency: value);
+                    }
+                  },
+                ),
+                const SizedBox(height: 12),
+                DropdownButtonFormField<String>(
+                  initialValue: settings.language,
+                  decoration: InputDecoration(
+                    labelText: strings.isEnglish
+                        ? 'App language'
+                        : 'Bahasa aplikasi',
+                  ),
+                  items: [
+                    DropdownMenuItem(
+                      value: 'id',
+                      child: Text(
+                        strings.isEnglish ? 'Indonesian' : 'Bahasa Indonesia',
+                      ),
+                    ),
+                    const DropdownMenuItem(value: 'en', child: Text('English')),
+                    const DropdownMenuItem(value: 'ms', child: Text('Bahasa Melayu')),
+                    const DropdownMenuItem(value: 'es', child: Text('Espanol')),
+                    const DropdownMenuItem(value: 'fr', child: Text('Francais')),
+                    const DropdownMenuItem(value: 'de', child: Text('Deutsch')),
+                    const DropdownMenuItem(value: 'ar', child: Text('Arabic')),
+                    const DropdownMenuItem(value: 'hi', child: Text('Hindi')),
+                    const DropdownMenuItem(value: 'ja', child: Text('Japanese')),
+                    const DropdownMenuItem(value: 'ko', child: Text('Korean')),
+                    const DropdownMenuItem(value: 'zh', child: Text('Chinese')),
+                    const DropdownMenuItem(value: 'th', child: Text('Thai')),
+                  ],
+                  onChanged: (value) {
+                    if (value != null) {
+                      ref
+                          .read(appStateProvider.notifier)
+                          .updateSettings(language: value);
+                    }
+                  },
+                ),
+                const SizedBox(height: 12),
+                DropdownButtonFormField<String>(
+                  initialValue: settings.reportFrequency,
+                  decoration: InputDecoration(
+                    labelText: strings.isEnglish
+                        ? 'Report frequency'
+                        : 'Frekuensi laporan',
+                  ),
+                  items: [
+                    DropdownMenuItem(
+                      value: 'weekly',
+                      child: Text(strings.periodLabel('weekly')),
+                    ),
+                    DropdownMenuItem(
+                      value: 'monthly',
+                      child: Text(strings.periodLabel('monthly')),
+                    ),
+                    DropdownMenuItem(
+                      value: 'yearly',
+                      child: Text(strings.periodLabel('yearly')),
+                    ),
+                  ],
+                  onChanged: (value) {
+                    if (value != null) {
+                      ref
+                          .read(appStateProvider.notifier)
+                          .updateSettings(reportFrequency: value);
+                    }
+                  },
+                ),
+              ],
             ),
-            items: [
-              DropdownMenuItem(
-                value: 'weekly',
-                child: Text(strings.periodLabel('weekly')),
-              ),
-              DropdownMenuItem(
-                value: 'monthly',
-                child: Text(strings.periodLabel('monthly')),
-              ),
-              DropdownMenuItem(
-                value: 'yearly',
-                child: Text(strings.periodLabel('yearly')),
-              ),
-            ],
-            onChanged: (value) {
-              if (value != null) {
-                ref
-                    .read(appStateProvider.notifier)
-                    .updateSettings(reportFrequency: value);
-              }
-            },
           ),
           const SizedBox(height: 16),
           SectionPanel(
@@ -532,25 +578,6 @@ class SettingsPage extends ConsumerWidget {
           ),
           const SizedBox(height: 10),
           SettingsTile(
-            icon: Icons.download_rounded,
-            title: strings.isEnglish ? 'Export center' : 'Pusat ekspor',
-            subtitle: strings.isEnglish
-                ? 'Prepare PDF and spreadsheet exports later'
-                : 'Siapkan ekspor PDF dan spreadsheet nanti',
-            onTap: () {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(
-                    strings.isEnglish
-                        ? 'Export options will be added in the next update.'
-                        : 'Opsi ekspor akan ditambahkan pada pembaruan berikutnya.',
-                  ),
-                ),
-              );
-            },
-          ),
-          const SizedBox(height: 12),
-          SettingsTile(
             icon: Icons.help_center_rounded,
             title: strings.isEnglish ? 'Help center' : 'Pusat bantuan',
             subtitle: strings.isEnglish
@@ -566,46 +593,6 @@ class SettingsPage extends ConsumerWidget {
                   ),
                 ),
               );
-            },
-          ),
-          const SizedBox(height: 12),
-          SettingsTile(
-            icon: Icons.logout_rounded,
-            title: strings.isEnglish ? 'Logout' : 'Logout',
-            subtitle: strings.isEnglish
-                ? 'Leave this session and return to sign in'
-                : 'Keluar dari sesi ini dan kembali ke login',
-            onTap: () async {
-              final confirmed = await showDialog<bool>(
-                context: context,
-                builder: (context) => AlertDialog(
-                  title: Text(
-                    strings.isEnglish
-                        ? 'Sign out of your account?'
-                        : 'Keluar dari akun?',
-                  ),
-                  content: Text(
-                    strings.isEnglish
-                        ? 'You will be returned to the sign-in page and can log back in at any time.'
-                        : 'Kamu akan kembali ke halaman login dan bisa masuk lagi kapan saja.',
-                  ),
-                  actions: [
-                    TextButton(
-                      onPressed: () => Navigator.of(context).pop(false),
-                      child: Text(strings.isEnglish ? 'Cancel' : 'Batal'),
-                    ),
-                    FilledButton(
-                      onPressed: () => Navigator.of(context).pop(true),
-                      child: Text(strings.isEnglish ? 'Logout' : 'Logout'),
-                    ),
-                  ],
-                ),
-              );
-
-              if (confirmed == true && context.mounted) {
-                ref.read(appStateProvider.notifier).logout();
-                Navigator.of(context).pop();
-              }
             },
           ),
         ],
