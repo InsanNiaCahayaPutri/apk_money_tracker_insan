@@ -709,6 +709,7 @@ Future<void> showTransactionEditorSheet({
   required TransactionEntry entry,
   required ValueChanged<TransactionEntry> onSave,
 }) async {
+  final parentMessenger = ScaffoldMessenger.of(context);
   final titleController = TextEditingController(text: entry.title);
   final amountController = TextEditingController(text: entry.amount.toString());
   final noteController = TextEditingController(text: entry.note);
@@ -717,73 +718,84 @@ Future<void> showTransactionEditorSheet({
     context: context,
     isScrollControlled: true,
     builder: (context) {
-      return Padding(
-        padding: EdgeInsets.only(
-          left: 20,
-          right: 20,
-          top: 20,
-          bottom: MediaQuery.of(context).viewInsets.bottom + 24,
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              context.strings.tr('common_edit_transaction'),
-              style: Theme.of(context).textTheme.titleLarge,
-            ),
-            const SizedBox(height: 16),
-            AppTextField(
-              label: context.strings.tr('common_transaction_title'),
-              controller: titleController,
-              icon: Icons.edit_note_rounded,
-            ),
-            const SizedBox(height: 12),
-            AppTextField(
-              label: context.strings.tr('common_amount'),
-              controller: amountController,
-              icon: Icons.payments_rounded,
-              keyboardType: TextInputType.number,
-            ),
-            const SizedBox(height: 12),
-            AppTextField(
-              label: context.strings.tr('common_note'),
-              controller: noteController,
-              icon: Icons.notes_rounded,
-            ),
-            const SizedBox(height: 18),
-            FilledButton(
-              onPressed: () {
-                final parsedAmount = int.tryParse(amountController.text.trim());
-                final parsedTitle = titleController.text.trim();
-                if (parsedAmount == null || parsedAmount <= 0 || parsedTitle.isEmpty) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text(
-                        context.strings.tr('common_complete_title_amount'),
-                      ),
-                    ),
+      return SafeArea(
+        top: false,
+        child: SingleChildScrollView(
+          padding: EdgeInsets.only(
+            left: 20,
+            right: 20,
+            top: 20,
+            bottom: MediaQuery.of(context).viewInsets.bottom + 24,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                context.strings.tr('common_edit_transaction'),
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+              const SizedBox(height: 16),
+              AppTextField(
+                label: context.strings.tr('common_transaction_title'),
+                controller: titleController,
+                icon: Icons.edit_note_rounded,
+              ),
+              const SizedBox(height: 12),
+              AppTextField(
+                label: context.strings.tr('common_amount'),
+                controller: amountController,
+                icon: Icons.payments_rounded,
+                keyboardType: TextInputType.number,
+              ),
+              const SizedBox(height: 12),
+              AppTextField(
+                label: context.strings.tr('common_note'),
+                controller: noteController,
+                icon: Icons.notes_rounded,
+              ),
+              const SizedBox(height: 18),
+              FilledButton(
+                onPressed: () {
+                  final parsedTitle = titleController.text.trim();
+                  final normalizedAmount = amountController.text.replaceAll(
+                    RegExp(r'[^0-9]'),
+                    '',
                   );
-                  return;
-                }
+                  final parsedAmount = int.tryParse(normalizedAmount);
 
-                onSave(
-                  entry.copyWith(
+                  if (parsedAmount == null ||
+                      parsedAmount <= 0 ||
+                      parsedTitle.isEmpty) {
+                    parentMessenger.showSnackBar(
+                      SnackBar(
+                        content: Text(
+                          context.strings.tr('common_complete_title_amount'),
+                        ),
+                      ),
+                    );
+                    return;
+                  }
+
+                  final updatedEntry = entry.copyWith(
                     title: parsedTitle,
                     amount: parsedAmount,
                     note: noteController.text.trim(),
-                  ),
-                );
-                Navigator.of(context).pop();
-              },
-              style: FilledButton.styleFrom(
-                minimumSize: const Size.fromHeight(54),
+                  );
+
+                  FocusScope.of(context).unfocus();
+                  Navigator.of(context).pop();
+                  onSave(updatedEntry);
+                },
+                style: FilledButton.styleFrom(
+                  minimumSize: const Size.fromHeight(54),
+                ),
+                child: Text(
+                  context.strings.tr('common_save_changes'),
+                ),
               ),
-              child: Text(
-                context.strings.tr('common_save_changes'),
-              ),
-            ),
-          ],
+            ],
+          ),
         ),
       );
     },
