@@ -706,24 +706,100 @@ Future<TransactionEntry?> showTransactionEditorSheet({
   required BuildContext context,
   required TransactionEntry entry,
 }) async {
-  final parentMessenger = ScaffoldMessenger.of(context);
-  final titleController = TextEditingController(text: entry.title);
-  final amountController = TextEditingController(text: entry.amount.toString());
-  final noteController = TextEditingController(text: entry.note);
-
-  final updatedEntry = await showModalBottomSheet<TransactionEntry>(
+  return showModalBottomSheet<TransactionEntry>(
     context: context,
     isScrollControlled: true,
     builder: (context) {
-      return SafeArea(
-        top: false,
-        child: SingleChildScrollView(
-          padding: EdgeInsets.only(
-            left: 20,
-            right: 20,
-            top: 20,
-            bottom: MediaQuery.of(context).viewInsets.bottom + 24,
-          ),
+      return _TransactionEditorSheet(entry: entry);
+    },
+  );
+}
+
+class _TransactionEditorSheet extends StatefulWidget {
+  const _TransactionEditorSheet({required this.entry});
+
+  final TransactionEntry entry;
+
+  @override
+  State<_TransactionEditorSheet> createState() => _TransactionEditorSheetState();
+}
+
+class _TransactionEditorSheetState extends State<_TransactionEditorSheet> {
+  final _formKey = GlobalKey<FormState>();
+  late final TextEditingController _titleController;
+  late final TextEditingController _amountController;
+  late final TextEditingController _noteController;
+  bool _isSaving = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _titleController = TextEditingController(text: widget.entry.title);
+    _amountController = TextEditingController(
+      text: widget.entry.amount.toString(),
+    );
+    _noteController = TextEditingController(text: widget.entry.note);
+  }
+
+  @override
+  void dispose() {
+    _titleController.dispose();
+    _amountController.dispose();
+    _noteController.dispose();
+    super.dispose();
+  }
+
+  void _handleSave() {
+    if (_isSaving) {
+      return;
+    }
+
+    final parsedTitle = _titleController.text.trim();
+    final normalizedAmount = _amountController.text.replaceAll(
+      RegExp(r'[^0-9]'),
+      '',
+    );
+    final parsedAmount = int.tryParse(normalizedAmount);
+
+    final isValid = _formKey.currentState?.validate() ?? false;
+    if (!isValid || parsedAmount == null || parsedAmount <= 0) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(context.strings.tr('common_complete_title_amount')),
+        ),
+      );
+      return;
+    }
+
+    setState(() {
+      _isSaving = true;
+    });
+
+    final updatedEntry = widget.entry.copyWith(
+      title: parsedTitle,
+      amount: parsedAmount,
+      note: _noteController.text.trim(),
+    );
+
+    FocusScope.of(context).unfocus();
+    if (mounted) {
+      Navigator.of(context).pop(updatedEntry);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      top: false,
+      child: SingleChildScrollView(
+        padding: EdgeInsets.only(
+          left: 20,
+          right: 20,
+          top: 20,
+          bottom: MediaQuery.of(context).viewInsets.bottom + 24,
+        ),
+        child: Form(
+          key: _formKey,
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -733,56 +809,54 @@ Future<TransactionEntry?> showTransactionEditorSheet({
                 style: Theme.of(context).textTheme.titleLarge,
               ),
               const SizedBox(height: 16),
-              AppTextField(
-                label: context.strings.tr('common_transaction_title'),
-                controller: titleController,
-                icon: Icons.edit_note_rounded,
+              TextFormField(
+                controller: _titleController,
+                textInputAction: TextInputAction.next,
+                validator: (value) {
+                  if (value == null || value.trim().isEmpty) {
+                    return '';
+                  }
+                  return null;
+                },
+                decoration: InputDecoration(
+                  labelText: context.strings.tr('common_transaction_title'),
+                  prefixIcon: const Icon(Icons.edit_note_rounded),
+                ),
               ),
               const SizedBox(height: 12),
-              AppTextField(
-                label: context.strings.tr('common_amount'),
-                controller: amountController,
-                icon: Icons.payments_rounded,
+              TextFormField(
+                controller: _amountController,
                 keyboardType: TextInputType.number,
-              ),
-              const SizedBox(height: 12),
-              AppTextField(
-                label: context.strings.tr('common_note'),
-                controller: noteController,
-                icon: Icons.notes_rounded,
-              ),
-              const SizedBox(height: 18),
-              FilledButton(
-                onPressed: () {
-                  final parsedTitle = titleController.text.trim();
-                  final normalizedAmount = amountController.text.replaceAll(
+                textInputAction: TextInputAction.next,
+                validator: (value) {
+                  final normalizedAmount = (value ?? '').replaceAll(
                     RegExp(r'[^0-9]'),
                     '',
                   );
                   final parsedAmount = int.tryParse(normalizedAmount);
-
-                  if (parsedAmount == null ||
-                      parsedAmount <= 0 ||
-                      parsedTitle.isEmpty) {
-                    parentMessenger.showSnackBar(
-                      SnackBar(
-                        content: Text(
-                          context.strings.tr('common_complete_title_amount'),
-                        ),
-                      ),
-                    );
-                    return;
+                  if (parsedAmount == null || parsedAmount <= 0) {
+                    return '';
                   }
-
-                  final updatedEntry = entry.copyWith(
-                    title: parsedTitle,
-                    amount: parsedAmount,
-                    note: noteController.text.trim(),
-                  );
-
-                  FocusScope.of(context).unfocus();
-                  Navigator.of(context).pop(updatedEntry);
+                  return null;
                 },
+                decoration: InputDecoration(
+                  labelText: context.strings.tr('common_amount'),
+                  prefixIcon: const Icon(Icons.payments_rounded),
+                ),
+              ),
+              const SizedBox(height: 12),
+              TextFormField(
+                controller: _noteController,
+                textInputAction: TextInputAction.done,
+                onFieldSubmitted: (_) => _handleSave(),
+                decoration: InputDecoration(
+                  labelText: context.strings.tr('common_note'),
+                  prefixIcon: const Icon(Icons.notes_rounded),
+                ),
+              ),
+              const SizedBox(height: 18),
+              FilledButton(
+                onPressed: _isSaving ? null : _handleSave,
                 style: FilledButton.styleFrom(
                   minimumSize: const Size.fromHeight(54),
                 ),
@@ -791,15 +865,9 @@ Future<TransactionEntry?> showTransactionEditorSheet({
             ],
           ),
         ),
-      );
-    },
-  );
-
-  titleController.dispose();
-  amountController.dispose();
-  noteController.dispose();
-
-  return updatedEntry;
+      ),
+    );
+  }
 }
 
 class BalanceHeroCard extends StatelessWidget {
