@@ -149,32 +149,29 @@ class AppAmbientBackground extends StatelessWidget {
                 ),
               ),
               Positioned(
-                top: 112 - offset * 0.45,
-                right: 34,
-                child: MoneyTrackerAccent(
-                  icon: Icons.account_balance_wallet_rounded,
-                  label: '+',
-                  tint: orbOne,
+                top: 96 - offset * 0.28,
+                right: 58,
+                child: AmbientRing(
+                  size: 88,
+                  color: orbOne.withValues(alpha: 0.24),
                   delayFactor: 0.0,
                 ),
               ),
               Positioned(
-                top: 332 + offset * 0.3,
-                left: 26,
-                child: MoneyTrackerAccent(
-                  icon: Icons.show_chart_rounded,
-                  label: '',
-                  tint: orbThree,
+                top: 356 + offset * 0.18,
+                left: 42,
+                child: AmbientRing(
+                  size: 64,
+                  color: orbThree.withValues(alpha: 0.2),
                   delayFactor: 0.35,
                 ),
               ),
               Positioned(
-                bottom: 188 - offset * 0.2,
-                right: 76,
-                child: MoneyTrackerAccent(
-                  icon: Icons.receipt_long_rounded,
-                  label: '=',
-                  tint: orbTwo,
+                bottom: 206 - offset * 0.14,
+                right: 94,
+                child: AmbientRing(
+                  size: 52,
+                  color: orbTwo.withValues(alpha: 0.18),
                   delayFactor: 0.6,
                 ),
               ),
@@ -1038,33 +1035,28 @@ class DecorativeOrb extends StatelessWidget {
   }
 }
 
-class MoneyTrackerAccent extends StatelessWidget {
-  const MoneyTrackerAccent({
-    required this.icon,
-    required this.label,
-    required this.tint,
+class AmbientRing extends StatelessWidget {
+  const AmbientRing({
+    required this.size,
+    required this.color,
     required this.delayFactor,
     super.key,
   });
 
-  final IconData icon;
-  final String label;
-  final Color tint;
+  final double size;
+  final Color color;
   final double delayFactor;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final dark = isDarkMode(context);
-
     return TweenAnimationBuilder<double>(
       tween: Tween(begin: 0, end: 1),
-      duration: const Duration(seconds: 5),
+      duration: const Duration(seconds: 6),
       curve: Curves.easeInOut,
       builder: (context, value, child) {
         final wave = ((value + delayFactor) % 1);
-        final floatY = (wave - 0.5) * 14;
-        final scale = 0.96 + (0.08 * (1 - (wave - 0.5).abs() * 2));
+        final floatY = (wave - 0.5) * 10;
+        final scale = 0.96 + (0.05 * (1 - (wave - 0.5).abs() * 2));
 
         return Transform.translate(
           offset: Offset(0, floatY),
@@ -1072,36 +1064,24 @@ class MoneyTrackerAccent extends StatelessWidget {
         );
       },
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
         decoration: BoxDecoration(
-          color: dark
-              ? const Color(0xCC15211D)
-              : Colors.white.withValues(alpha: 0.72),
-          borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: tint.withValues(alpha: 0.3)),
+          shape: BoxShape.circle,
+          border: Border.all(color: color),
           boxShadow: [
             BoxShadow(
-              color: tint.withValues(alpha: 0.16),
-              blurRadius: 18,
-              offset: const Offset(0, 8),
+              color: color.withValues(alpha: 0.22),
+              blurRadius: 22,
+              spreadRadius: 1,
             ),
           ],
         ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, size: 18, color: AppColors.deepTeal),
-            if (label.isNotEmpty) ...[
-              const SizedBox(width: 6),
-              Text(
-                label,
-                style: theme.textTheme.labelLarge?.copyWith(
-                  color: theme.colorScheme.onSurface.withValues(alpha: 0.72),
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-            ],
-          ],
+        child: Container(
+          width: size,
+          height: size,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: Colors.transparent,
+          ),
         ),
       ),
     );

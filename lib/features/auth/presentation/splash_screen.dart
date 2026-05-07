@@ -22,7 +22,7 @@ class _SplashScreenState extends State<SplashScreen>
   late final Animation<double> _contentFade;
   late final Animation<double> _logoFloat;
   late final Animation<double> _ringPulse;
-  late final Animation<double> _cardFloat;
+  late final Animation<double> _glowShift;
 
   @override
   void initState() {
@@ -55,8 +55,8 @@ class _SplashScreenState extends State<SplashScreen>
     _ringPulse = Tween<double>(begin: 0.88, end: 1.12).animate(
       CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
     );
-    _cardFloat = Tween<double>(begin: -10, end: 10).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeInOutCubic),
+    _glowShift = Tween<double>(begin: -14, end: 14).animate(
+      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
     );
     _timer = Timer(const Duration(milliseconds: 2600), widget.onFinished);
   }
@@ -82,34 +82,34 @@ class _SplashScreenState extends State<SplashScreen>
         child: Stack(
           children: [
             Positioned(
-              top: 82,
-              right: -14,
-              child: _MoneySplashChip(
+              top: 74,
+              right: -24,
+              child: _SplashGlow(
                 animation: _controller,
-                icon: Icons.account_balance_wallet_rounded,
-                label: '+ saldo',
-                tint: AppColors.mint,
+                size: 152,
+                color: Colors.white.withValues(alpha: 0.08),
+                blur: 26,
               ),
             ),
             Positioned(
-              top: 184,
-              left: -6,
-              child: _MoneySplashChip(
+              top: 186,
+              left: -38,
+              child: _SplashGlow(
                 animation: _controller,
-                icon: Icons.show_chart_rounded,
-                label: 'trend',
-                tint: AppColors.coralSoft,
+                size: 118,
+                color: AppColors.coralSoft.withValues(alpha: 0.12),
+                blur: 24,
                 reverse: true,
               ),
             ),
             Positioned(
-              bottom: 168,
-              right: 20,
-              child: _MoneySplashChip(
+              bottom: 156,
+              right: 12,
+              child: _SplashGlow(
                 animation: _controller,
-                icon: Icons.receipt_long_rounded,
-                label: 'catat',
-                tint: Colors.white,
+                size: 128,
+                color: AppColors.mint.withValues(alpha: 0.1),
+                blur: 22,
               ),
             ),
             SafeArea(
@@ -124,6 +124,23 @@ class _SplashScreenState extends State<SplashScreen>
                         Stack(
                           alignment: Alignment.center,
                           children: [
+                            Transform.translate(
+                              offset: Offset(_glowShift.value * 0.2, 0),
+                              child: Container(
+                                width: 208,
+                                height: 208,
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  gradient: RadialGradient(
+                                    colors: [
+                                      Colors.white.withValues(alpha: 0.12),
+                                      Colors.white.withValues(alpha: 0.03),
+                                      Colors.transparent,
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
                             Transform.scale(
                               scale: _ringPulse.value,
                               child: Container(
@@ -131,7 +148,7 @@ class _SplashScreenState extends State<SplashScreen>
                                 height: 184,
                                 decoration: BoxDecoration(
                                   shape: BoxShape.circle,
-                                  color: Colors.white.withValues(alpha: 0.06),
+                                  color: Colors.white.withValues(alpha: 0.05),
                                 ),
                               ),
                             ),
@@ -215,57 +232,7 @@ class _SplashScreenState extends State<SplashScreen>
                             ),
                           ),
                         ),
-                        const SizedBox(height: 26),
-                        FadeTransition(
-                          opacity: _contentFade,
-                          child: Transform.translate(
-                            offset: Offset(0, _cardFloat.value * 0.25),
-                            child: Container(
-                              width: double.infinity,
-                              padding: const EdgeInsets.all(18),
-                              decoration: BoxDecoration(
-                                color: Colors.white.withValues(alpha: 0.1),
-                                borderRadius: BorderRadius.circular(26),
-                                border: Border.all(
-                                  color: Colors.white.withValues(alpha: 0.14),
-                                ),
-                              ),
-                              child: Row(
-                                children: [
-                                  Expanded(
-                                    child: _SplashMetric(
-                                      icon: Icons.south_west_rounded,
-                                      label: context.strings.isEnglish
-                                          ? 'Income'
-                                          : 'Masuk',
-                                      value: '+12%',
-                                    ),
-                                  ),
-                                  const SizedBox(width: 12),
-                                  Expanded(
-                                    child: _SplashMetric(
-                                      icon: Icons.north_east_rounded,
-                                      label: context.strings.isEnglish
-                                          ? 'Expense'
-                                          : 'Keluar',
-                                      value: '-5%',
-                                    ),
-                                  ),
-                                  const SizedBox(width: 12),
-                                  Expanded(
-                                    child: _SplashMetric(
-                                      icon: Icons.savings_rounded,
-                                      label: context.strings.isEnglish
-                                          ? 'Balance'
-                                          : 'Saldo',
-                                      value: 'IDR',
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ),
+                        const SizedBox(height: 10),
                         const Spacer(),
                         FadeTransition(
                           opacity: _contentFade,
@@ -322,19 +289,19 @@ class _SplashScreenState extends State<SplashScreen>
   }
 }
 
-class _MoneySplashChip extends StatelessWidget {
-  const _MoneySplashChip({
+class _SplashGlow extends StatelessWidget {
+  const _SplashGlow({
     required this.animation,
-    required this.icon,
-    required this.label,
-    required this.tint,
+    required this.size,
+    required this.color,
+    required this.blur,
     this.reverse = false,
   });
 
   final Animation<double> animation;
-  final IconData icon;
-  final String label;
-  final Color tint;
+  final double size;
+  final Color color;
+  final double blur;
   final bool reverse;
 
   @override
@@ -343,79 +310,33 @@ class _MoneySplashChip extends StatelessWidget {
       animation: animation,
       builder: (context, child) {
         final value = reverse ? 1 - animation.value : animation.value;
-        final shift = (value - 0.5) * 18;
+        final shift = (value - 0.5) * 12;
         return Transform.translate(
           offset: Offset(0, shift),
           child: child,
         );
       },
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        width: size,
+        height: size,
         decoration: BoxDecoration(
-          color: Colors.white.withValues(alpha: 0.12),
-          borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: Colors.white.withValues(alpha: 0.18)),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, size: 18, color: tint),
-            const SizedBox(width: 8),
-            Text(
-              label,
-              style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                color: Colors.white,
-                fontWeight: FontWeight.w700,
-              ),
+          shape: BoxShape.circle,
+          gradient: RadialGradient(
+            colors: [
+              color,
+              color.withValues(alpha: color.a * 0.45),
+              Colors.transparent,
+            ],
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: color,
+              blurRadius: blur,
+              spreadRadius: 2,
             ),
           ],
         ),
       ),
-    );
-  }
-}
-
-class _SplashMetric extends StatelessWidget {
-  const _SplashMetric({
-    required this.icon,
-    required this.label,
-    required this.value,
-  });
-
-  final IconData icon;
-  final String label;
-  final String value;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Container(
-          width: 34,
-          height: 34,
-          decoration: BoxDecoration(
-            color: Colors.white.withValues(alpha: 0.14),
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: Icon(icon, size: 18, color: Colors.white),
-        ),
-        const SizedBox(height: 10),
-        Text(
-          label,
-          style: Theme.of(context).textTheme.bodySmall?.copyWith(
-            color: Colors.white.withValues(alpha: 0.76),
-          ),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          value,
-          style: Theme.of(context).textTheme.titleMedium?.copyWith(
-            color: Colors.white,
-            fontWeight: FontWeight.w800,
-          ),
-        ),
-      ],
     );
   }
 }
