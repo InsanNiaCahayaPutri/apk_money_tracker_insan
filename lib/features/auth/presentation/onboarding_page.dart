@@ -55,8 +55,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
     final theme = Theme.of(context);
 
     return Scaffold(
-      body: Container(
-        decoration: pageDecoration(context),
+      body: PageBackdrop(
         child: SafeArea(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(24, 20, 24, 32),

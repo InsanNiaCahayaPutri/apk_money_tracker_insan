@@ -27,8 +27,19 @@ class _EntryPageState extends ConsumerState<EntryPage> {
     'transport',
     'groceries',
     'lifestyle',
+    'bills',
+    'shopping',
+    'health',
+    'education',
+    'entertainment',
   ];
-  static const _incomeCategories = ['salary', 'freelance', 'bonus'];
+  static const _incomeCategories = [
+    'salary',
+    'freelance',
+    'bonus',
+    'investment',
+    'gift',
+  ];
   static const _quickAmounts = [50000, 100000, 250000, 500000];
 
   @override
@@ -59,6 +70,79 @@ class _EntryPageState extends ConsumerState<EntryPage> {
         _selectedDate = picked;
       });
     }
+  }
+
+  Future<void> _showSuccessFeedback(String title) async {
+    Future.delayed(const Duration(milliseconds: 1100), () {
+      if (mounted && Navigator.of(context, rootNavigator: true).canPop()) {
+        Navigator.of(context, rootNavigator: true).pop();
+      }
+    });
+    await showGeneralDialog<void>(
+      context: context,
+      barrierDismissible: true,
+      barrierLabel: 'success',
+      barrierColor: Colors.black.withValues(alpha: 0.18),
+      transitionDuration: const Duration(milliseconds: 280),
+      pageBuilder: (dialogContext, animation, secondaryAnimation) =>
+          const SizedBox.shrink(),
+      transitionBuilder: (
+        context,
+        animation,
+        secondaryAnimation,
+        child,
+      ) {
+        final scale = CurvedAnimation(
+          parent: animation,
+          curve: Curves.easeOutBack,
+        );
+        return FadeTransition(
+          opacity: animation,
+          child: ScaleTransition(
+            scale: scale,
+            child: Center(
+              child: Container(
+                width: 220,
+                padding: const EdgeInsets.all(22),
+                decoration: BoxDecoration(
+                  color: panelColor(context),
+                  borderRadius: BorderRadius.circular(28),
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      width: 62,
+                      height: 62,
+                      decoration: BoxDecoration(
+                        color: AppColors.mint,
+                        borderRadius: BorderRadius.circular(22),
+                      ),
+                      child: const Icon(
+                        Icons.check_rounded,
+                        color: AppColors.deepTeal,
+                        size: 34,
+                      ),
+                    ),
+                    const SizedBox(height: 14),
+                    Text(
+                      context.strings.isEnglish ? 'Saved' : 'Tersimpan',
+                      style: Theme.of(context).textTheme.titleLarge,
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      title,
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.bodyMedium,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
+      },
+    );
   }
 
   @override
@@ -569,17 +653,6 @@ class _EntryPageState extends ConsumerState<EntryPage> {
               );
 
               ref.read(appStateProvider.notifier).addTransaction(entry);
-
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(
-                    strings.isEnglish
-                        ? '$title was saved to the transaction journal.'
-                        : '$title berhasil disimpan ke jurnal transaksi.',
-                  ),
-                ),
-              );
-
               setState(() {
                 _selectedDate = DateTime.now();
                 _isIncome = false;
@@ -588,6 +661,11 @@ class _EntryPageState extends ConsumerState<EntryPage> {
                 _titleController.clear();
                 _noteController.clear();
               });
+              _showSuccessFeedback(
+                strings.isEnglish
+                    ? '$title has been added to your journal.'
+                    : '$title sudah masuk ke jurnal transaksi.',
+              );
             },
             style: FilledButton.styleFrom(
               minimumSize: const Size.fromHeight(58),

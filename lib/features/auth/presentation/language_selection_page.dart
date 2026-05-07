@@ -33,8 +33,7 @@ class _LanguageSelectionPageState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Container(
-        decoration: pageDecoration(context),
+      body: PageBackdrop(
         child: SafeArea(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(24, 20, 24, 28),
@@ -82,7 +81,7 @@ class _LanguageSelectionPageState
                   onPressed: () {
                     ref
                         .read(appStateProvider.notifier)
-                        .selectLanguage(_selectedLanguage == 'id' ? 'id' : 'en');
+                        .selectLanguage(_selectedLanguage);
                   },
                   icon: const Icon(Icons.language_rounded),
                   style: FilledButton.styleFrom(

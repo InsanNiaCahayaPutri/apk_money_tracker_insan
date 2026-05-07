@@ -54,48 +54,114 @@ class AppCanvas extends StatelessWidget {
 
     return Container(
       decoration: pageDecoration(context),
-      child: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(22, 14, 22, 132),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
+      child: Stack(
+        children: [
+          const Positioned.fill(child: AppAmbientBackground()),
+          SafeArea(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(22, 14, 22, 132),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          subtitle.toUpperCase(),
-                          style: theme.textTheme.labelSmall?.copyWith(
-                            color: theme.colorScheme.onSurface.withValues(
-                              alpha: 0.55,
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              subtitle.toUpperCase(),
+                              style: theme.textTheme.labelSmall?.copyWith(
+                                color: theme.colorScheme.onSurface.withValues(
+                                  alpha: 0.55,
+                                ),
+                                letterSpacing: 1.2,
+                                fontWeight: FontWeight.w800,
+                              ),
                             ),
-                            letterSpacing: 1.2,
-                            fontWeight: FontWeight.w800,
-                          ),
+                            const SizedBox(height: 8),
+                            Text(title, style: theme.textTheme.headlineLarge),
+                          ],
                         ),
-                        const SizedBox(height: 8),
-                        Text(title, style: theme.textTheme.headlineLarge),
-                      ],
-                    ),
+                      ),
+                      CircleAvatar(
+                        radius: 22,
+                        backgroundColor: AppColors.deepTeal,
+                        child: Text(
+                          initialsFor(profileName),
+                          style: const TextStyle(color: Colors.white),
+                        ),
+                      ),
+                    ],
                   ),
-                  CircleAvatar(
-                    radius: 22,
-                    backgroundColor: AppColors.deepTeal,
-                    child: Text(
-                      initialsFor(profileName),
-                      style: const TextStyle(color: Colors.white),
-                    ),
-                  ),
+                  const SizedBox(height: 24),
+                  child,
                 ],
               ),
-              const SizedBox(height: 24),
-              child,
-            ],
+            ),
           ),
-        ),
+        ],
+      ),
+    );
+  }
+}
+
+class AppAmbientBackground extends StatelessWidget {
+  const AppAmbientBackground({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = isDarkMode(context);
+    final orbOne = isDark ? const Color(0x332D7A6A) : const Color(0x33BEEBE7);
+    final orbTwo = isDark ? const Color(0x22EA6A45) : const Color(0x22FFD9CF);
+    final orbThree = isDark ? const Color(0x223B5F9A) : const Color(0x22DCEAFF);
+
+    return IgnorePointer(
+      child: TweenAnimationBuilder<double>(
+        tween: Tween(begin: 0.0, end: 1.0),
+        duration: const Duration(seconds: 6),
+        curve: Curves.easeInOut,
+        builder: (context, value, _) {
+          final offset = (value - 0.5) * 20;
+          return Stack(
+            children: [
+              Positioned(
+                top: 28 + offset,
+                right: -30,
+                child: DecorativeOrb(size: 142, color: orbOne),
+              ),
+              Positioned(
+                top: 220 - offset,
+                left: -28,
+                child: DecorativeOrb(size: 118, color: orbTwo),
+              ),
+              Positioned(
+                bottom: 150 + offset,
+                right: 26,
+                child: DecorativeOrb(size: 96, color: orbThree),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
+
+class PageBackdrop extends StatelessWidget {
+  const PageBackdrop({required this.child, super.key});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: pageDecoration(context),
+      child: Stack(
+        children: [
+          const Positioned.fill(child: AppAmbientBackground()),
+          child,
+        ],
       ),
     );
   }

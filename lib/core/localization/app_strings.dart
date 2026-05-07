@@ -29,15 +29,23 @@ class AppStrings {
 
   final String languageCode;
 
-  bool get isEnglish => languageCode != 'id';
+  bool get isEnglish => !['id', 'ms'].contains(languageCode);
+  bool get isMalay => languageCode == 'ms';
 
   String get appName => 'SanMoney Tracker';
-  String get appDescription => isEnglish
-      ? 'Track daily money flow, monitor spending, and keep your finances in order.'
-      : 'Catat arus uang harian, pantau pengeluaran, dan jaga keuangan tetap rapi.';
-  String get splashLoading => isEnglish
-      ? 'Getting everything ready for you'
-      : 'Menyiapkan semuanya untuk kamu';
+  String get appDescription => switch (languageCode) {
+      'id' =>
+        'Catat arus uang harian, pantau pengeluaran, dan jaga keuangan tetap rapi.',
+      'ms' =>
+        'Catat aliran wang harian, pantau perbelanjaan, dan kekalkan kewangan yang teratur.',
+      _ =>
+        'Track daily money flow, monitor spending, and keep your finances in order.',
+    };
+  String get splashLoading => switch (languageCode) {
+      'id' => 'Menyiapkan semuanya untuk kamu',
+      'ms' => 'Sedang menyediakan semuanya untuk anda',
+      _ => 'Getting everything ready for you',
+    };
   String get splashIconPlaceholder => isEnglish ? 'Logo' : 'Logo';
 
   String get onboardingDailyBadge =>
@@ -88,14 +96,47 @@ class AppStrings {
   String get profile => isEnglish ? 'Profile' : 'Profil';
 
   String categoryLabel(String key) => switch (key) {
-    'food' => isEnglish ? 'Food & Drink' : 'Makan & Minum',
-    'transport' => isEnglish ? 'Transportation' : 'Transportasi',
-    'groceries' => isEnglish ? 'Home Groceries' : 'Belanja Rumah',
-    'lifestyle' => isEnglish ? 'Lifestyle' : 'Gaya Hidup',
-    'salary' => isEnglish ? 'Salary' : 'Gaji',
-    'freelance' => 'Freelance',
-    'bonus' => isEnglish ? 'Bonus' : 'Bonus',
-    'opening_balance' => isEnglish ? 'Opening Balance' : 'Saldo Awal',
+    'food' => languageCode == 'id'
+        ? 'Makan & Minum'
+        : (isMalay ? 'Makan & Minum' : 'Food & Drink'),
+    'transport' => languageCode == 'id'
+        ? 'Transportasi'
+        : (isMalay ? 'Pengangkutan' : 'Transportation'),
+    'groceries' => languageCode == 'id'
+        ? 'Belanja Rumah'
+        : (isMalay ? 'Barangan Rumah' : 'Home Groceries'),
+    'lifestyle' => languageCode == 'id'
+        ? 'Gaya Hidup'
+        : (isMalay ? 'Gaya Hidup' : 'Lifestyle'),
+    'bills' => languageCode == 'id'
+        ? 'Tagihan'
+        : (isMalay ? 'Bil' : 'Bills'),
+    'shopping' => languageCode == 'id'
+        ? 'Belanja'
+        : (isMalay ? 'Membeli-belah' : 'Shopping'),
+    'health' => languageCode == 'id'
+        ? 'Kesehatan'
+        : (isMalay ? 'Kesihatan' : 'Health'),
+    'education' => languageCode == 'id'
+        ? 'Pendidikan'
+        : (isMalay ? 'Pendidikan' : 'Education'),
+    'entertainment' => languageCode == 'id'
+        ? 'Hiburan'
+        : (isMalay ? 'Hiburan' : 'Entertainment'),
+    'salary' => languageCode == 'id'
+        ? 'Gaji'
+        : (isMalay ? 'Gaji' : 'Salary'),
+    'freelance' => isMalay ? 'Kerja Bebas' : (languageCode == 'id' ? 'Freelance' : 'Freelance'),
+    'bonus' => isMalay ? 'Bonus' : (languageCode == 'id' ? 'Bonus' : 'Bonus'),
+    'investment' => languageCode == 'id'
+        ? 'Investasi'
+        : (isMalay ? 'Pelaburan' : 'Investment'),
+    'gift' => languageCode == 'id'
+        ? 'Hadiah'
+        : (isMalay ? 'Hadiah' : 'Gift'),
+    'opening_balance' => languageCode == 'id'
+        ? 'Saldo Awal'
+        : (isMalay ? 'Baki Permulaan' : 'Opening Balance'),
     _ => key,
   };
 
@@ -107,23 +148,42 @@ class AppStrings {
   };
 
   String filterLabel(String key) => switch (key) {
-    'all' => isEnglish ? 'All' : 'Semua',
-    'income' => isEnglish ? 'Income' : 'Pemasukan',
-    'expense' => isEnglish ? 'Expense' : 'Pengeluaran',
+    'all' => languageCode == 'id'
+        ? 'Semua'
+        : (isMalay ? 'Semua' : 'All'),
+    'income' => languageCode == 'id'
+        ? 'Pemasukan'
+        : (isMalay ? 'Pendapatan' : 'Income'),
+    'expense' => languageCode == 'id'
+        ? 'Pengeluaran'
+        : (isMalay ? 'Perbelanjaan' : 'Expense'),
     'food' => categoryLabel('food'),
     'transport' => categoryLabel('transport'),
     'groceries' => categoryLabel('groceries'),
     'lifestyle' => categoryLabel('lifestyle'),
+    'bills' => categoryLabel('bills'),
+    'shopping' => categoryLabel('shopping'),
+    'health' => categoryLabel('health'),
+    'education' => categoryLabel('education'),
+    'entertainment' => categoryLabel('entertainment'),
     'salary' => categoryLabel('salary'),
     'freelance' => categoryLabel('freelance'),
     'bonus' => categoryLabel('bonus'),
+    'investment' => categoryLabel('investment'),
+    'gift' => categoryLabel('gift'),
     _ => key,
   };
 
   String periodLabel(String key) => switch (key) {
-    'weekly' => isEnglish ? 'Weekly' : 'Mingguan',
-    'monthly' => isEnglish ? 'Monthly' : 'Bulanan',
-    'yearly' => isEnglish ? 'Yearly' : 'Tahunan',
+    'weekly' => languageCode == 'id'
+        ? 'Mingguan'
+        : (isMalay ? 'Mingguan' : 'Weekly'),
+    'monthly' => languageCode == 'id'
+        ? 'Bulanan'
+        : (isMalay ? 'Bulanan' : 'Monthly'),
+    'yearly' => languageCode == 'id'
+        ? 'Tahunan'
+        : (isMalay ? 'Tahunan' : 'Yearly'),
     _ => key,
   };
 

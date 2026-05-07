@@ -42,47 +42,17 @@ class ProfilePage extends ConsumerWidget {
                     ),
                     const SizedBox(width: 16),
                     Expanded(
-                      child: Row(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  appState.user.fullName,
-                                  style: Theme.of(context).textTheme.titleLarge,
-                                ),
-                                const SizedBox(height: 4),
-                                Text(appState.user.email),
-                                Text(appState.user.phoneNumber),
-                              ],
-                            ),
+                          Text(
+                            appState.user.fullName,
+                            style: Theme.of(context).textTheme.titleLarge,
                           ),
-                          const SizedBox(width: 12),
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 12,
-                              vertical: 10,
-                            ),
-                            decoration: BoxDecoration(
-                              color: panelAltColor(context),
-                              borderRadius: BorderRadius.circular(18),
-                            ),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  strings.isEnglish ? 'Member' : 'Member',
-                                  style: Theme.of(context).textTheme.bodySmall,
-                                ),
-                                const SizedBox(height: 4),
-                                Text(
-                                  appState.user.membershipLabel,
-                                  style: Theme.of(context).textTheme.labelLarge,
-                                ),
-                              ],
-                            ),
-                          ),
+                          const SizedBox(height: 4),
+                          Text(appState.user.email),
+                          const SizedBox(height: 2),
+                          Text(appState.user.phoneNumber),
                         ],
                       ),
                     ),
@@ -170,7 +140,7 @@ class ProfilePage extends ConsumerWidget {
           ),
           const SizedBox(height: 12),
           Align(
-            alignment: Alignment.centerLeft,
+            alignment: Alignment.center,
             child: OutlinedButton.icon(
               onPressed: () async {
                 final confirmed = await showDialog<bool>(
@@ -326,20 +296,21 @@ class SettingsPage extends ConsumerWidget {
       appBar: AppBar(
         title: Text(strings.isEnglish ? 'App settings' : 'Pengaturan aplikasi'),
       ),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
-        children: [
-          SectionPanel(
-            padding: const EdgeInsets.all(18),
-            child: Text(
-              strings.isEnglish
-                  ? 'Adjust the app to match how you manage your daily finances.'
-                  : 'Sesuaikan aplikasi dengan cara kamu mengelola keuangan harian.',
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                height: 1.5,
+      body: PageBackdrop(
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
+          children: [
+            SectionPanel(
+              padding: const EdgeInsets.all(18),
+              child: Text(
+                strings.isEnglish
+                    ? 'Adjust the app to match how you manage your daily finances.'
+                    : 'Sesuaikan aplikasi dengan cara kamu mengelola keuangan harian.',
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  height: 1.5,
+                ),
               ),
             ),
-          ),
           const SizedBox(height: 16),
           AuthSectionLabel(
             strings.isEnglish ? 'Security & Alerts' : 'Keamanan & Pengingat',
@@ -520,6 +491,67 @@ class SettingsPage extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: 16),
+          AuthSectionLabel(
+            strings.isEnglish ? 'Support' : 'Bantuan',
+          ),
+          const SizedBox(height: 10),
+          SettingsTile(
+            icon: Icons.help_center_rounded,
+            title: strings.isEnglish ? 'Help center' : 'Pusat bantuan',
+            subtitle: strings.isEnglish
+                ? 'Tips for recording, reports, and account settings'
+                : 'Tips pencatatan, laporan, dan pengaturan akun',
+            onTap: () {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text(
+                    strings.isEnglish
+                        ? 'Help center content is being prepared.'
+                        : 'Konten pusat bantuan sedang dipersiapkan.',
+                  ),
+                ),
+              );
+            },
+          ),
+          const SizedBox(height: 12),
+          SettingsTile(
+            icon: Icons.chat_bubble_outline_rounded,
+            title: strings.isEnglish ? 'Contact support' : 'Hubungi bantuan',
+            subtitle: strings.isEnglish
+                ? 'Reach support for account and report questions'
+                : 'Hubungi bantuan untuk akun dan laporan',
+            onTap: () {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text(
+                    strings.isEnglish
+                        ? 'Support contact shortcut is ready to connect.'
+                        : 'Shortcut kontak bantuan siap dihubungkan.',
+                  ),
+                ),
+              );
+            },
+          ),
+          const SizedBox(height: 12),
+          SettingsTile(
+            icon: Icons.description_outlined,
+            title: strings.isEnglish ? 'App guide' : 'Panduan aplikasi',
+            subtitle: strings.isEnglish
+                ? 'See the main flow for transactions and reports'
+                : 'Lihat alur utama transaksi dan laporan',
+            onTap: () {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text(
+                    strings.isEnglish
+                        ? 'Guide content can be connected here.'
+                        : 'Konten panduan bisa dihubungkan di sini.',
+                  ),
+                ),
+              );
+            },
+          ),
+          const SizedBox(height: 16),
           SectionPanel(
             padding: const EdgeInsets.all(18),
             child: Row(
@@ -572,30 +604,8 @@ class SettingsPage extends ConsumerWidget {
               ],
             ),
           ),
-          const SizedBox(height: 16),
-          AuthSectionLabel(
-            strings.isEnglish ? 'Support' : 'Bantuan',
-          ),
-          const SizedBox(height: 10),
-          SettingsTile(
-            icon: Icons.help_center_rounded,
-            title: strings.isEnglish ? 'Help center' : 'Pusat bantuan',
-            subtitle: strings.isEnglish
-                ? 'Tips for recording, reports, and account settings'
-                : 'Tips pencatatan, laporan, dan pengaturan akun',
-            onTap: () {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(
-                    strings.isEnglish
-                        ? 'Help center content is being prepared.'
-                        : 'Konten pusat bantuan sedang dipersiapkan.',
-                  ),
-                ),
-              );
-            },
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

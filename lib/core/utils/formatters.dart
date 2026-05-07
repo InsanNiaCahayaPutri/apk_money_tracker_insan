@@ -154,12 +154,26 @@ IconData iconForCategory(String category) {
       return Icons.local_grocery_store_rounded;
     case 'lifestyle':
       return Icons.spa_rounded;
+    case 'bills':
+      return Icons.receipt_rounded;
+    case 'shopping':
+      return Icons.shopping_bag_rounded;
+    case 'health':
+      return Icons.favorite_rounded;
+    case 'education':
+      return Icons.school_rounded;
+    case 'entertainment':
+      return Icons.movie_rounded;
     case 'salary':
       return Icons.wallet_rounded;
     case 'freelance':
       return Icons.laptop_mac_rounded;
     case 'bonus':
       return Icons.card_giftcard_rounded;
+    case 'investment':
+      return Icons.trending_up_rounded;
+    case 'gift':
+      return Icons.redeem_rounded;
     case 'opening_balance':
       return Icons.flag_rounded;
     default:

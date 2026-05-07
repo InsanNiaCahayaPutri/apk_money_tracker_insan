@@ -38,8 +38,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
     final strings = context.strings;
 
     return Scaffold(
-      body: Container(
-        decoration: pageDecoration(context),
+      body: PageBackdrop(
         child: SafeArea(
           child: SingleChildScrollView(
             padding: const EdgeInsets.fromLTRB(24, 24, 24, 32),
@@ -110,9 +109,9 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                               ],
                             ),
                           ),
-                        TextButton(
-                          onPressed: () {
-                            ScaffoldMessenger.of(context).showSnackBar(
+                          TextButton(
+                            onPressed: () {
+                              ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
                                   content: Text(
                                     strings.isEnglish

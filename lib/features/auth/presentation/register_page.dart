@@ -40,8 +40,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
   Widget build(BuildContext context) {
     final strings = context.strings;
     return Scaffold(
-      body: Container(
-        decoration: pageDecoration(context),
+      body: PageBackdrop(
         child: SafeArea(
           child: ListView(
             padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),

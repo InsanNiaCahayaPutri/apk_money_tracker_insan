@@ -32,8 +32,7 @@ class _InitialSetupPageState extends ConsumerState<InitialSetupPage> {
     final strings = context.strings;
 
     return Scaffold(
-      body: Container(
-        decoration: pageDecoration(context),
+      body: PageBackdrop(
         child: SafeArea(
           child: ListView(
             padding: const EdgeInsets.fromLTRB(24, 20, 24, 32),
