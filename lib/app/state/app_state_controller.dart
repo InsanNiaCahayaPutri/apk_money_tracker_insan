@@ -14,6 +14,7 @@ class AppStateController extends Notifier<AppState> {
   AppState build() {
     return AppState(
       hasCompletedOnboarding: false,
+      hasSelectedLanguage: false,
       hasCompletedInitialSetup: false,
       isLoggedIn: false,
       currentIndex: 0,
@@ -36,6 +37,13 @@ class AppStateController extends Notifier<AppState> {
 
   void completeOnboarding() {
     state = state.copyWith(hasCompletedOnboarding: true);
+  }
+
+  void selectLanguage(String languageCode) {
+    state = state.copyWith(
+      hasSelectedLanguage: true,
+      settings: state.settings.copyWith(language: languageCode),
+    );
   }
 
   void setAuthMode(String mode) {
@@ -121,6 +129,8 @@ class AppStateController extends Notifier<AppState> {
     bool? biometricEnabled,
     bool? smartSuggestionsEnabled,
     bool? darkModeEnabled,
+    bool? transactionReminderEnabled,
+    bool? budgetAlertEnabled,
     String? currency,
     String? language,
     String? reportFrequency,
@@ -130,6 +140,8 @@ class AppStateController extends Notifier<AppState> {
         biometricEnabled: biometricEnabled,
         smartSuggestionsEnabled: smartSuggestionsEnabled,
         darkModeEnabled: darkModeEnabled,
+        transactionReminderEnabled: transactionReminderEnabled,
+        budgetAlertEnabled: budgetAlertEnabled,
         currency: currency,
         language: language,
         reportFrequency: reportFrequency,

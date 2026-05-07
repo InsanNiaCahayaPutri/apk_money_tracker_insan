@@ -5,6 +5,7 @@ import 'package:apk_money_tracker_insan/core/models/user_profile.dart';
 class AppState {
   const AppState({
     required this.hasCompletedOnboarding,
+    required this.hasSelectedLanguage,
     required this.hasCompletedInitialSetup,
     required this.isLoggedIn,
     required this.currentIndex,
@@ -17,6 +18,7 @@ class AppState {
   });
 
   final bool hasCompletedOnboarding;
+  final bool hasSelectedLanguage;
   final bool hasCompletedInitialSetup;
   final bool isLoggedIn;
   final int currentIndex;
@@ -29,6 +31,7 @@ class AppState {
 
   AppState copyWith({
     bool? hasCompletedOnboarding,
+    bool? hasSelectedLanguage,
     bool? hasCompletedInitialSetup,
     bool? isLoggedIn,
     int? currentIndex,
@@ -42,6 +45,7 @@ class AppState {
     return AppState(
       hasCompletedOnboarding:
           hasCompletedOnboarding ?? this.hasCompletedOnboarding,
+      hasSelectedLanguage: hasSelectedLanguage ?? this.hasSelectedLanguage,
       hasCompletedInitialSetup:
           hasCompletedInitialSetup ?? this.hasCompletedInitialSetup,
       isLoggedIn: isLoggedIn ?? this.isLoggedIn,

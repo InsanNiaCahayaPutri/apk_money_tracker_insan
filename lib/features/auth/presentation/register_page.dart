@@ -21,10 +21,10 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
   @override
   void initState() {
     super.initState();
-    _nameController = TextEditingController(text: 'Rani Putri');
-    _emailController = TextEditingController(text: 'rani.putri@gmail.com');
-    _phoneController = TextEditingController(text: '+62 811-8899-0011');
-    _passwordController = TextEditingController(text: 'Rani2026!');
+    _nameController = TextEditingController();
+    _emailController = TextEditingController();
+    _phoneController = TextEditingController();
+    _passwordController = TextEditingController();
   }
 
   @override
@@ -66,8 +66,8 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
               const SizedBox(height: 10),
               Text(
                 strings.isEnglish
-                    ? 'Register your main account so transactions, statistics, and financial reports are ready from day one.'
-                    : 'Daftarkan akun utama supaya transaksi, statistik, dan laporan keuangan langsung siap dipakai dari hari pertama.',
+                    ? 'Start with one account.'
+                    : 'Mulai dengan satu akun.',
                 style: Theme.of(
                   context,
                 ).textTheme.bodyLarge?.copyWith(height: 1.5),

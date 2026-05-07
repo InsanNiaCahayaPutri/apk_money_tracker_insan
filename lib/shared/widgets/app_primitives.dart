@@ -329,6 +329,31 @@ class AuthOptionButton extends StatelessWidget {
   }
 }
 
+class GoogleMark extends StatelessWidget {
+  const GoogleMark({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 24,
+      height: 24,
+      decoration: const BoxDecoration(
+        color: Colors.white,
+        shape: BoxShape.circle,
+      ),
+      child: Center(
+        child: Text(
+          'G',
+          style: Theme.of(context).textTheme.titleMedium?.copyWith(
+            color: const Color(0xFF4285F4),
+            fontWeight: FontWeight.w800,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class SegmentButton extends StatelessWidget {
   const SegmentButton({
     required this.label,
@@ -491,6 +516,15 @@ class TransactionTile extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(context.strings.accountLabel(entry.accountLabel)),
+                if (entry.note.trim().isNotEmpty) ...[
+                  const SizedBox(height: 6),
+                  Text(
+                    entry.note,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                ],
               ],
             ),
           ),

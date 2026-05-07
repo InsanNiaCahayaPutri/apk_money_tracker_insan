@@ -140,7 +140,7 @@ class ProfilePage extends ConsumerWidget {
           const SizedBox(height: 12),
           SettingsTile(
             icon: Icons.logout_rounded,
-            title: strings.isEnglish ? 'Sign out' : 'Keluar dari akun',
+            title: strings.isEnglish ? 'Logout' : 'Logout',
             subtitle: strings.isEnglish
                 ? 'Return safely to the sign-in page'
                 : 'Kembali dengan aman ke halaman masuk',
@@ -304,6 +304,10 @@ class SettingsPage extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: 16),
+          AuthSectionLabel(
+            strings.isEnglish ? 'Security & Alerts' : 'Keamanan & Pengingat',
+          ),
+          const SizedBox(height: 10),
           SwitchListTile(
             value: settings.biometricEnabled,
             title: Text(
@@ -317,6 +321,36 @@ class SettingsPage extends ConsumerWidget {
             onChanged: (value) => ref
                 .read(appStateProvider.notifier)
                 .updateSettings(biometricEnabled: value),
+          ),
+          SwitchListTile(
+            value: settings.transactionReminderEnabled,
+            title: Text(
+              strings.isEnglish
+                  ? 'Transaction reminders'
+                  : 'Pengingat transaksi',
+            ),
+            subtitle: Text(
+              strings.isEnglish
+                  ? 'Keep daily recording habits active'
+                  : 'Bantu menjaga kebiasaan catatan harian',
+            ),
+            onChanged: (value) => ref
+                .read(appStateProvider.notifier)
+                .updateSettings(transactionReminderEnabled: value),
+          ),
+          SwitchListTile(
+            value: settings.budgetAlertEnabled,
+            title: Text(
+              strings.isEnglish ? 'Budget alerts' : 'Peringatan anggaran',
+            ),
+            subtitle: Text(
+              strings.isEnglish
+                  ? 'Show early warnings for spending pressure'
+                  : 'Tampilkan peringatan awal saat pengeluaran meningkat',
+            ),
+            onChanged: (value) => ref
+                .read(appStateProvider.notifier)
+                .updateSettings(budgetAlertEnabled: value),
           ),
           SwitchListTile(
             value: settings.smartSuggestionsEnabled,
@@ -346,6 +380,13 @@ class SettingsPage extends ConsumerWidget {
                 .read(appStateProvider.notifier)
                 .updateSettings(darkModeEnabled: value),
           ),
+          const SizedBox(height: 14),
+          AuthSectionLabel(
+            strings.isEnglish
+                ? 'Preferences & Reports'
+                : 'Preferensi & Laporan',
+          ),
+          const SizedBox(height: 10),
           DropdownButtonFormField<String>(
             initialValue: settings.currency,
             decoration: InputDecoration(
@@ -383,6 +424,16 @@ class SettingsPage extends ConsumerWidget {
                 ),
               ),
               const DropdownMenuItem(value: 'en', child: Text('English')),
+              const DropdownMenuItem(value: 'ms', child: Text('Bahasa Melayu')),
+              const DropdownMenuItem(value: 'es', child: Text('Espanol')),
+              const DropdownMenuItem(value: 'fr', child: Text('Francais')),
+              const DropdownMenuItem(value: 'de', child: Text('Deutsch')),
+              const DropdownMenuItem(value: 'ar', child: Text('Arabic')),
+              const DropdownMenuItem(value: 'hi', child: Text('Hindi')),
+              const DropdownMenuItem(value: 'ja', child: Text('Japanese')),
+              const DropdownMenuItem(value: 'ko', child: Text('Korean')),
+              const DropdownMenuItem(value: 'zh', child: Text('Chinese')),
+              const DropdownMenuItem(value: 'th', child: Text('Thai')),
             ],
             onChanged: (value) {
               if (value != null) {
@@ -427,8 +478,19 @@ class SettingsPage extends ConsumerWidget {
             padding: const EdgeInsets.all(18),
             child: Row(
               children: [
-                const Icon(Icons.info_outline_rounded),
-                const SizedBox(width: 12),
+                Container(
+                  width: 52,
+                  height: 52,
+                  decoration: BoxDecoration(
+                    color: panelAltColor(context),
+                    borderRadius: BorderRadius.circular(18),
+                  ),
+                  child: const Icon(
+                    Icons.verified_rounded,
+                    color: Color(0xFF004D40),
+                  ),
+                ),
+                const SizedBox(width: 14),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -441,14 +503,110 @@ class SettingsPage extends ConsumerWidget {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        'SanMoney Tracker 1.0.0+1',
+                        'SanMoney Tracker 1.0.1+2',
                         style: Theme.of(context).textTheme.bodyMedium,
                       ),
                     ],
                   ),
                 ),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 8,
+                  ),
+                  decoration: BoxDecoration(
+                    color: panelAltColor(context),
+                    borderRadius: BorderRadius.circular(999),
+                  ),
+                  child: Text(
+                    strings.isEnglish ? 'Latest build' : 'Build terbaru',
+                    style: Theme.of(context).textTheme.labelMedium,
+                  ),
+                ),
               ],
             ),
+          ),
+          const SizedBox(height: 16),
+          AuthSectionLabel(
+            strings.isEnglish ? 'Support' : 'Bantuan',
+          ),
+          const SizedBox(height: 10),
+          SettingsTile(
+            icon: Icons.download_rounded,
+            title: strings.isEnglish ? 'Export center' : 'Pusat ekspor',
+            subtitle: strings.isEnglish
+                ? 'Prepare PDF and spreadsheet exports later'
+                : 'Siapkan ekspor PDF dan spreadsheet nanti',
+            onTap: () {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text(
+                    strings.isEnglish
+                        ? 'Export options will be added in the next update.'
+                        : 'Opsi ekspor akan ditambahkan pada pembaruan berikutnya.',
+                  ),
+                ),
+              );
+            },
+          ),
+          const SizedBox(height: 12),
+          SettingsTile(
+            icon: Icons.help_center_rounded,
+            title: strings.isEnglish ? 'Help center' : 'Pusat bantuan',
+            subtitle: strings.isEnglish
+                ? 'Tips for recording, reports, and account settings'
+                : 'Tips pencatatan, laporan, dan pengaturan akun',
+            onTap: () {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text(
+                    strings.isEnglish
+                        ? 'Help center content is being prepared.'
+                        : 'Konten pusat bantuan sedang dipersiapkan.',
+                  ),
+                ),
+              );
+            },
+          ),
+          const SizedBox(height: 12),
+          SettingsTile(
+            icon: Icons.logout_rounded,
+            title: strings.isEnglish ? 'Logout' : 'Logout',
+            subtitle: strings.isEnglish
+                ? 'Leave this session and return to sign in'
+                : 'Keluar dari sesi ini dan kembali ke login',
+            onTap: () async {
+              final confirmed = await showDialog<bool>(
+                context: context,
+                builder: (context) => AlertDialog(
+                  title: Text(
+                    strings.isEnglish
+                        ? 'Sign out of your account?'
+                        : 'Keluar dari akun?',
+                  ),
+                  content: Text(
+                    strings.isEnglish
+                        ? 'You will be returned to the sign-in page and can log back in at any time.'
+                        : 'Kamu akan kembali ke halaman login dan bisa masuk lagi kapan saja.',
+                  ),
+                  actions: [
+                    TextButton(
+                      onPressed: () => Navigator.of(context).pop(false),
+                      child: Text(strings.isEnglish ? 'Cancel' : 'Batal'),
+                    ),
+                    FilledButton(
+                      onPressed: () => Navigator.of(context).pop(true),
+                      child: Text(strings.isEnglish ? 'Logout' : 'Logout'),
+                    ),
+                  ],
+                ),
+              );
+
+              if (confirmed == true && context.mounted) {
+                ref.read(appStateProvider.notifier).logout();
+                Navigator.of(context).pop();
+              }
+            },
           ),
         ],
       ),

@@ -30,16 +30,25 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
         title: strings.onboardingTitleOne,
         body: strings.onboardingBodyOne,
         badge: strings.onboardingDailyBadge,
+        metric: '24/7',
+        metricLabel: strings.isEnglish ? 'Daily records' : 'Catatan harian',
+        icon: Icons.wallet_rounded,
       ),
       (
         title: strings.onboardingTitleTwo,
         body: strings.onboardingBodyTwo,
         badge: strings.onboardingStatsBadge,
+        metric: '4.8',
+        metricLabel: strings.isEnglish ? 'Money view' : 'Kontrol uang',
+        icon: Icons.bar_chart_rounded,
       ),
       (
         title: strings.onboardingTitleThree,
         body: strings.onboardingBodyThree,
         badge: strings.onboardingSetupBadge,
+        metric: '1x',
+        metricLabel: strings.isEnglish ? 'Opening setup' : 'Setup awal',
+        icon: Icons.flag_rounded,
       ),
     ];
     final slide = slides[_currentPage];
@@ -54,15 +63,22 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Align(
-                  alignment: Alignment.topRight,
-                  child: BadgePill(
-                    label: slide.badge,
-                    color: panelColor(context),
-                    foreground: AppColors.deepTeal,
-                  ),
+                Row(
+                  children: [
+                    BadgePill(
+                      label: 'SanMoney Tracker',
+                      color: panelColor(context),
+                      foreground: AppColors.deepTeal,
+                    ),
+                    const Spacer(),
+                    BadgePill(
+                      label: slide.badge,
+                      color: panelAltColor(context),
+                      foreground: AppColors.deepTeal,
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: 18),
                 Expanded(
                   child: PageView.builder(
                     controller: _pageController,
@@ -78,22 +94,14 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const HeroPanel(),
-                            const SizedBox(height: 32),
-                            Text(
-                              item.title,
-                              style: theme.textTheme.displayMedium?.copyWith(
-                                height: 1.06,
-                              ),
+                            _OnboardingHero(
+                              title: item.title,
+                              body: item.body,
+                              metric: item.metric,
+                              metricLabel: item.metricLabel,
+                              icon: item.icon,
                             ),
-                            const SizedBox(height: 18),
-                            Text(
-                              item.body,
-                              style: theme.textTheme.bodyLarge?.copyWith(
-                                height: 1.55,
-                              ),
-                            ),
-                            const SizedBox(height: 26),
+                            const SizedBox(height: 28),
                             _OnboardingInfoCard(
                               currentPage: index,
                               totalPages: slides.length,
@@ -110,21 +118,30 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                 ),
                 const SizedBox(height: 16),
                 Row(
-                  children: List.generate(slides.length, (index) {
-                    final active = index == _currentPage;
-                    return AnimatedContainer(
-                      duration: const Duration(milliseconds: 200),
-                      margin: const EdgeInsets.only(right: 8),
-                      width: active ? 28 : 10,
-                      height: 10,
-                      decoration: BoxDecoration(
-                        color: active
-                            ? AppColors.deepTeal
-                            : AppColors.mintStrong,
-                        borderRadius: BorderRadius.circular(999),
+                  children: [
+                    ...List.generate(slides.length, (index) {
+                      final active = index == _currentPage;
+                      return AnimatedContainer(
+                        duration: const Duration(milliseconds: 200),
+                        margin: const EdgeInsets.only(right: 8),
+                        width: active ? 30 : 10,
+                        height: 10,
+                        decoration: BoxDecoration(
+                          color: active
+                              ? AppColors.deepTeal
+                              : AppColors.mintStrong,
+                          borderRadius: BorderRadius.circular(999),
+                        ),
+                      );
+                    }),
+                    const Spacer(),
+                    Text(
+                      '0${_currentPage + 1}/0${slides.length}',
+                      style: theme.textTheme.labelLarge?.copyWith(
+                        color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
                       ),
-                    );
-                  }),
+                    ),
+                  ],
                 ),
                 const SizedBox(height: 18),
                 FilledButton(
@@ -151,6 +168,209 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _OnboardingHero extends StatelessWidget {
+  const _OnboardingHero({
+    required this.title,
+    required this.body,
+    required this.metric,
+    required this.metricLabel,
+    required this.icon,
+  });
+
+  final String title;
+  final String body;
+  final String metric;
+  final String metricLabel;
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return Container(
+      padding: const EdgeInsets.all(24),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(38),
+        gradient: const LinearGradient(
+          colors: [AppColors.deepTealDark, AppColors.deepTeal, AppColors.deepTealSoft],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.deepTeal.withValues(alpha: 0.22),
+            blurRadius: 30,
+            offset: const Offset(0, 18),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Container(
+                  padding: const EdgeInsets.all(18),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.08),
+                    borderRadius: BorderRadius.circular(26),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(
+                        width: 52,
+                        height: 52,
+                        decoration: BoxDecoration(
+                          color: Colors.white.withValues(alpha: 0.14),
+                          borderRadius: BorderRadius.circular(18),
+                        ),
+                        child: Icon(icon, color: Colors.white),
+                      ),
+                      const SizedBox(height: 18),
+                      Text(
+                        title,
+                        style: theme.textTheme.displaySmall?.copyWith(
+                          color: Colors.white,
+                          height: 1.08,
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      Text(
+                        body,
+                        style: theme.textTheme.bodyLarge?.copyWith(
+                          color: Colors.white.withValues(alpha: 0.84),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(width: 14),
+              SizedBox(
+                width: 112,
+                child: Column(
+                  children: [
+                    _StatBadge(
+                      value: metric,
+                      label: metricLabel,
+                    ),
+                    const SizedBox(height: 12),
+                    _MiniBadge(
+                      title: context.strings.isEnglish ? 'Fast input' : 'Input cepat',
+                      icon: Icons.bolt_rounded,
+                    ),
+                    const SizedBox(height: 12),
+                    _MiniBadge(
+                      title: context.strings.isEnglish ? 'Clean view' : 'Tampilan rapi',
+                      icon: Icons.auto_awesome_rounded,
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+            decoration: BoxDecoration(
+              color: Colors.white.withValues(alpha: 0.08),
+              borderRadius: BorderRadius.circular(24),
+            ),
+            child: Row(
+              children: [
+                const Icon(Icons.swipe_rounded, color: Colors.white),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    context.strings.isEnglish
+                        ? 'Swipe to preview the next experience before you sign in.'
+                        : 'Geser untuk melihat pengalaman berikutnya sebelum masuk.',
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: Colors.white.withValues(alpha: 0.84),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _StatBadge extends StatelessWidget {
+  const _StatBadge({required this.value, required this.label});
+
+  final String value;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(24),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            value,
+            style: Theme.of(context).textTheme.headlineLarge?.copyWith(
+              color: Colors.white,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            label,
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+              color: Colors.white.withValues(alpha: 0.82),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _MiniBadge extends StatelessWidget {
+  const _MiniBadge({required this.title, required this.icon});
+
+  final String title;
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.1),
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, color: Colors.white, size: 20),
+          const SizedBox(height: 10),
+          Text(
+            title,
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+              color: Colors.white.withValues(alpha: 0.84),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -191,7 +411,7 @@ class _OnboardingInfoCard extends StatelessWidget {
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: const Icon(
-                  Icons.swipe_rounded,
+                  Icons.tips_and_updates_rounded,
                   color: AppColors.deepTeal,
                 ),
               ),
@@ -205,9 +425,7 @@ class _OnboardingInfoCard extends StatelessWidget {
                     Text(
                       '0${currentPage + 1}/0$totalPages',
                       style: theme.textTheme.labelMedium?.copyWith(
-                        color: theme.colorScheme.onSurface.withValues(
-                          alpha: 0.58,
-                        ),
+                        color: theme.colorScheme.onSurface.withValues(alpha: 0.58),
                       ),
                     ),
                   ],
@@ -222,7 +440,7 @@ class _OnboardingInfoCard extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           _OnboardingPoint(
-            icon: Icons.tips_and_updates_rounded,
+            icon: Icons.auto_graph_rounded,
             text: hint,
           ),
           const SizedBox(height: 16),

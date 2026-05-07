@@ -20,8 +20,8 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   @override
   void initState() {
     super.initState();
-    _emailController = TextEditingController(text: 'insan.rahman@gmail.com');
-    _passwordController = TextEditingController(text: 'Insan123!');
+    _emailController = TextEditingController();
+    _passwordController = TextEditingController();
   }
 
   @override
@@ -61,8 +61,8 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                 const SizedBox(height: 10),
                 Text(
                   strings.isEnglish
-                      ? 'Continue to your dashboard, journal, and financial statistics with the sign-in method that feels most comfortable.'
-                      : 'Masuk untuk lanjut ke catatan transaksi, statistik, dan pengaturan keuangan harian kamu.',
+                      ? 'Continue to your money tracker.'
+                      : 'Lanjut ke money tracker kamu.',
                   style: theme.textTheme.bodyLarge?.copyWith(height: 1.5),
                 ),
                 const SizedBox(height: 20),
@@ -110,9 +110,9 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                               ],
                             ),
                           ),
-                          TextButton(
-                            onPressed: () {
-                              ScaffoldMessenger.of(context).showSnackBar(
+                        TextButton(
+                          onPressed: () {
+                            ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
                                   content: Text(
                                     strings.isEnglish
@@ -177,7 +177,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                       ),
                       const SizedBox(height: 16),
                       OutlinedButton.icon(
-                        icon: const Icon(Icons.g_mobiledata_rounded, size: 28),
+                        icon: const GoogleMark(),
                         label: Text(
                           strings.isEnglish
                               ? 'Continue with Google'
@@ -187,10 +187,8 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                           ref.read(appStateProvider.notifier).setAuthMode(
                             'Google',
                           );
-                          _emailController.text = 'insan.rahman@gmail.com';
-                          _passwordController.text = 'Insan123!';
                           ref.read(appStateProvider.notifier).login(
-                            email: _emailController.text.trim(),
+                            email: 'google.user@gmail.com',
                             fullName: 'Insan Rahman',
                           );
                         },
@@ -217,7 +215,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                               );
                             },
                             child: Text(
-                              strings.isEnglish ? 'Register' : 'Daftar',
+                              strings.isEnglish ? 'Create one' : 'Buat akun',
                             ),
                           ),
                         ],

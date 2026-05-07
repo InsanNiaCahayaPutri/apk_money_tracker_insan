@@ -48,8 +48,40 @@ class JournalPage extends ConsumerWidget {
               child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                AuthSectionLabel(
-                  strings.isEnglish ? 'Transaction filters' : 'Filter riwayat',
+                Row(
+                  children: [
+                    Container(
+                      width: 44,
+                      height: 44,
+                      decoration: BoxDecoration(
+                        color: panelAltColor(context),
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                      child: const Icon(
+                        Icons.tune_rounded,
+                        color: Color(0xFF004D40),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          AuthSectionLabel(
+                            strings.isEnglish
+                                ? 'Transaction filters'
+                                : 'Filter riwayat',
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            strings.isEnglish
+                                ? 'Choose a type or category to focus the journal.'
+                                : 'Pilih jenis atau kategori supaya jurnal lebih fokus.',
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
                 ),
                 const SizedBox(height: 14),
                 Wrap(
@@ -142,17 +174,6 @@ class JournalPage extends ConsumerWidget {
               padding: const EdgeInsets.only(bottom: 12),
               child: TransactionTile(
                 entry: entry,
-                onEdit: () async {
-                  await showTransactionEditorSheet(
-                    context: context,
-                    entry: entry,
-                    onSave: (updatedEntry) {
-                      ref
-                          .read(appStateProvider.notifier)
-                          .updateTransaction(updatedEntry);
-                    },
-                  );
-                },
                 onDelete: () {
                   ref
                       .read(appStateProvider.notifier)

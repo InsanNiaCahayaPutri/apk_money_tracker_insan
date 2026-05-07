@@ -27,6 +27,8 @@ class DashboardPage extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           BalanceHeroCard(summary: summary),
+          const SizedBox(height: 20),
+          const PromoCarousel(),
           const SizedBox(height: 24),
           SectionPanel(
             child: Column(
@@ -110,6 +112,122 @@ class DashboardPage extends ConsumerWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+class PromoCarousel extends StatefulWidget {
+  const PromoCarousel({super.key});
+
+  @override
+  State<PromoCarousel> createState() => _PromoCarouselState();
+}
+
+class _PromoCarouselState extends State<PromoCarousel> {
+  final PageController _controller = PageController(viewportFraction: 0.92);
+  int _currentIndex = 0;
+
+  static const _items = [
+    (
+      title: 'Catat pengeluaran lebih cepat',
+      subtitle: 'Simpan transaksi harian langsung dari form utama.',
+      icon: Icons.flash_on_rounded,
+      color: Color(0xFFFFDCCF),
+    ),
+    (
+      title: 'Pantau arus kas mingguan',
+      subtitle: 'Cek statistik dan laporan keuangan dari satu tempat.',
+      icon: Icons.query_stats_rounded,
+      color: Color(0xFFCFEFE9),
+    ),
+    (
+      title: 'Atur aplikasi sesuai kebutuhan',
+      subtitle: 'Ubah mata uang, bahasa, dan keamanan akun kapan saja.',
+      icon: Icons.tune_rounded,
+      color: Color(0xFFE7F0FF),
+    ),
+  ];
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        SizedBox(
+          height: 146,
+          child: PageView.builder(
+            controller: _controller,
+            itemCount: _items.length,
+            onPageChanged: (value) {
+              setState(() {
+                _currentIndex = value;
+              });
+            },
+            itemBuilder: (context, index) {
+              final item = _items[index];
+              return Padding(
+                padding: const EdgeInsets.only(right: 10),
+                child: Container(
+                  padding: const EdgeInsets.all(20),
+                  decoration: BoxDecoration(
+                    color: item.color,
+                    borderRadius: BorderRadius.circular(28),
+                  ),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              item.title,
+                              style: Theme.of(context).textTheme.titleLarge,
+                            ),
+                            const SizedBox(height: 8),
+                            Text(item.subtitle),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: 14),
+                      Container(
+                        width: 54,
+                        height: 54,
+                        decoration: BoxDecoration(
+                          color: Colors.white.withValues(alpha: 0.72),
+                          borderRadius: BorderRadius.circular(18),
+                        ),
+                        child: Icon(item.icon, color: const Color(0xFF1B1C1A)),
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
+        const SizedBox(height: 12),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: List.generate(_items.length, (index) {
+            final active = index == _currentIndex;
+            return AnimatedContainer(
+              duration: const Duration(milliseconds: 180),
+              width: active ? 24 : 8,
+              height: 8,
+              margin: const EdgeInsets.symmetric(horizontal: 4),
+              decoration: BoxDecoration(
+                color: active ? const Color(0xFF004D40) : const Color(0xFFB7C6C0),
+                borderRadius: BorderRadius.circular(999),
+              ),
+            );
+          }),
+        ),
+      ],
     );
   }
 }

@@ -34,11 +34,30 @@ class StatisticsPage extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  strings.isEnglish
-                      ? 'Active period report'
-                      : 'Laporan periode aktif',
-                  style: Theme.of(context).textTheme.titleLarge,
+                Row(
+                  children: [
+                    Container(
+                      width: 48,
+                      height: 48,
+                      decoration: BoxDecoration(
+                        color: panelAltColor(context),
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      child: const Icon(
+                        Icons.calendar_view_week_rounded,
+                        color: AppColors.deepTeal,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(
+                        strings.isEnglish
+                            ? 'Active period report'
+                            : 'Laporan periode aktif',
+                        style: Theme.of(context).textTheme.titleLarge,
+                      ),
+                    ),
+                  ],
                 ),
                 const SizedBox(height: 12),
                 Wrap(
@@ -68,6 +87,33 @@ class StatisticsPage extends ConsumerWidget {
                             ? 'No balance recorded yet'
                             : 'Belum ada saldo tercatat'),
                   style: Theme.of(context).textTheme.displaySmall,
+                ),
+                const SizedBox(height: 16),
+                Container(
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    color: panelAltColor(context),
+                    borderRadius: BorderRadius.circular(22),
+                  ),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: _PeriodDetail(
+                          label: strings.isEnglish ? 'Income side' : 'Sisi masuk',
+                          value: formatCurrency(summary.totalIncome),
+                          accent: AppColors.deepTeal,
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: _PeriodDetail(
+                          label: strings.isEnglish ? 'Expense side' : 'Sisi keluar',
+                          value: formatCurrency(summary.totalExpense),
+                          accent: AppColors.coral,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ],
             ),
@@ -151,6 +197,67 @@ class StatisticsPage extends ConsumerWidget {
           SectionPanel(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  strings.isEnglish
+                      ? 'Financial report'
+                      : 'Laporan keuangan',
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
+                const SizedBox(height: 14),
+                if (!hasTransactions)
+                  _InsightEmptyState(
+                    message: strings.isEnglish
+                        ? 'Financial report cards will appear after you save the first balance or transaction.'
+                        : 'Kartu laporan keuangan akan muncul setelah saldo awal atau transaksi pertama disimpan.',
+                  )
+                else
+                  Column(
+                    children: [
+                      FinancialReportCard(
+                        title: strings.isEnglish
+                            ? 'Opening and current balance'
+                            : 'Saldo awal dan saldo sekarang',
+                        subtitle: strings.isEnglish
+                            ? 'Shows the current position of your recorded money.'
+                            : 'Menampilkan posisi uang yang sudah tercatat saat ini.',
+                        icon: Icons.account_balance_wallet_rounded,
+                        accent: AppColors.deepTeal,
+                        value: formatCurrency(summary.balance),
+                      ),
+                      const SizedBox(height: 12),
+                      FinancialReportCard(
+                        title: strings.isEnglish
+                            ? 'Total inflow'
+                            : 'Total arus masuk',
+                        subtitle: strings.isEnglish
+                            ? 'All recorded income in the active session.'
+                            : 'Seluruh pemasukan yang tercatat pada sesi aktif.',
+                        icon: Icons.south_west_rounded,
+                        accent: AppColors.mintStrong,
+                        value: formatCurrency(summary.totalIncome),
+                      ),
+                      const SizedBox(height: 12),
+                      FinancialReportCard(
+                        title: strings.isEnglish
+                            ? 'Total outflow'
+                            : 'Total arus keluar',
+                        subtitle: strings.isEnglish
+                            ? 'All expenses that have reduced the balance.'
+                            : 'Seluruh pengeluaran yang mengurangi saldo.',
+                        icon: Icons.north_east_rounded,
+                        accent: AppColors.coral,
+                        value: formatCurrency(summary.totalExpense),
+                      ),
+                    ],
+                  ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 24),
+          SectionPanel(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: buildFinancialNotes(context, summary, hasTransactions),
             ),
           ),
@@ -189,6 +296,105 @@ class SummaryMetricCard extends StatelessWidget {
             value,
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
               color: accentColor,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _PeriodDetail extends StatelessWidget {
+  const _PeriodDetail({
+    required this.label,
+    required this.value,
+    required this.accent,
+  });
+
+  final String label;
+  final String value;
+  final Color accent;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: panelColor(context),
+        borderRadius: BorderRadius.circular(18),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(label, style: Theme.of(context).textTheme.bodySmall),
+          const SizedBox(height: 6),
+          Text(
+            value,
+            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+              color: accent,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class FinancialReportCard extends StatelessWidget {
+  const FinancialReportCard({
+    required this.title,
+    required this.subtitle,
+    required this.icon,
+    required this.accent,
+    required this.value,
+    super.key,
+  });
+
+  final String title;
+  final String subtitle;
+  final IconData icon;
+  final Color accent;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        color: panelAltColor(context),
+        borderRadius: BorderRadius.circular(24),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width: 48,
+            height: 48,
+            decoration: BoxDecoration(
+              color: accent.withValues(alpha: 0.14),
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: Icon(icon, color: accent),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title, style: Theme.of(context).textTheme.titleMedium),
+                const SizedBox(height: 6),
+                Text(subtitle),
+              ],
+            ),
+          ),
+          const SizedBox(width: 12),
+          Text(
+            value,
+            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+              color: accent,
               fontWeight: FontWeight.w800,
             ),
           ),

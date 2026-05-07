@@ -29,9 +29,9 @@ class AppStrings {
 
   final String languageCode;
 
-  bool get isEnglish => languageCode == 'en';
+  bool get isEnglish => languageCode != 'id';
 
-  String get appName => 'Insan Money Tracker';
+  String get appName => 'SanMoney Tracker';
   String get appDescription => isEnglish
       ? 'Track daily money flow, monitor spending, and keep your finances in order.'
       : 'Catat arus uang harian, pantau pengeluaran, dan jaga keuangan tetap rapi.';

@@ -4,6 +4,7 @@ import 'package:apk_money_tracker_insan/core/localization/app_strings.dart';
 import 'package:apk_money_tracker_insan/app/state/app_state_controller.dart';
 import 'package:apk_money_tracker_insan/core/utils/app_colors.dart';
 import 'package:apk_money_tracker_insan/features/auth/presentation/initial_setup_page.dart';
+import 'package:apk_money_tracker_insan/features/auth/presentation/language_selection_page.dart';
 import 'package:apk_money_tracker_insan/features/auth/presentation/login_page.dart';
 import 'package:apk_money_tracker_insan/features/auth/presentation/onboarding_page.dart';
 import 'package:apk_money_tracker_insan/features/auth/presentation/splash_screen.dart';
@@ -262,6 +263,10 @@ class AppGate extends ConsumerWidget {
 
     if (!appState.hasCompletedOnboarding) {
       return const OnboardingPage();
+    }
+
+    if (!appState.hasSelectedLanguage) {
+      return const LanguageSelectionPage();
     }
 
     if (!appState.isLoggedIn) {

@@ -29,6 +29,7 @@ class _EntryPageState extends ConsumerState<EntryPage> {
     'lifestyle',
   ];
   static const _incomeCategories = ['salary', 'freelance', 'bonus'];
+  static const _quickAmounts = [50000, 100000, 250000, 500000];
 
   @override
   void initState() {
@@ -69,6 +70,7 @@ class _EntryPageState extends ConsumerState<EntryPage> {
     final amountSurface = _isIncome
         ? const Color(0xFFDDF3EE)
         : const Color(0xFFFFE8E0);
+    final parsedAmount = int.tryParse(_amountController.text.trim()) ?? 0;
 
     return AppCanvas(
       title: strings.isEnglish ? 'Add Transaction' : 'Tambah Transaksi',
@@ -79,70 +81,105 @@ class _EntryPageState extends ConsumerState<EntryPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SectionPanel(
-            padding: const EdgeInsets.all(24),
+          Container(
+            padding: const EdgeInsets.all(22),
+            decoration: BoxDecoration(
+              color: amountSurface,
+              borderRadius: BorderRadius.circular(32),
+              border: Border.all(color: amountAccent.withValues(alpha: 0.12)),
+            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  strings.isEnglish
-                      ? 'Transaction amount'
-                      : 'Nominal transaksi',
-                  style: Theme.of(context).textTheme.titleLarge,
-                ),
-                const SizedBox(height: 14),
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 18),
-                  height: 86,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: amountSurface,
-                    borderRadius: BorderRadius.circular(26),
-                    border: Border.all(
-                      color: amountAccent.withValues(alpha: 0.12),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        strings.isEnglish
+                            ? 'Transaction amount'
+                            : 'Nominal transaksi',
+                        style: Theme.of(context).textTheme.titleLarge,
+                      ),
                     ),
-                  ),
-                  child: Row(
-                    children: [
-                      Container(
-                        width: 46,
-                        height: 46,
-                        decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: 0.82),
-                          borderRadius: BorderRadius.circular(16),
-                        ),
-                        child: Icon(
-                          _isIncome
-                              ? Icons.south_west_rounded
-                              : Icons.north_east_rounded,
-                          color: amountAccent,
-                        ),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 8,
                       ),
-                      const SizedBox(width: 14),
-                      Text(
-                        'Rp',
-                        style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                          color: amountAccent,
-                          fontWeight: FontWeight.w700,
-                        ),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.84),
+                        borderRadius: BorderRadius.circular(999),
                       ),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: TextField(
-                          controller: _amountController,
-                          keyboardType: TextInputType.number,
-                          style: Theme.of(context).textTheme.headlineMedium
-                              ?.copyWith(
-                                color: amountAccent,
-                                fontWeight: FontWeight.w800,
-                              ),
-                          decoration: InputDecoration(
-                            hintText: strings.isEnglish
-                                ? '0'
-                                : '0',
-                            border: InputBorder.none,
+                      child: Row(
+                        children: [
+                          Icon(
+                            _isIncome
+                                ? Icons.south_west_rounded
+                                : Icons.north_east_rounded,
+                            size: 16,
+                            color: amountAccent,
                           ),
-                        ),
+                          const SizedBox(width: 6),
+                          Text(
+                            _isIncome ? 'Income' : 'Expense',
+                            style: Theme.of(context).textTheme.labelLarge
+                                ?.copyWith(color: amountAccent),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 18),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 18,
+                    vertical: 20,
+                  ),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.84),
+                    borderRadius: BorderRadius.circular(28),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        strings.isEnglish ? 'Amount' : 'Nominal',
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
+                      const SizedBox(height: 8),
+                      Row(
+                        children: [
+                          Text(
+                            'Rp',
+                            style: Theme.of(context).textTheme.headlineLarge
+                                ?.copyWith(
+                                  color: amountAccent,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: TextField(
+                              controller: _amountController,
+                              keyboardType: TextInputType.number,
+                              onChanged: (_) => setState(() {}),
+                              style: Theme.of(context).textTheme.headlineLarge
+                                  ?.copyWith(
+                                    color: amountAccent,
+                                    fontWeight: FontWeight.w800,
+                                  ),
+                              decoration: InputDecoration(
+                                hintText: strings.isEnglish ? '0' : '0',
+                                border: InputBorder.none,
+                                enabledBorder: InputBorder.none,
+                                focusedBorder: InputBorder.none,
+                                filled: false,
+                                contentPadding: EdgeInsets.zero,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ],
                   ),
@@ -179,6 +216,22 @@ class _EntryPageState extends ConsumerState<EntryPage> {
                     ),
                   ],
                 ),
+                const SizedBox(height: 14),
+                Wrap(
+                  spacing: 10,
+                  runSpacing: 10,
+                  children: _quickAmounts.map((amount) {
+                    return FilterChipCard(
+                      label: formatCurrency(amount),
+                      active: parsedAmount == amount,
+                      onTap: () {
+                        setState(() {
+                          _amountController.text = amount.toString();
+                        });
+                      },
+                    );
+                  }).toList(),
+                ),
               ],
             ),
           ),
@@ -212,6 +265,49 @@ class _EntryPageState extends ConsumerState<EntryPage> {
                       },
                     );
                   }).toList(),
+                ),
+                const SizedBox(height: 18),
+                Container(
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    color: panelAltColor(context),
+                    borderRadius: BorderRadius.circular(22),
+                  ),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 44,
+                        height: 44,
+                        decoration: BoxDecoration(
+                          color: Colors.white.withValues(alpha: 0.8),
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                        child: Icon(
+                          iconForCategory(_selectedCategory),
+                          color: amountAccent,
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              strings.isEnglish
+                                  ? 'Selected category'
+                                  : 'Kategori terpilih',
+                              style: Theme.of(context).textTheme.bodySmall,
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              strings.categoryLabel(_selectedCategory),
+                              style: Theme.of(context).textTheme.titleMedium,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ],
             ),
@@ -307,12 +403,47 @@ class _EntryPageState extends ConsumerState<EntryPage> {
           ),
           const SizedBox(height: 20),
           SectionPanel(
-            child: AppTextField(
-              label: strings.isEnglish
-                  ? 'Transaction note'
-                  : 'Catatan transaksi',
-              controller: _noteController,
-              icon: Icons.notes_rounded,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                AuthSectionLabel(
+                  strings.isEnglish ? 'Notes' : 'Catatan',
+                ),
+                const SizedBox(height: 14),
+                AppTextField(
+                  label: strings.isEnglish
+                      ? 'Transaction note'
+                      : 'Catatan transaksi',
+                  controller: _noteController,
+                  icon: Icons.notes_rounded,
+                ),
+                const SizedBox(height: 16),
+                Container(
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    color: panelAltColor(context),
+                    borderRadius: BorderRadius.circular(22),
+                  ),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Icon(
+                        Icons.lightbulb_outline_rounded,
+                        color: AppColors.deepTeal,
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          strings.isEnglish
+                              ? 'Add a short note like where the money was used or who the payment was for.'
+                              : 'Tambahkan catatan singkat seperti uang dipakai untuk apa atau pembayaran untuk siapa.',
+                          style: Theme.of(context).textTheme.bodyMedium,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ),
           ),
           const SizedBox(height: 20),
