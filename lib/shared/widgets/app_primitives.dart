@@ -689,9 +689,7 @@ class _TileActionButton extends StatelessWidget {
         width: 34,
         height: 34,
         decoration: BoxDecoration(
-          color: isDanger
-              ? const Color(0xFFFFE1D7)
-              : panelAltColor(context),
+          color: isDanger ? const Color(0xFFFFE1D7) : panelAltColor(context),
           borderRadius: BorderRadius.circular(12),
         ),
         child: Icon(
@@ -704,17 +702,16 @@ class _TileActionButton extends StatelessWidget {
   }
 }
 
-Future<void> showTransactionEditorSheet({
+Future<TransactionEntry?> showTransactionEditorSheet({
   required BuildContext context,
   required TransactionEntry entry,
-  required ValueChanged<TransactionEntry> onSave,
 }) async {
   final parentMessenger = ScaffoldMessenger.of(context);
   final titleController = TextEditingController(text: entry.title);
   final amountController = TextEditingController(text: entry.amount.toString());
   final noteController = TextEditingController(text: entry.note);
 
-  await showModalBottomSheet<void>(
+  final updatedEntry = await showModalBottomSheet<TransactionEntry>(
     context: context,
     isScrollControlled: true,
     builder: (context) {
@@ -784,15 +781,12 @@ Future<void> showTransactionEditorSheet({
                   );
 
                   FocusScope.of(context).unfocus();
-                  Navigator.of(context).pop();
-                  onSave(updatedEntry);
+                  Navigator.of(context).pop(updatedEntry);
                 },
                 style: FilledButton.styleFrom(
                   minimumSize: const Size.fromHeight(54),
                 ),
-                child: Text(
-                  context.strings.tr('common_save_changes'),
-                ),
+                child: Text(context.strings.tr('common_save_changes')),
               ),
             ],
           ),
@@ -804,6 +798,8 @@ Future<void> showTransactionEditorSheet({
   titleController.dispose();
   amountController.dispose();
   noteController.dispose();
+
+  return updatedEntry;
 }
 
 class BalanceHeroCard extends StatelessWidget {

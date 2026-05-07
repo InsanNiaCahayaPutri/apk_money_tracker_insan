@@ -36,9 +36,7 @@ class DashboardPage extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                AuthSectionLabel(
-                  strings.dashboardAccessLabel,
-                ),
+                AuthSectionLabel(strings.dashboardAccessLabel),
                 const SizedBox(height: 14),
                 QuickActionCard(
                   title: strings.dashboardAddTransactionTitle,
@@ -78,15 +76,16 @@ class DashboardPage extends ConsumerWidget {
               child: TransactionTile(
                 entry: entry,
                 onEdit: () async {
-                  await showTransactionEditorSheet(
+                  final updatedEntry = await showTransactionEditorSheet(
                     context: context,
                     entry: entry,
-                    onSave: (updatedEntry) {
-                      ref
-                          .read(appStateProvider.notifier)
-                          .updateTransaction(updatedEntry);
-                    },
                   );
+
+                  if (updatedEntry != null && context.mounted) {
+                    ref
+                        .read(appStateProvider.notifier)
+                        .updateTransaction(updatedEntry);
+                  }
                 },
                 onDelete: () {
                   ref
@@ -164,7 +163,9 @@ class _PromoCarouselState extends State<PromoCarousel> {
                 child: AnimatedBuilder(
                   animation: _controller,
                   builder: (context, child) {
-                    final page = _controller.hasClients && _controller.position.hasContentDimensions
+                    final page =
+                        _controller.hasClients &&
+                            _controller.position.hasContentDimensions
                         ? (_controller.page ?? _currentIndex.toDouble())
                         : _currentIndex.toDouble();
                     final distance = (page - index).abs().clamp(0.0, 1.0);
@@ -172,10 +173,7 @@ class _PromoCarouselState extends State<PromoCarousel> {
                     final opacity = 1 - (distance * 0.16);
                     return Transform.scale(
                       scale: scale,
-                      child: Opacity(
-                        opacity: opacity,
-                        child: child,
-                      ),
+                      child: Opacity(opacity: opacity, child: child),
                     );
                   },
                   child: Stack(
@@ -202,7 +200,9 @@ class _PromoCarouselState extends State<PromoCarousel> {
                                 children: [
                                   Text(
                                     strings.promoTitle(index),
-                                    style: Theme.of(context).textTheme.titleLarge,
+                                    style: Theme.of(
+                                      context,
+                                    ).textTheme.titleLarge,
                                   ),
                                   const SizedBox(height: 8),
                                   Text(strings.promoSubtitle(index)),
@@ -222,7 +222,10 @@ class _PromoCarouselState extends State<PromoCarousel> {
                         top: 16,
                         right: 24,
                         child: TweenAnimationBuilder<double>(
-                          tween: Tween(begin: 0.92, end: index == _currentIndex ? 1.06 : 0.96),
+                          tween: Tween(
+                            begin: 0.92,
+                            end: index == _currentIndex ? 1.06 : 0.96,
+                          ),
                           duration: const Duration(milliseconds: 500),
                           curve: Curves.easeOut,
                           builder: (context, value, child) {
@@ -257,7 +260,9 @@ class _PromoCarouselState extends State<PromoCarousel> {
               height: 8,
               margin: const EdgeInsets.symmetric(horizontal: 4),
               decoration: BoxDecoration(
-                color: active ? const Color(0xFF004D40) : const Color(0xFFB7C6C0),
+                color: active
+                    ? const Color(0xFF004D40)
+                    : const Color(0xFFB7C6C0),
                 borderRadius: BorderRadius.circular(999),
               ),
             );
