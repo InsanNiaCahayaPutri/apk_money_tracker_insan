@@ -36,10 +36,8 @@ class JournalPage extends ConsumerWidget {
     );
 
     return AppCanvas(
-      title: strings.isEnglish ? 'Transaction Journal' : 'Jurnal Transaksi',
-      subtitle: strings.isEnglish
-          ? 'Daily finance history'
-          : 'Riwayat keuangan harian',
+      title: strings.journalTitle,
+      subtitle: strings.journalSubtitle,
       profileName: appState.user.fullName,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

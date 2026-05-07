@@ -20,7 +20,7 @@ class DashboardPage extends ConsumerWidget {
     );
 
     return AppCanvas(
-      title: strings.isEnglish ? 'Financial Overview' : 'Ringkasan Keuangan',
+      title: strings.dashboardTitle,
       subtitle: currentDateLabel,
       profileName: appState.user.fullName,
       child: Column(
@@ -70,10 +70,8 @@ class DashboardPage extends ConsumerWidget {
           ),
           const SizedBox(height: 24),
           SectionTitle(
-            title: strings.isEnglish
-                ? 'Recent transactions'
-                : 'Transaksi terbaru',
-            actionLabel: strings.isEnglish ? 'Open journal' : 'Buka jurnal',
+            title: strings.dashboardRecent,
+            actionLabel: strings.dashboardOpenJournal,
             onTap: () => ref.read(appStateProvider.notifier).setCurrentIndex(2),
           ),
           const SizedBox(height: 12),

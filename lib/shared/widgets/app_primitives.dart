@@ -112,33 +112,41 @@ class AppAmbientBackground extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = isDarkMode(context);
-    final orbOne = isDark ? const Color(0x332D7A6A) : const Color(0x33BEEBE7);
-    final orbTwo = isDark ? const Color(0x22EA6A45) : const Color(0x22FFD9CF);
-    final orbThree = isDark ? const Color(0x223B5F9A) : const Color(0x22DCEAFF);
+    final orbOne = isDark ? const Color(0x553B8A78) : const Color(0x66BEEBE7);
+    final orbTwo = isDark ? const Color(0x44EA6A45) : const Color(0x44FFD9CF);
+    final orbThree = isDark ? const Color(0x444F73B0) : const Color(0x44DCEAFF);
 
     return IgnorePointer(
       child: TweenAnimationBuilder<double>(
         tween: Tween(begin: 0.0, end: 1.0),
-        duration: const Duration(seconds: 6),
+        duration: const Duration(seconds: 7),
         curve: Curves.easeInOut,
         builder: (context, value, _) {
-          final offset = (value - 0.5) * 20;
+          final offset = (value - 0.5) * 36;
           return Stack(
             children: [
               Positioned(
                 top: 28 + offset,
-                right: -30,
-                child: DecorativeOrb(size: 142, color: orbOne),
+                right: -38,
+                child: DecorativeOrb(size: 190, color: orbOne),
               ),
               Positioned(
-                top: 220 - offset,
-                left: -28,
-                child: DecorativeOrb(size: 118, color: orbTwo),
+                top: 180 - offset,
+                left: -34,
+                child: DecorativeOrb(size: 160, color: orbTwo),
               ),
               Positioned(
-                bottom: 150 + offset,
-                right: 26,
-                child: DecorativeOrb(size: 96, color: orbThree),
+                bottom: 130 + offset,
+                right: 16,
+                child: DecorativeOrb(size: 128, color: orbThree),
+              ),
+              Positioned(
+                bottom: 300 - offset,
+                left: 70,
+                child: DecorativeOrb(
+                  size: 56,
+                  color: orbOne.withValues(alpha: 0.55),
+                ),
               ),
             ],
           );

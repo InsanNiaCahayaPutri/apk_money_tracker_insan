@@ -15,10 +15,8 @@ class ProfilePage extends ConsumerWidget {
     final summary = buildSummary(appState.transactions);
 
     return AppCanvas(
-      title: strings.isEnglish ? 'Profile & Account' : 'Profil & Akun',
-      subtitle: strings.isEnglish
-          ? 'Account data and preferences'
-          : 'Data akun dan preferensi',
+      title: strings.profileTitle,
+      subtitle: strings.profileSubtitle,
       profileName: appState.user.fullName,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -294,7 +292,7 @@ class SettingsPage extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(strings.isEnglish ? 'App settings' : 'Pengaturan aplikasi'),
+        title: Text(strings.settingsTitle),
       ),
       body: PageBackdrop(
         child: ListView(
@@ -502,12 +500,12 @@ class SettingsPage extends ConsumerWidget {
                 ? 'Tips for recording, reports, and account settings'
                 : 'Tips pencatatan, laporan, dan pengaturan akun',
             onTap: () {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(
-                    strings.isEnglish
-                        ? 'Help center content is being prepared.'
-                        : 'Konten pusat bantuan sedang dipersiapkan.',
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => const SupportDetailPage(
+                    title: 'Help center',
+                    body:
+                        'This page can contain help articles for transactions, reports, and account settings.',
                   ),
                 ),
               );
@@ -521,12 +519,12 @@ class SettingsPage extends ConsumerWidget {
                 ? 'Reach support for account and report questions'
                 : 'Hubungi bantuan untuk akun dan laporan',
             onTap: () {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(
-                    strings.isEnglish
-                        ? 'Support contact shortcut is ready to connect.'
-                        : 'Shortcut kontak bantuan siap dihubungkan.',
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => const SupportDetailPage(
+                    title: 'Contact support',
+                    body:
+                        'Support contact actions can be connected here for email, WhatsApp, or in-app support.',
                   ),
                 ),
               );
@@ -540,12 +538,12 @@ class SettingsPage extends ConsumerWidget {
                 ? 'See the main flow for transactions and reports'
                 : 'Lihat alur utama transaksi dan laporan',
             onTap: () {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(
-                    strings.isEnglish
-                        ? 'Guide content can be connected here.'
-                        : 'Konten panduan bisa dihubungkan di sini.',
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => const SupportDetailPage(
+                    title: 'App guide',
+                    body:
+                        'Use this page for a short walkthrough about transaction input, journal review, and financial reports.',
                   ),
                 ),
               );
@@ -659,6 +657,53 @@ class SettingsTile extends StatelessWidget {
               ),
             ),
             const Icon(Icons.chevron_right_rounded),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class SupportDetailPage extends StatelessWidget {
+  const SupportDetailPage({
+    required this.title,
+    required this.body,
+    super.key,
+  });
+
+  final String title;
+  final String body;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text(title)),
+      body: PageBackdrop(
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(20, 18, 20, 32),
+          children: [
+            SectionPanel(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(title, style: Theme.of(context).textTheme.headlineMedium),
+                  const SizedBox(height: 12),
+                  Text(body, style: Theme.of(context).textTheme.bodyLarge),
+                  const SizedBox(height: 18),
+                  FilledButton.icon(
+                    onPressed: () {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text('Feature touchpoint is active.'),
+                        ),
+                      );
+                    },
+                    icon: const Icon(Icons.check_circle_outline_rounded),
+                    label: const Text('OK'),
+                  ),
+                ],
+              ),
+            ),
           ],
         ),
       ),

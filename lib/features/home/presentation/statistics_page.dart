@@ -22,10 +22,8 @@ class StatisticsPage extends ConsumerWidget {
     final netCashflow = summary.totalIncome - summary.totalExpense;
 
     return AppCanvas(
-      title: strings.isEnglish ? 'Financial Statistics' : 'Statistik Keuangan',
-      subtitle: strings.isEnglish
-          ? 'Personal finance summary'
-          : 'Ringkasan keuangan pribadi',
+      title: strings.statisticsTitle,
+      subtitle: strings.statisticsSubtitle,
       profileName: appState.user.fullName,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

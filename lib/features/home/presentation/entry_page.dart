@@ -157,10 +157,8 @@ class _EntryPageState extends ConsumerState<EntryPage> {
     final parsedAmount = int.tryParse(_amountController.text.trim()) ?? 0;
 
     return AppCanvas(
-      title: strings.isEnglish ? 'Add Transaction' : 'Tambah Transaksi',
-      subtitle: strings.isEnglish
-          ? 'Daily transaction form'
-          : 'Form transaksi harian',
+      title: strings.entryTitle,
+      subtitle: strings.entrySubtitle,
       profileName: appState.user.fullName,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -425,21 +423,28 @@ class _EntryPageState extends ConsumerState<EntryPage> {
                   icon: Icons.edit_note_rounded,
                 ),
                 const SizedBox(height: 18),
-                Wrap(
-                  spacing: 10,
-                  runSpacing: 10,
-                  children: categories.map((category) {
-                    return CategoryChip(
-                      label: strings.categoryLabel(category),
-                      icon: iconForCategory(category),
-                      active: _selectedCategory == category,
-                      onTap: () {
-                        setState(() {
-                          _selectedCategory = category;
-                        });
-                      },
+                DropdownButtonFormField<String>(
+                  initialValue: _selectedCategory,
+                  decoration: InputDecoration(
+                    labelText: strings.isEnglish ? 'Category list' : 'Daftar kategori',
+                    prefixIcon: Icon(
+                      iconForCategory(_selectedCategory),
+                      color: amountAccent,
+                    ),
+                  ),
+                  items: categories.map((category) {
+                    return DropdownMenuItem(
+                      value: category,
+                      child: Text(strings.categoryLabel(category)),
                     );
                   }).toList(),
+                  onChanged: (value) {
+                    if (value != null) {
+                      setState(() {
+                        _selectedCategory = value;
+                      });
+                    }
+                  },
                 ),
                 const SizedBox(height: 18),
                 Container(
