@@ -702,29 +702,25 @@ Future<void> showTransactionEditorSheet({
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              context.strings.isEnglish
-                  ? 'Edit transaction'
-                  : 'Edit transaksi',
+              context.strings.tr('common_edit_transaction'),
               style: Theme.of(context).textTheme.titleLarge,
             ),
             const SizedBox(height: 16),
             AppTextField(
-              label: context.strings.isEnglish
-                  ? 'Transaction title'
-                  : 'Nama transaksi',
+              label: context.strings.tr('common_transaction_title'),
               controller: titleController,
               icon: Icons.edit_note_rounded,
             ),
             const SizedBox(height: 12),
             AppTextField(
-              label: context.strings.isEnglish ? 'Amount' : 'Nominal',
+              label: context.strings.tr('common_amount'),
               controller: amountController,
               icon: Icons.payments_rounded,
               keyboardType: TextInputType.number,
             ),
             const SizedBox(height: 12),
             AppTextField(
-              label: context.strings.isEnglish ? 'Note' : 'Catatan',
+              label: context.strings.tr('common_note'),
               controller: noteController,
               icon: Icons.notes_rounded,
             ),
@@ -737,9 +733,7 @@ Future<void> showTransactionEditorSheet({
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
                       content: Text(
-                        context.strings.isEnglish
-                            ? 'Complete the title and amount first.'
-                            : 'Lengkapi nama dan nominal terlebih dahulu.',
+                        context.strings.tr('common_complete_title_amount'),
                       ),
                     ),
                   );
@@ -759,7 +753,7 @@ Future<void> showTransactionEditorSheet({
                 minimumSize: const Size.fromHeight(54),
               ),
               child: Text(
-                context.strings.isEnglish ? 'Save changes' : 'Simpan perubahan',
+                context.strings.tr('common_save_changes'),
               ),
             ),
           ],
@@ -799,14 +793,16 @@ class BalanceHeroCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            context.strings.isEnglish ? 'Available balance' : 'Saldo tersedia',
+            context.strings.tr('common_available_balance'),
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
               color: Colors.white.withValues(alpha: 0.78),
             ),
           ),
           const SizedBox(height: 8),
           Text(
-            hasAnyValue ? formatCurrency(summary.balance) : 'Belum ada saldo',
+            hasAnyValue
+                ? formatCurrency(summary.balance)
+                : context.strings.tr('common_no_balance'),
             style: Theme.of(
               context,
             ).textTheme.displayMedium?.copyWith(color: Colors.white),
@@ -816,14 +812,10 @@ class BalanceHeroCard extends StatelessWidget {
             children: [
               Expanded(
                 child: SummaryChip(
-                  label: context.strings.isEnglish
-                      ? 'Income this month'
-                      : 'Income bulan ini',
+                  label: context.strings.tr('common_income_this_month'),
                   value: hasAnyValue
                       ? formatCurrency(summary.totalIncome)
-                      : (context.strings.isEnglish
-                            ? 'No data yet'
-                            : 'Belum ada data'),
+                      : context.strings.tr('common_no_data'),
                   background: AppColors.mint.withValues(alpha: 0.18),
                   foreground: Colors.white,
                 ),
@@ -831,14 +823,10 @@ class BalanceHeroCard extends StatelessWidget {
               const SizedBox(width: 12),
               Expanded(
                 child: SummaryChip(
-                  label: context.strings.isEnglish
-                      ? 'Expense this month'
-                      : 'Expense bulan ini',
+                  label: context.strings.tr('common_expense_this_month'),
                   value: hasAnyValue
                       ? formatCurrency(summary.totalExpense)
-                      : (context.strings.isEnglish
-                            ? 'No data yet'
-                            : 'Belum ada data'),
+                      : context.strings.tr('common_no_data'),
                   background: Colors.white.withValues(alpha: 0.12),
                   foreground: Colors.white,
                 ),
@@ -987,7 +975,7 @@ class _HeroPulseCard extends StatelessWidget {
           const Icon(Icons.show_chart_rounded, color: Colors.white, size: 28),
           const SizedBox(height: 16),
           Text(
-            context.strings.isEnglish ? 'Stable' : 'Stabil',
+            context.strings.tr('common_stable'),
             style: const TextStyle(
               color: Colors.white,
               fontSize: 26,
@@ -995,9 +983,7 @@ class _HeroPulseCard extends StatelessWidget {
             ),
           ),
           Text(
-            context.strings.isEnglish
-                ? 'cash flow this month'
-                : 'arus kas bulan ini',
+            context.strings.tr('common_cash_flow_this_month'),
             style: const TextStyle(color: Colors.white70),
           ),
         ],

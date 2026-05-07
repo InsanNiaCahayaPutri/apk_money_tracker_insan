@@ -49,9 +49,7 @@ class StatisticsPage extends ConsumerWidget {
                     const SizedBox(width: 12),
                     Expanded(
                       child: Text(
-                        strings.isEnglish
-                            ? 'Active period report'
-                            : 'Laporan periode aktif',
+                        strings.tr('stats_active_period_report'),
                         style: Theme.of(context).textTheme.titleLarge,
                       ),
                     ),
@@ -72,18 +70,14 @@ class StatisticsPage extends ConsumerWidget {
                 ),
                 const SizedBox(height: 18),
                 Text(
-                  strings.isEnglish
-                      ? 'Current net balance'
-                      : 'Saldo bersih saat ini',
+                  strings.tr('stats_current_net_balance'),
                   style: Theme.of(context).textTheme.bodyLarge,
                 ),
                 const SizedBox(height: 6),
                 Text(
                   hasTransactions
                       ? formatCurrency(summary.balance)
-                      : (strings.isEnglish
-                            ? 'No balance recorded yet'
-                            : 'Belum ada saldo tercatat'),
+                      : strings.tr('stats_no_balance_recorded'),
                   style: Theme.of(context).textTheme.displaySmall,
                 ),
                 const SizedBox(height: 16),
@@ -97,7 +91,7 @@ class StatisticsPage extends ConsumerWidget {
                     children: [
                       Expanded(
                         child: _PeriodDetail(
-                          label: strings.isEnglish ? 'Income side' : 'Sisi masuk',
+                          label: strings.tr('stats_income_side'),
                           value: formatCurrency(summary.totalIncome),
                           accent: AppColors.deepTeal,
                         ),
@@ -105,7 +99,7 @@ class StatisticsPage extends ConsumerWidget {
                       const SizedBox(width: 12),
                       Expanded(
                         child: _PeriodDetail(
-                          label: strings.isEnglish ? 'Expense side' : 'Sisi keluar',
+                          label: strings.tr('stats_expense_side'),
                           value: formatCurrency(summary.totalExpense),
                           accent: AppColors.coral,
                         ),
@@ -121,35 +115,29 @@ class StatisticsPage extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                AuthSectionLabel(
-                  strings.isEnglish ? 'Financial Summary' : 'Ringkasan Nominal',
-                ),
+                AuthSectionLabel(strings.tr('stats_financial_summary')),
                 const SizedBox(height: 14),
                 SummaryMetricCard(
-                  label: strings.isEnglish ? 'Income recorded' : 'Pemasukan tercatat',
+                  label: strings.tr('stats_income_recorded'),
                   value: hasTransactions
                       ? formatCurrency(summary.totalIncome)
-                      : (strings.isEnglish ? 'No data yet' : 'Belum ada data'),
+                      : strings.tr('common_no_data'),
                   accentColor: const Color(0xFF004D40),
                 ),
                 const SizedBox(height: 14),
                 SummaryMetricCard(
-                  label: strings.isEnglish
-                      ? 'Expense recorded'
-                      : 'Pengeluaran tercatat',
+                  label: strings.tr('stats_expense_recorded'),
                   value: hasTransactions
                       ? formatCurrency(summary.totalExpense)
-                      : (strings.isEnglish ? 'No data yet' : 'Belum ada data'),
+                      : strings.tr('common_no_data'),
                   accentColor: const Color(0xFFEA6A45),
                 ),
                 const SizedBox(height: 14),
                 SummaryMetricCard(
-                  label: strings.isEnglish
-                      ? 'Net result'
-                      : 'Hasil bersih',
+                  label: strings.tr('stats_net_result'),
                   value: hasTransactions
                       ? formatCurrency(netCashflow)
-                      : (strings.isEnglish ? 'No data yet' : 'Belum ada data'),
+                      : strings.tr('common_no_data'),
                   accentColor: netCashflow >= 0
                       ? const Color(0xFF004D40)
                       : const Color(0xFFEA6A45),
@@ -167,12 +155,8 @@ class StatisticsPage extends ConsumerWidget {
                 const SizedBox(height: 10),
                 Text(
                   hasTransactions
-                      ? (strings.isEnglish
-                            ? 'Savings rate ${(summary.savingsRate * 100).round()}% of total income in this period.'
-                            : 'Tingkat tabungan ${(summary.savingsRate * 100).round()}% dari total pemasukan periode ini.')
-                      : (strings.isEnglish
-                            ? 'Charts and reports will activate automatically after the opening balance or first transaction is saved.'
-                            : 'Grafik dan laporan akan aktif otomatis setelah saldo awal atau transaksi pertama disimpan.'),
+                      ? '${strings.tr('stats_savings_rate_prefix')} ${(summary.savingsRate * 100).round()}% ${strings.tr('stats_savings_rate_suffix')}'
+                      : strings.tr('stats_chart_report_activation'),
                 ),
               ],
             ),
@@ -183,7 +167,7 @@ class StatisticsPage extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  strings.isEnglish ? 'Cash flow chart' : 'Grafik arus kas',
+                  strings.tr('stats_cash_flow_chart'),
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
                 const SizedBox(height: 16),
@@ -197,17 +181,13 @@ class StatisticsPage extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  strings.isEnglish
-                      ? 'Financial report'
-                      : 'Laporan keuangan',
+                  strings.tr('stats_financial_report'),
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
                 const SizedBox(height: 14),
                 if (!hasTransactions)
                   _InsightEmptyState(
-                    message: strings.isEnglish
-                        ? 'Financial report cards will appear after you save the first balance or transaction.'
-                        : 'Kartu laporan keuangan akan muncul setelah saldo awal atau transaksi pertama disimpan.',
+                    message: strings.tr('stats_report_cards_empty'),
                   )
                 else
                   Column(
@@ -220,9 +200,7 @@ class StatisticsPage extends ConsumerWidget {
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   SnackBar(
                                     content: Text(
-                                      strings.isEnglish
-                                          ? 'PDF export can be connected here when report files are ready.'
-                                          : 'Ekspor PDF bisa dihubungkan di sini saat file laporan sudah disiapkan.',
+                                      strings.tr('stats_pdf_export_feedback'),
                                     ),
                                   ),
                                 );
@@ -238,9 +216,7 @@ class StatisticsPage extends ConsumerWidget {
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   SnackBar(
                                     content: Text(
-                                      strings.isEnglish
-                                          ? 'CSV export can be connected here when transaction data is prepared.'
-                                          : 'Ekspor CSV bisa dihubungkan di sini saat data transaksi sudah disiapkan.',
+                                      strings.tr('stats_csv_export_feedback'),
                                     ),
                                   ),
                                 );
@@ -253,36 +229,24 @@ class StatisticsPage extends ConsumerWidget {
                       ),
                       const SizedBox(height: 14),
                       FinancialReportCard(
-                        title: strings.isEnglish
-                            ? 'Balance position'
-                            : 'Posisi saldo',
-                        subtitle: strings.isEnglish
-                            ? 'Shows the final position based on recorded money in this session.'
-                            : 'Menampilkan posisi akhir berdasarkan uang yang tercatat pada sesi ini.',
+                        title: strings.tr('stats_balance_position'),
+                        subtitle: strings.tr('stats_balance_position_subtitle'),
                         icon: Icons.account_balance_wallet_rounded,
                         accent: AppColors.deepTeal,
                         value: formatCurrency(summary.balance),
                       ),
                       const SizedBox(height: 12),
                       FinancialReportCard(
-                        title: strings.isEnglish
-                            ? 'Operational inflow'
-                            : 'Arus masuk operasional',
-                        subtitle: strings.isEnglish
-                            ? 'Highlights all income movement collected from transaction entries.'
-                            : 'Menyorot seluruh pergerakan pemasukan dari entri transaksi.',
+                        title: strings.tr('stats_operational_inflow'),
+                        subtitle: strings.tr('stats_operational_inflow_subtitle'),
                         icon: Icons.south_west_rounded,
                         accent: AppColors.mintStrong,
                         value: formatCurrency(summary.totalIncome),
                       ),
                       const SizedBox(height: 12),
                       FinancialReportCard(
-                        title: strings.isEnglish
-                            ? 'Operational outflow'
-                            : 'Arus keluar operasional',
-                        subtitle: strings.isEnglish
-                            ? 'Highlights all spending movement that reduced the available balance.'
-                            : 'Menyorot seluruh pergerakan pengeluaran yang mengurangi saldo tersedia.',
+                        title: strings.tr('stats_operational_outflow'),
+                        subtitle: strings.tr('stats_operational_outflow_subtitle'),
                         icon: Icons.north_east_rounded,
                         accent: AppColors.coral,
                         value: formatCurrency(summary.totalExpense),
@@ -462,9 +426,7 @@ class CashflowChart extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 24),
           child: Text(
-            context.strings.isEnglish
-                ? 'No chart data yet. Save your opening balance or first transaction so the cash flow chart can start reading your activity.'
-                : 'Belum ada data grafik. Simpan saldo awal atau transaksi pertama supaya grafik arus kas mulai membaca aktivitas keuanganmu.',
+            context.strings.tr('stats_no_chart_data'),
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
               height: 1.5,
@@ -487,11 +449,11 @@ class CashflowChart extends StatelessWidget {
             runSpacing: 12,
             children: [
               _ChartLegend(
-                label: context.strings.isEnglish ? 'Income' : 'Pemasukan',
+                label: context.strings.filterLabel('income'),
                 color: AppColors.deepTeal,
               ),
               _ChartLegend(
-                label: context.strings.isEnglish ? 'Expense' : 'Pengeluaran',
+                label: context.strings.filterLabel('expense'),
                 color: AppColors.coral,
               ),
             ],
@@ -676,14 +638,12 @@ List<Widget> buildFinancialNotes(
   if (!hasTransactions) {
     return [
       Text(
-        strings.isEnglish ? 'Period insights' : 'Insight periode ini',
+        strings.tr('stats_period_insights'),
         style: Theme.of(context).textTheme.titleLarge,
       ),
       const SizedBox(height: 12),
       _InsightEmptyState(
-        message: strings.isEnglish
-            ? 'No transactions are available to analyze yet. Once the opening balance and first transaction are saved, this section will update automatically.'
-            : 'Belum ada transaksi yang bisa dianalisis. Setelah saldo awal dan transaksi pertama disimpan, insight akan terisi otomatis.',
+        message: strings.tr('stats_no_transactions_insight'),
       ),
     ];
   }
@@ -691,39 +651,32 @@ List<Widget> buildFinancialNotes(
   final noteCards = <({IconData icon, String title, String body, Color color})>[
     (
       icon: Icons.trending_up_rounded,
-      title: strings.isEnglish ? 'Cash flow summary' : 'Ringkasan arus kas',
-      body: strings.isEnglish
-          ? 'Income reached ${formatCurrency(summary.totalIncome)} while expenses stayed at ${formatCurrency(summary.totalExpense)} in the active period.'
-          : 'Pemasukan mencapai ${formatCurrency(summary.totalIncome)} sementara pengeluaran berada di ${formatCurrency(summary.totalExpense)} pada periode aktif.',
+      title: strings.tr('stats_cash_flow_summary'),
+      body:
+          '${strings.tr('stats_cash_flow_summary_prefix')} ${formatCurrency(summary.totalIncome)} ${strings.tr('stats_cash_flow_summary_middle')} ${formatCurrency(summary.totalExpense)} ${strings.tr('stats_cash_flow_summary_suffix')}',
       color: AppColors.deepTeal,
     ),
     (
       icon: summary.balance >= 0
           ? Icons.verified_rounded
           : Icons.warning_amber_rounded,
-      title: strings.isEnglish ? 'Balance condition' : 'Kondisi saldo',
+      title: strings.tr('stats_balance_condition'),
       body: summary.balance >= 0
-        ? (strings.isEnglish
-              ? 'Your balance is still in a healthy zone because spending has not passed the recorded income.'
-              : 'Saldo masih berada di zona aman. Pengeluaran belum melebihi total pemasukan yang sudah dicatat.')
-        : (strings.isEnglish
-              ? 'Expenses have exceeded income. Review the categories with the biggest pressure first.'
-              : 'Pengeluaran sudah melampaui pemasukan. Perlu evaluasi kategori dengan beban tertinggi.'),
+        ? strings.tr('stats_balance_condition_positive')
+        : strings.tr('stats_balance_condition_negative'),
       color: summary.balance >= 0 ? AppColors.mintStrong : AppColors.coral,
     ),
     (
       icon: Icons.autorenew_rounded,
-      title: strings.isEnglish ? 'Update behavior' : 'Pembaruan insight',
-      body: strings.isEnglish
-          ? 'These insights refresh automatically whenever a new transaction is added to your journal.'
-          : 'Insight ini akan berubah otomatis setiap kali ada transaksi baru yang masuk ke jurnal.',
+      title: strings.tr('stats_update_behavior'),
+      body: strings.tr('stats_update_behavior_body'),
       color: const Color(0xFF6BBF59),
     ),
   ];
 
   return [
     Text(
-      strings.isEnglish ? 'Period insights' : 'Insight periode ini',
+      strings.tr('stats_period_insights'),
       style: Theme.of(context).textTheme.titleLarge,
     ),
     const SizedBox(height: 14),

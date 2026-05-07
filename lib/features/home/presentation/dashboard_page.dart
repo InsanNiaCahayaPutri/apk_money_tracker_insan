@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:apk_money_tracker_insan/app/state/app_state_controller.dart';
@@ -35,18 +37,12 @@ class DashboardPage extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 AuthSectionLabel(
-                  strings.isEnglish
-                      ? 'Access Recording & Reports'
-                      : 'Akses Pencatatan & Laporan',
+                  strings.dashboardAccessLabel,
                 ),
                 const SizedBox(height: 14),
                 QuickActionCard(
-                  title: strings.isEnglish
-                      ? 'Add transaction'
-                      : 'Tambah transaksi',
-                  subtitle: strings.isEnglish
-                      ? 'Open the transaction form to record income or expenses in one place.'
-                      : 'Buka form transaksi untuk mencatat pemasukan atau pengeluaran dalam satu tempat.',
+                  title: strings.dashboardAddTransactionTitle,
+                  subtitle: strings.dashboardAddTransactionSubtitle,
                   icon: Icons.south_west_rounded,
                   color: const Color(0xFFA2CFCB),
                   onTap: () =>
@@ -54,12 +50,8 @@ class DashboardPage extends ConsumerWidget {
                 ),
                 const SizedBox(height: 14),
                 QuickActionCard(
-                  title: strings.isEnglish
-                      ? 'Open statistics'
-                      : 'Buka statistik',
-                  subtitle: strings.isEnglish
-                      ? 'View cash flow charts and financial summaries without searching through menus.'
-                      : 'Lihat grafik arus kas dan ringkasan laporan keuangan tanpa mencari menu lain.',
+                  title: strings.dashboardOpenStatisticsTitle,
+                  subtitle: strings.dashboardOpenStatisticsSubtitle,
                   icon: Icons.bar_chart_rounded,
                   color: const Color(0xFFFFDBD0),
                   onTap: () =>
@@ -78,11 +70,7 @@ class DashboardPage extends ConsumerWidget {
           if (recentTransactions.isEmpty)
             SectionPanel(
               padding: const EdgeInsets.all(20),
-              child: Text(
-                strings.isEnglish
-                    ? 'No transactions yet. Add your first transaction so the dashboard starts calculating automatically.'
-                    : 'Belum ada transaksi. Tambahkan transaksi pertamamu supaya dashboard mulai menghitung otomatis.',
-              ),
+              child: Text(strings.dashboardEmptyState),
             ),
           ...recentTransactions.map(
             (entry) => Padding(
@@ -124,40 +112,43 @@ class PromoCarousel extends StatefulWidget {
 class _PromoCarouselState extends State<PromoCarousel> {
   final PageController _controller = PageController(viewportFraction: 0.92);
   int _currentIndex = 0;
-
+  Timer? _autoScrollTimer;
   static const _items = [
-    (
-      title: 'Catat pengeluaran lebih cepat',
-      subtitle: 'Simpan transaksi harian langsung dari form utama.',
-      icon: Icons.flash_on_rounded,
-      color: Color(0xFFFFDCCF),
-    ),
-    (
-      title: 'Pantau arus kas mingguan',
-      subtitle: 'Cek statistik dan laporan keuangan dari satu tempat.',
-      icon: Icons.query_stats_rounded,
-      color: Color(0xFFCFEFE9),
-    ),
-    (
-      title: 'Atur aplikasi sesuai kebutuhan',
-      subtitle: 'Ubah mata uang, bahasa, dan keamanan akun kapan saja.',
-      icon: Icons.tune_rounded,
-      color: Color(0xFFE7F0FF),
-    ),
+    (icon: Icons.flash_on_rounded, color: Color(0xFFFFDCCF)),
+    (icon: Icons.query_stats_rounded, color: Color(0xFFCFEFE9)),
+    (icon: Icons.tune_rounded, color: Color(0xFFE7F0FF)),
   ];
 
   @override
+  void initState() {
+    super.initState();
+    _autoScrollTimer = Timer.periodic(const Duration(seconds: 4), (_) {
+      if (!_controller.hasClients) {
+        return;
+      }
+      final nextPage = (_currentIndex + 1) % _items.length;
+      _controller.animateToPage(
+        nextPage,
+        duration: const Duration(milliseconds: 520),
+        curve: Curves.easeOutCubic,
+      );
+    });
+  }
+
+  @override
   void dispose() {
+    _autoScrollTimer?.cancel();
     _controller.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    final strings = context.strings;
     return Column(
       children: [
         SizedBox(
-          height: 146,
+          height: 164,
           child: PageView.builder(
             controller: _controller,
             itemCount: _items.length,
@@ -170,36 +161,82 @@ class _PromoCarouselState extends State<PromoCarousel> {
               final item = _items[index];
               return Padding(
                 padding: const EdgeInsets.only(right: 10),
-                child: Container(
-                  padding: const EdgeInsets.all(20),
-                  decoration: BoxDecoration(
-                    color: item.color,
-                    borderRadius: BorderRadius.circular(28),
-                  ),
-                  child: Row(
+                child: AnimatedBuilder(
+                  animation: _controller,
+                  builder: (context, child) {
+                    final page = _controller.hasClients && _controller.position.hasContentDimensions
+                        ? (_controller.page ?? _currentIndex.toDouble())
+                        : _currentIndex.toDouble();
+                    final distance = (page - index).abs().clamp(0.0, 1.0);
+                    final scale = 1 - (distance * 0.04);
+                    final opacity = 1 - (distance * 0.16);
+                    return Transform.scale(
+                      scale: scale,
+                      child: Opacity(
+                        opacity: opacity,
+                        child: child,
+                      ),
+                    );
+                  },
+                  child: Stack(
                     children: [
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              item.title,
-                              style: Theme.of(context).textTheme.titleLarge,
+                      Container(
+                        padding: const EdgeInsets.all(20),
+                        decoration: BoxDecoration(
+                          color: item.color,
+                          borderRadius: BorderRadius.circular(28),
+                          boxShadow: [
+                            BoxShadow(
+                              color: item.color.withValues(alpha: 0.34),
+                              blurRadius: 28,
+                              offset: const Offset(0, 18),
                             ),
-                            const SizedBox(height: 8),
-                            Text(item.subtitle),
+                          ],
+                        ),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Text(
+                                    strings.promoTitle(index),
+                                    style: Theme.of(context).textTheme.titleLarge,
+                                  ),
+                                  const SizedBox(height: 8),
+                                  Text(strings.promoSubtitle(index)),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(width: 14),
+                            _PromoIconBadge(
+                              icon: item.icon,
+                              color: item.color,
+                              active: index == _currentIndex,
+                            ),
                           ],
                         ),
                       ),
-                      const SizedBox(width: 14),
-                      Container(
-                        width: 54,
-                        height: 54,
-                        decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: 0.72),
-                          borderRadius: BorderRadius.circular(18),
+                      Positioned(
+                        top: 16,
+                        right: 24,
+                        child: TweenAnimationBuilder<double>(
+                          tween: Tween(begin: 0.92, end: index == _currentIndex ? 1.06 : 0.96),
+                          duration: const Duration(milliseconds: 500),
+                          curve: Curves.easeOut,
+                          builder: (context, value, child) {
+                            return Transform.scale(scale: value, child: child);
+                          },
+                          child: Container(
+                            width: 74,
+                            height: 74,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: Colors.white.withValues(alpha: 0.14),
+                            ),
+                          ),
                         ),
-                        child: Icon(item.icon, color: const Color(0xFF1B1C1A)),
                       ),
                     ],
                   ),
@@ -214,8 +251,9 @@ class _PromoCarouselState extends State<PromoCarousel> {
           children: List.generate(_items.length, (index) {
             final active = index == _currentIndex;
             return AnimatedContainer(
-              duration: const Duration(milliseconds: 180),
-              width: active ? 24 : 8,
+              duration: const Duration(milliseconds: 240),
+              curve: Curves.easeOutCubic,
+              width: active ? 26 : 8,
               height: 8,
               margin: const EdgeInsets.symmetric(horizontal: 4),
               decoration: BoxDecoration(
@@ -226,6 +264,48 @@ class _PromoCarouselState extends State<PromoCarousel> {
           }),
         ),
       ],
+    );
+  }
+}
+
+class _PromoIconBadge extends StatelessWidget {
+  const _PromoIconBadge({
+    required this.icon,
+    required this.color,
+    required this.active,
+  });
+
+  final IconData icon;
+  final Color color;
+  final bool active;
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 260),
+      curve: Curves.easeOutCubic,
+      width: active ? 62 : 56,
+      height: active ? 62 : 56,
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.78),
+        borderRadius: BorderRadius.circular(20),
+        boxShadow: [
+          BoxShadow(
+            color: color.withValues(alpha: active ? 0.36 : 0.18),
+            blurRadius: active ? 18 : 10,
+            offset: const Offset(0, 8),
+          ),
+        ],
+      ),
+      child: TweenAnimationBuilder<double>(
+        tween: Tween(begin: 0.94, end: active ? 1 : 0.96),
+        duration: const Duration(milliseconds: 280),
+        curve: Curves.easeOut,
+        builder: (context, value, child) {
+          return Transform.scale(scale: value, child: child);
+        },
+        child: Icon(icon, color: const Color(0xFF1B1C1A)),
+      ),
     );
   }
 }
